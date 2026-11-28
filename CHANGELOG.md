@@ -1,5 +1,13 @@
 # What's new in Crux
 
+## 0.5.6 — 28 November 2026
+
+SQL Server versions in the sandbox, and a licence agreement. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.6)
+
+- **The sandbox knows its version.** Reports name the sandbox's SQL Server version and, with a running database connected, say when it differs from production's. A new sandbox takes production's compatibility level.
+- **A newer function is not a mistake.** An error from a built-in function newer than the sandbox (such as `GREATEST` on SQL Server 2019) is called a likely version difference and reported as a warning, in the app and in CI.
+- **Licence:** Crux is free to use while it is a preview, under the [Crux End-User Licence Agreement](EULA.md), which Setup asks you to accept on a new install. Settings, About links it and lists the open-source components Crux includes.
+
 ## 0.5.5 — 21 November 2026
 
 Every setting in one place. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.5)
