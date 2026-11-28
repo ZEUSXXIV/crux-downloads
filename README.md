@@ -13,7 +13,7 @@ What's in each version: [CHANGELOG.md](CHANGELOG.md).
 Crux works in its own window, and also:
 
 - **In SSMS 22:** right-click a table or column in Object Explorer to ask why it exists, or right-click a query to check what it would break before you run it. Setup offers to add it.
-- **In AI tools:** Claude Code, Claude Desktop, VS Code and Cursor can use Crux as an MCP server. The app's **Settings → Use Crux in AI tools** shows how.
+- **In AI tools:** Claude Code, Claude Desktop, VS Code and Cursor can use Crux as an MCP server. The app's **Settings → AI tools** shows how.
 
 Crux's source is kept private; installers are published here as GitHub releases.
 
@@ -22,3 +22,9 @@ Crux's source is kept private; installers are published here as GitHub releases.
 Run the installer. Crux installs for your Windows user only, so it needs no administrator rights, and adds itself to the Start menu and to **Installed apps**, where you can uninstall it. Adding Crux to SSMS asks for Windows' permission once, because SSMS only loads extensions from its own folder under Program Files.
 
 The app is not signed yet, so if Windows SmartScreen warns, choose **More info**, then **Run anyway**. Crux needs [Git](https://git-scm.com/download/win) and the Microsoft Edge WebView2 Runtime, which Windows 11 and recent Windows 10 already have.
+
+## Licence
+
+Crux is proprietary software: free to use while it is a preview, under the [Crux End-User Licence Agreement](EULA.md), which Setup asks you to accept. It may not be redistributed, resold, decompiled or used to build a competing product. See [LICENSE](LICENSE). The open-source components Crux includes, and their licences, are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+Copyright © 2026 ZEUSXXIV. All rights reserved.

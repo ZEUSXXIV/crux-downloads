@@ -1,0 +1,12 @@
+Copyright (c) 2026 ZEUSXXIV. All rights reserved.
+
+Crux is proprietary software. Crux, the installers and builds published in this
+repository's releases, and the files in this repository are licensed, not sold,
+under the Crux End-User Licence Agreement in EULA.md. No other licence is granted,
+and nothing here may be copied, redistributed or modified except as that
+agreement allows.
+
+The Crux GitHub Action (https://github.com/ZEUSXXIV/crux-action) is a separate
+project under the MIT licence. That licence covers the action's own files only,
+not Crux, which the action downloads from this repository's releases under the
+agreement above.
