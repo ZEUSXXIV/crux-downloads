@@ -1,5 +1,13 @@
 # What's new in Crux
 
+## 0.5.9 — 4 December 2026
+
+SQL Readiness catches more unclear names and missing foreign keys. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.9)
+
+- **Abbreviated names.** A column whose name has a short abbreviation, such as `flg2`, `TxnDt` or `order_nbr`, is now an unclear name. Acronyms in capitals (`JSON`, `SKU`) and well-known short words (`Html`, `Gb`) are not flagged. The finding names the word.
+- **`Ref` columns.** A column ending in `Ref`, such as `CustRef`, is checked for a missing foreign key like one ending in `Id`, and gets the script that adds it.
+- Naming findings are described in plain words.
+
 ## 0.5.8 — 4 December 2026
 
 A clearer CI report when SQL Readiness fails a pull request. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.8)
