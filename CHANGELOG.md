@@ -1,5 +1,16 @@
 # What's new in Crux
 
+## 0.5.7 — 4 December 2026
+
+SQL Readiness is now part of Crux: how ready a database is for text-to-SQL, in the app and on every pull request. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.7)
+
+- **`/readiness`** scores a connected SQL Server database 0–100 for how well a model can write SQL against it, in nine dimensions: naming, descriptions, keys and more. It lists the tables to start with, each finding with its fix, and the change since the last scan. The side panel and Settings, Databases show the latest score, with **Scan again**.
+- **Fixes, checked first.** Missing descriptions point to `/describe`, unclear names to `/impact`. The scan's foreign-key and rename scripts come with **Check**, which runs them in the sandbox and shows what they affect, and **Save as a migration**. **Check** now appears on every script you can save.
+- **`crux readiness`** on the command line (`--min-score` fails below a score), and **`get_readiness`** in Crux's MCP server for AI tools.
+- **In CI:** `crux check --sandbox ... --readiness` scores the database before and after a pull request's scripts and reports the change, the new findings with their fixes, and the findings it resolves. It only reports, unless you set `--readiness-fail-on-new`, `--readiness-max-drop` or `--readiness-min-score`. The [GitHub Action](https://github.com/ZEUSXXIV/crux-action) does this by default from v1.1.0.
+- **A score that means something on small databases.** Every table now counts, including empty ones, and descriptions are scored as the share of each table's columns that have one. A database with few rows and no descriptions no longer scores "Ready".
+- Crux reads the database only; it never runs a fix on it.
+
 ## 0.5.6 — 28 November 2026
 
 SQL Server versions in the sandbox, and a licence agreement. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.6)
