@@ -1,5 +1,11 @@
 # What's new in Crux
 
+## 0.5.10 — 4 December 2026
+
+The CI report shows the scripts its SQL Readiness fixes point to. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.10)
+
+- **Fixed:** a new finding in CI whose fix is a script, such as a missing foreign key, said "A script is below" with no script in the comment. The SQL Readiness section now ends with each one's script, labelled by column, ready to check and save as a migration.
+
 ## 0.5.9 — 4 December 2026
 
 SQL Readiness catches more unclear names and missing foreign keys. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.9)
