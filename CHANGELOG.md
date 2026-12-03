@@ -1,5 +1,12 @@
 # What's new in Crux
 
+## 0.5.8 — 4 December 2026
+
+A clearer CI report when SQL Readiness fails a pull request. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.8)
+
+- **The failure comes first.** When the sandbox or a SQL Readiness gate fails the check, the report and the pull request comment open with a red **This check fails** box that names the columns. Before, it opened with "No problems found" from reading the scripts.
+- **An unchanged score is explained.** The SQL Readiness section leads with the failure. When a change adds findings but the score stays the same, for example undescribed columns on a table that already had no descriptions, it says why. The new findings are still counted, and they're what `readiness-fail-on-new` checks.
+
 ## 0.5.7 — 4 December 2026
 
 SQL Readiness is now part of Crux: how ready a database is for text-to-SQL, in the app and on every pull request. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.7)
