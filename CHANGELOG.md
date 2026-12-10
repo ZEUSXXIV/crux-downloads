@@ -1,5 +1,64 @@
 # What's new in Crux
 
+## 0.7.0 — 10 December 2026
+
+Azure SQL with Microsoft Entra sign-in, a schema designer (preview), and a sandbox in Docker with one click. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.7.0)
+
+#### Azure SQL: Microsoft Entra sign-in with MFA
+- **Microsoft Entra** is now a sign-in choice in **Connect to a running database**, alongside Windows sign-in and SQL Server login. Enter your email (optional) and press Connect.
+- Windows' own account window opens over Crux for your password and MFA. No password is saved.
+- Windows keeps the sign-in for the whole machine, so Crux usually doesn't ask again.
+- **Command line and CI:** use a connection string with `Authentication=Active Directory Default`, which signs in with `az login`, Visual Studio or a managed identity. On a machine with no screen, use `Authentication=Active Directory Device Code Flow`.
+- **Clearer errors** when you're signed in but have no user in the database (Crux shows the `CREATE USER … FROM EXTERNAL PROVIDER` fix), and when Azure's firewall blocks your computer.
+- **The sandbox is never made on Azure SQL Database**, since every new database there is billed.
+
+#### Schema designer (preview)
+- **Change tables in a grid, or describe the change in words.** Crux writes the migration in your repository's style, shows what each change touches, and checks it. It never applies anything to a database: the result is a migration file to review and merge like any other.
+- **Opens from:** **Design…** on a table, **Edit in designer** under a relationships diagram, **Open the designer** on the home page, or `/design [table]` in the chat.
+- **What you can edit:**
+  - columns: type, NULL, default, identity, description;
+  - the primary key;
+  - indexes and unique constraints, with key order, INCLUDE and filter;
+  - foreign keys, with ON DELETE and ON UPDATE.
+- **Several tables at once, including new ones.** A live diagram highlights what's added, changed and dropped.
+- SQL Server only for now.
+
+#### Sandbox in Docker
+- **Sandbox → Set up a sandbox… → Run one in Docker** starts Docker Desktop if needed and makes Crux's own `crux-sql` container (SQL Server 2025), reachable from this computer only.
+- Its random `sa` password is kept encrypted.
+- Crux waits for SQL Server, then builds the sandbox there. You no longer need a SQL Server of your own for the sandbox.
+
+#### Smaller changes
+- With seed data loaded, the "Ran in the sandbox" section says how many rows the sandbox held.
+- The **New test…** tooltip now says what the button does: Crux drafts a test in the chat, for you to save and run.
+- Docs for the GitHub Action's `seed`, `tests`, `tests-fail-on` and `tsqlt-version` inputs.
+- `samples/build-bitwarden-database.ps1`:
+  - can load the demo schema into an existing Azure SQL database (`-Login`);
+  - retries when the connection drops;
+  - `-Resume` carries on after a run that stopped.
+
+## 0.6.0 — 4 December 2026
+
+Database tests: seed data, tests that must return no rows, and tSQLt, run in Crux's sandbox in CI and now in the app. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.6.0)
+
+#### In the app
+- **Database tests** box under the sandbox, and a **Tests** tab beside Details and Files. Tests are grouped by tSQLt class and by folder. You can use **Run all**, **Run failing**, **Run class**, or **Run** on one test (a tSQLt test case runs on its own). While tests run you see progress, and **Stop** halts them.
+- Each result says what happened: the rows a test returned, SQL Server's error with its number and line, a syntax error, or tSQLt's message. It also gives the likely cause, how long the test took, and **Open at line**, **Run again** and **Ask Crux**.
+- **Get tSQLt…** downloads the pinned tSQLt release, checks its SHA-256, keeps it with Crux's data, and rebuilds the sandbox to install it. Each step shows as it happens.
+- `/tests [class or folder]` in the chat runs the tests and reports them grouped.
+
+#### Seed data
+- `.sql` files in a `seed` (or `seeds`, `test-data`) folder beside the migrations load representative rows into the sandbox after the migrations. Use `--seed` / `CRUX_SEED` to name another folder, or `none` to turn it off.
+- This catches failures that only happen with rows: a text column converted to `INT` while a row holds `'N/A'`, a unique index over duplicates, or `NOT NULL` on a column with NULLs.
+
+#### Database tests in CI
+- Each `.sql` file in a `tests` folder beside the migrations is a test. It passes when it returns no rows and raises no error. Tests run in a transaction that is always rolled back.
+- **tSQLt** test classes run in the same folder. Crux finds tSQLt with `--tsqlt`, in a `tSQLt` folder beside the migrations, or in the tests folder.
+- In a pull request, the tests run before and after the change. A test the change breaks fails the check, controlled by `--tests-fail-on new|any|never`. A test that already failed is a warning, and a test the change fixes is reported as fixed.
+- The report groups tests by class and folder, with a dropdown for each failing group.
+- `crux test --sandbox <connection>` runs the tests once, from the working tree.
+- `crux check --checks <file>` writes migrations, SQL Readiness and database tests as three separate results, which the GitHub Action can post as separate checks.
+
 ## 0.5.10 — 4 December 2026
 
 The CI report shows the scripts its SQL Readiness fixes point to. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.10)
