@@ -1,0 +1,154 @@
+#!/bin/sh
+# Starts Crux for the Claude Code plugin, on Linux, macOS, and Windows' Git Bash.
+#
+# Which Crux: the program set in the plugin's options (--crux given first, as the MCP server's command does, or
+# CLAUDE_PLUGIN_OPTION_CRUX_PATH, which Claude Code sets for hooks), else crux on the PATH, else the Crux app's
+# on Windows, else (Linux, macOS) Crux's command line for this plugin's version, downloaded once from Crux's releases
+# into the plugin's data folder and checked against its SHA-256 before it is run. Only the MCP server downloads: a hook
+# that finds no Crux yet does nothing, as hooks do whenever Crux is not there.
+#
+# Everything this script says goes to standard error, since standard output is the MCP server's or the hook's answer.
+set -eu
+
+VERSION=0.11.1
+RELEASES=${CRUX_RELEASES:-https://github.com/ZEUSXXIV/crux-downloads/releases/download}
+
+say() { printf 'crux plugin: %s\n' "$*" >&2; }
+
+case "$(uname -s)" in
+    Linux) os=linux ;;
+    Darwin) os=osx ;;
+    MINGW* | MSYS* | CYGWIN*) os=windows ;;
+    *) os=other ;;
+esac
+data=${CLAUDE_PLUGIN_DATA:-${XDG_CACHE_HOME:-$HOME/.cache}/crux-plugin}
+
+# .NET needs ICU for language rules; small containers often lack it. Crux compares names without them, so it runs in
+# .NET's invariant mode there rather than not at all.
+if [ "$os" = linux ] && [ -z "${DOTNET_SYSTEM_GLOBALIZATION_INVARIANT:-}" ] &&
+   ! { ldconfig -p 2>/dev/null | grep -q 'libicuuc\.so'; } &&
+   [ -z "$(find /usr/lib /usr/lib64 /lib /usr/local/lib -maxdepth 3 -name 'libicuuc.so*' 2>/dev/null | head -n 1)" ]; then
+    export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+fi
+
+# The version of a Crux program on Windows, read from the file once and kept beside its size and time.
+windows_version() {
+    key=$(stat -c '%s-%Y' "$1" 2>/dev/null) || return 0
+    known=$(grep -F "$1|$key|" "$data/programs" 2>/dev/null | head -n 1) || true
+    if [ -n "$known" ]; then printf '%s' "${known##*|}"; return 0; fi
+    found=$(CRUX_PROGRAM="$1" powershell.exe -NoProfile -NonInteractive -Command \
+        '(Get-Item -LiteralPath $env:CRUX_PROGRAM).VersionInfo.FileVersion' 2>/dev/null | tr -d '\r') || true
+    mkdir -p "$data" 2>/dev/null && printf '%s|%s|%s\n' "$1" "$key" "$found" >> "$data/programs" 2>/dev/null || true
+    printf '%s' "$found"
+}
+
+# Runs the program unless it is a Crux app older than 0.11.0 asked for a hook: those have no hook command and would
+# open their window instead, so the hook does nothing and says to update.
+run() {
+    if [ "$os" = windows ] && [ "${2:-}" = hook ]; then
+        v=$(windows_version "$1")
+        major=${v%%.*}; rest=${v#*.}; minor=${rest%%.*}
+        case "$major$minor" in *[!0-9]* | '') ;; *)
+            if [ "$major" -eq 0 ] && [ "$minor" -lt 11 ]; then
+                say "$1 is Crux $v, which has no hooks: update it from https://github.com/ZEUSXXIV/crux-downloads/releases/latest."
+                exit 0
+            fi ;;
+        esac
+    fi
+    program=$1; shift
+    exec "$program" "$@"
+}
+
+chosen=${CLAUDE_PLUGIN_OPTION_CRUX_PATH:-}
+if [ "${1:-}" = "--crux" ]; then
+    chosen=${2:-}
+    if [ $# -ge 2 ]; then shift 2; else shift $#; fi
+fi
+case "$chosen" in '${'*) chosen="" ;; esac
+
+if [ -n "$chosen" ]; then
+    if [ -f "$chosen" ]; then run "$chosen" "$@"; fi
+    say "the Crux program set in the plugin's options is not there: $chosen. Looking for another."
+fi
+
+# crux on the PATH, but never this script: Claude Code may put the plugin's bin folder on the PATH.
+old_ifs=$IFS
+IFS=:
+for folder in $PATH; do
+    [ -n "$folder" ] || continue
+    for name in crux Crux crux.exe; do
+        [ -f "$folder/$name" ] && [ -x "$folder/$name" ] || continue
+        [ "$folder/$name" -ef "$0" ] && continue
+        IFS=$old_ifs; run "$folder/$name" "$@"
+    done
+done
+IFS=$old_ifs
+
+case "$os" in
+    windows)
+        app="${LOCALAPPDATA:-}/Programs/Crux/Crux.exe"
+        if [ -n "${LOCALAPPDATA:-}" ] && [ -f "$app" ]; then run "$app" "$@"; fi
+        [ "${1:-}" = "mcp" ] || exit 0
+        say "Crux is not installed. Install the Crux app from https://github.com/ZEUSXXIV/crux-downloads/releases/latest, or set the plugin's Crux program."
+        exit 1 ;;
+    other) say "Crux has no build for $(uname -s)."; exit 1 ;;
+esac
+case "$(uname -m)" in
+    x86_64 | amd64) arch=x64 ;;
+    aarch64 | arm64) arch=arm64 ;;
+    *) say "Crux has no build for $(uname -m) processors."; exit 1 ;;
+esac
+
+dir="$data/crux-$VERSION-$os-$arch"
+program="$dir/Crux"
+if [ -x "$program" ]; then exec "$program" "$@"; fi
+# A hook does not wait for a download: the MCP server, which starts with the session, fetches Crux.
+[ "${1:-}" = "mcp" ] || exit 0
+
+mkdir -p "$data"
+lock="$dir.lock"
+waited=0
+until mkdir "$lock" 2>/dev/null; do
+    # Another start is downloading it; one that died leaves its lock, taken as stale after ten minutes.
+    if [ -n "$(find "$lock" -maxdepth 0 -mmin +10 2>/dev/null)" ]; then rmdir "$lock" 2>/dev/null || true; continue; fi
+    if [ -x "$program" ]; then exec "$program" "$@"; fi
+    if [ "$waited" -ge 300 ]; then say "another start has been downloading Crux for five minutes; giving up."; exit 1; fi
+    sleep 1
+    waited=$((waited + 1))
+done
+trap 'rm -rf "$lock" "$dir.download"' EXIT INT TERM
+
+if [ ! -x "$program" ]; then
+    asset="crux-$os-$arch.tar.gz"
+    url="$RELEASES/v$VERSION/$asset"
+    rm -rf "$dir.download"
+    mkdir -p "$dir.download/unpacked"
+    say "downloading Crux $VERSION for $os-$arch from $url (once)"
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL --retry 2 -o "$dir.download/$asset" "$url"
+        curl -fsSL --retry 2 -o "$dir.download/$asset.sha256" "$url.sha256"
+    elif command -v wget >/dev/null 2>&1; then
+        wget -q -O "$dir.download/$asset" "$url"
+        wget -q -O "$dir.download/$asset.sha256" "$url.sha256"
+    else
+        say "neither curl nor wget is installed, so Crux cannot be downloaded."; exit 1
+    fi
+    expected=$(cut -d ' ' -f 1 "$dir.download/$asset.sha256" | tr 'A-F' 'a-f')
+    if command -v sha256sum >/dev/null 2>&1; then actual=$(sha256sum "$dir.download/$asset" | cut -d ' ' -f 1)
+    else actual=$(shasum -a 256 "$dir.download/$asset" | cut -d ' ' -f 1); fi
+    if [ -z "$expected" ] || [ "$expected" != "$actual" ]; then
+        say "the download's SHA-256 ($actual) is not the release's ($expected), so it was not used."; exit 1
+    fi
+    tar -xzf "$dir.download/$asset" -C "$dir.download/unpacked"
+    chmod +x "$dir.download/unpacked/Crux"
+    # Apple silicon runs only signed programs: sign it for this Mac alone, as the .NET SDK would have.
+    if [ "$os" = osx ] && command -v codesign >/dev/null 2>&1 && ! codesign -v "$dir.download/unpacked/Crux" 2>/dev/null; then
+        codesign --force -s - "$dir.download/unpacked/Crux" >/dev/null 2>&1 || true
+    fi
+    rm -rf "$dir"
+    mv "$dir.download/unpacked" "$dir"
+    say "Crux $VERSION is in $dir"
+fi
+rm -rf "$lock" "$dir.download"
+trap - EXIT INT TERM
+exec "$program" "$@"

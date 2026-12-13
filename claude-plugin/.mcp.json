@@ -1,8 +1,12 @@
 {
   "mcpServers": {
     "crux": {
-      "command": "${user_config.crux_path}",
-      "args": ["mcp"]
+      "command": "${CLAUDE_PLUGIN_ROOT}/bin/crux",
+      "args": [
+        "--crux",
+        "${user_config.crux_path}",
+        "mcp"
+      ]
     }
   }
 }

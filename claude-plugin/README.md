@@ -37,8 +37,16 @@ claude plugin marketplace add ZEUSXXIV/crux-downloads
 claude plugin install crux@crux
 ```
 
-Claude Code asks where Crux is. With the app installed, that's
-`C:\Users\<you>\AppData\Local\Programs\Crux\Crux.exe`. The app's **Use Crux in AI tools** page shows your exact path.
+The plugin finds Crux on its own, so its **Crux program** option can stay empty:
+
+- **Windows:** the installed Crux app, or `crux` on the PATH. Hooks need Crux 0.11.0 or later; with an older app they
+  do nothing and say to update it.
+- **Linux and macOS**, including Claude Code in WSL, in a container or in the cloud: `crux` on the PATH, or else the
+  plugin downloads Crux's command line for its own version from this repository's releases the first time it starts.
+  It checks the download against the release's SHA-256 and keeps it in the plugin's data folder. It needs `curl` or
+  `wget` and `tar`.
+
+Set the option (`claude plugin configure crux@crux`) only to use another Crux program.
 
 The plugin brings four things:
 
@@ -88,10 +96,29 @@ and saves the file as it was as `claude_desktop_config.json.bak`. Restart Claude
 
 ## The sandbox
 
-`try_migration` and the hook before Claude finishes need a sandbox: a database on a SQL Server you choose, such as
-LocalDB, that Crux builds from the migrations and owns. Set one up in the app under Settings → Databases → Sandbox. AI tools get their own copy beside it, with
-`_ai` after its name, so they never rebuild the app's. Each script runs inside a transaction that is always rolled
-back.
+`try_migration` and the hook before Claude finishes need a sandbox: a database on a SQL Server that Crux builds from
+the migrations and owns. Each script runs inside a transaction that is always rolled back.
+
+- **On Windows with LocalDB** (it comes with Visual Studio and SQL Server Express), there is nothing to set up. Crux
+  makes one on LocalDB named after the repository's folder, such as `crux_sandbox_shop_1a2b3c_ai`, for SQL Server
+  repositories.
+- **A sandbox set up in the app** (Settings → Databases → Sandbox) is used instead. AI tools get their own copy beside
+  it, with `_ai` after its name, so they never rebuild the app's.
+- **Anywhere else**, such as Linux, macOS or the cloud, set `CRUX_SANDBOX` to a SQL Server connection string. For
+  example, put it in Claude Code's settings:
+
+  ```json
+  { "env": { "CRUX_SANDBOX": "Server=localhost,1433;User Id=sa;Password=...;TrustServerCertificate=true" } }
+  ```
+
+  The server can be SQL Server in Docker (`mcr.microsoft.com/mssql/server`). Crux makes and owns its own database on
+  it; it never touches the others.
+- `CRUX_SANDBOX=off` turns the sandbox off.
+
+**It is ready before Claude needs it.** When a session starts, Crux builds the sandbox in the background (or brings it
+up to date) from the migrations as they are on the branch's base. On a repository with 554 migrations that takes about
+15 seconds the first time, and later `try_migration` calls take a second or two. Crux also keeps LocalDB from stopping
+while the session is open, since LocalDB stops itself after a few idle minutes and can take minutes to start again.
 
 Without a sandbox, Claude still gets everything else, and `try_migration` still reads the scripts against the history.
 

@@ -1,5 +1,16 @@
 # What's new in Crux
 
+## 0.11.1 — 13 December 2026
+
+Claude no longer waits for the sandbox, and the Claude Code plugin runs on Linux and macOS too. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.11.1)
+
+- **A sandbox with nothing to set up.** On Windows with LocalDB, Claude's sessions get a sandbox on LocalDB named after the repository, unless one is set up in the app. `CRUX_SANDBOX=off` turns it off.
+- **Ready before Claude needs it.** Crux builds the sandbox in the background as a session starts and keeps LocalDB from stopping while it is open. LocalDB stops itself after a few idle minutes and could take minutes to start again; that wait was most of the time `try_migration` took. Later calls now take a second or two.
+- **The plugin finds Crux on its own.** Its Crux program option is now optional:
+  - On Windows it uses the installed app. With an app older than 0.11.0, the hooks do nothing and say to update it, rather than opening Crux's window.
+  - On Linux and macOS (WSL, containers, the cloud) it uses `crux` on the PATH, or downloads Crux's command line once from these releases and checks it against its SHA-256. Set `CRUX_SANDBOX` to a SQL Server there for the sandbox.
+- **Command lines for Linux and macOS**, on Intel and ARM, with each release.
+
 ## 0.11.0 — 13 December 2026
 
 Crux joins Claude's coding loop, and CI learns production's facts without a way into production. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.11.0)

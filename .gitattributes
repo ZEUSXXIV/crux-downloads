@@ -1,0 +1,3 @@
+# The plugin's launchers: the shell one runs on Linux and macOS, the other in cmd.exe.
+claude-plugin/bin/crux text eol=lf
+claude-plugin/bin/crux.cmd text eol=crlf
