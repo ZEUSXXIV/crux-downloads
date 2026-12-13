@@ -1,5 +1,13 @@
 # What's new in Crux
 
+## 0.11.2 — 13 December 2026
+
+Before Claude changes a table, Crux now hands it the code it will have to change, as that code is today. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.11.2)
+
+- **`plan_change` gives the code to change.** When a change drops, renames or rewrites something, the plan has a **Code to change** section. It lists each view, procedure, function and trigger that uses the object, with its current definition (the latest one in the migrations), the migration that last defined it, and every other file in the repository that defines it, such as a schema project's copy. Claude starts from the real current text rather than an older copy, and updates the other files too.
+- **Named objects come with their text.** A procedure or view named in the plan comes with its own text, whatever the change. The table's own copies are listed under **Also defined in**.
+- **The Claude Code plugin's skill** tells Claude to start from that text and change the other files it names.
+
 ## 0.11.1 — 13 December 2026
 
 Claude no longer waits for the sandbox, and the Claude Code plugin runs on Linux and macOS too. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.11.1)
