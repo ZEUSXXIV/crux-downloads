@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "crux": {
+      "command": "${user_config.crux_path}",
+      "args": ["mcp"]
+    }
+  }
+}

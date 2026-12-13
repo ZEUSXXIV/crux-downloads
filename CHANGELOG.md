@@ -1,5 +1,127 @@
 # What's new in Crux
 
+## 0.11.0 — 13 December 2026
+
+Crux joins Claude's coding loop, and CI learns production's facts without a way into production. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.11.0)
+
+#### Crux for Claude
+Claude writes the code; Crux tells it what it needs to know first, and tries each migration Claude writes before Claude says it's done. Crux still reads metadata only, never rows, and never changes the repository or a real database.
+- **Three new tools for AI tools:**
+  - `plan_change` covers everything to know before changing a table, column, view or procedure: what depends on it, how production uses it and when it's quiet, why it exists (with sources), and the risks.
+  - `prepare_migration` gives the next migration's exact path and name, and the repository's own style.
+  - `try_migration` reads every new or changed migration, uncommitted ones too, against the history. It then runs them in Crux's sandbox and rolls them back, and can time them on rows like production's.
+- **A Claude Code plugin.** It teaches Claude the loop (plan, prepare, write, try, fix) and adds `/crux:plan-change` and `/crux:check`. Crux checks the database side on its own:
+  - It briefs Claude when a session starts.
+  - It reads each migration as Claude edits it.
+  - It runs the session's scripts in the sandbox before Claude finishes, so problems go back to Claude, not to your CI.
+- **Views in the conversation.** In Claude Desktop, VS Code's Copilot Chat and other apps that can show them, "Before a change" and "Trying the migrations" appear as views. They show sizes, quiet hours, risks, problems by line with **Ask Claude to fix**, what the sandbox changed, and **Run again**.
+- **Setup adds Crux where you work.** The new **Add Crux to** row covers the desktop, SSMS 22, Claude Desktop and Claude Code, each shown only when it's on your computer.
+  - Claude Desktop gets Crux in its settings. The rest of the file is kept, and the old file is saved beside it.
+  - Claude Code gets the plugin, with Crux's path already filled in.
+  - Uninstalling takes Crux out of both again.
+- **Use Crux in AI tools** (in Settings) has the plugin's install commands, and an **Add to Claude Desktop** button that shows exactly what it will write first.
+- **Production facts without production:** with a committed `crux-production.json`, the AI tools get sizes, usage and quiet hours without any connection.
+
+#### CI with production's facts
+- **`crux snapshot`** saves production's structure, sizes, how often each table, index and column is read, and its quiet hours to `crux-production.json`. It never saves rows or query text. Commit it beside your migrations, and CI knows production without being able to reach it.
+- **Usage warnings.** Dropping or renaming something production still reads is now a warning, even when only the application reads it.
+- **Rehearsals in CI** run each new script on made-up rows shaped like production's. Crux times them and watches what they block, scaled up to production's size.
+- **`crux drift`** compares production with the migrations, for a nightly job that opens an issue when they differ.
+
+Details: [Crux for Claude](claude-plugin/README.md).
+
+## 0.9.0 — 12 December 2026
+
+Ready for a pilot: Crux keeps working when no sandbox can be reached, problems can be reported in a few clicks, and what Crux sends where is set out on one page. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.9.0)
+
+#### Without LocalDB or Docker
+- **A sandbox server that doesn't answer no longer slows everything down.** Crux remembers it for half a minute, so checks, the side panel and previews say so at once instead of each waiting. **Try again** asks straight away.
+- **Use your team's development server as the sandbox host.** Settings, Databases, Sandbox has a new section, "Using your team's development server", with the one permission your administrator needs to grant and a button to copy the request for them. On a shared server Crux suggests a sandbox name with your name in it, so teammates don't collide.
+- **A missing permission now names your login,** and gives the exact line to ask for.
+- **A LocalDB that is still shutting down is explained.** LocalDB can hold its files for minutes after it says it has stopped; Crux now says so instead of "try again".
+
+#### Report a problem
+- **Settings, About, Report a problem.** Say what happened, and Crux adds its version, your system, which parts are set up and its recent log. The names of your databases, repositories, servers and folders, your user name, keys, passwords, emails and addresses are taken out. You read and edit it, then copy it, save it, or email it from your own mail program. Crux sends nothing itself.
+- **Crux keeps a log** in `%LOCALAPPDATA%\Crux\logs`: problems, crashes, failed background jobs, the sandbox and LocalDB, and model errors. In Settings, Privacy and data choose **Basic**, **Detailed** (also what Crux did and how long it took) or **Everything** (also every request and git command), keep it from 3 days to 3 months, open the folder, or delete it. It never holds your questions, answers or keys.
+
+#### Privacy and paperwork
+- **What leaves your computer, on one page.** Settings, Privacy and data lists everything Crux sends and to whom, and gathers the choices: next-question suggestions, reading pull requests on GitHub (now a switch per database), AI tools using your running databases, and update checks.
+- **Read in Crux, under Settings, About:** the licence agreement (now 1.1), a privacy policy, a security and privacy note for your security team, and pilot terms. The open-source notices also list what Crux downloads only when you ask: tSQLt, SQL Server's Docker image and Git.
+
+#### Side panel
+- **Previews in the side panel,** with a small live view of each (migrations by month, the designer's draft, the latest rehearsal, simulation and playground runs), and quick actions for the table a chat is about.
+
+## 0.8.1 — 12 December 2026
+
+Fixes for the sandbox on LocalDB, faster preview pages, and sample data with ranges. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.8.1)
+
+#### Fixed
+- **A sandbox on LocalDB no longer shows "Could not reach" by mistake.** LocalDB stops itself after a few idle minutes and starts again when a program connects. If two programs started it at once, one of them could fail, and Crux reported the failure at once. Crux now tries twice more, over a few seconds, before saying anything.
+- **"Could not reach" now offers Try again first.** Before, the only button was **Rebuild now**, which would rebuild a healthy sandbox from every migration. If LocalDB really won't start, the message says how to restart it.
+- **Preview tours no longer jump from the first step to the last.** A tour could start before the page had drawn its parts (for example before the sandbox was set up). It now leaves out steps whose part isn't on screen, and waits for a later visit when nothing is.
+
+#### Faster
+- **The playground opens at once.** It no longer waits for the sandbox to answer: the page opens from the migrations, and the sandbox's state and row counts follow.
+- **Preview pages show their shape while they open,** with what Crux is doing, instead of a line of text. If it takes a while, the seconds so far and the reason are shown.
+
+#### Sample data
+- **A share of the rows can be a range:** `50% 0 to 1, 33% 2 to 10, 17% 11 to 15`, or `60% last 30 days`. Type it by hand, or say it in words ("half are phones, a third are browsers, the rest desktop apps").
+- **When a model changes one column twice, Crux asks it again.** Before, only the last change was kept, so a sentence describing three groups could end up as one of them.
+
+## 0.8.0 — 12 December 2026
+
+Start using migrations on a database that has none, sandbox previews on made-up rows, a visual history, and Crux in the editor. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.8.0)
+
+#### Start using migrations
+For SQL Server databases changed straight in SSMS, with no migration scripts.
+- **+ → No migrations yet** connects to the database and writes the scripts that build it as it is today. On the command line: `crux baseline`.
+- **Reads the catalog only.** Crux never reads rows and never changes the database. A login with `VIEW DEFINITION` is enough.
+- **Four formats:**
+  - plain numbered SQL;
+  - Flyway, with a `flyway.toml` that holds no password;
+  - DbUp;
+  - Liquibase formatted SQL.
+
+  Each comes with a README that says how to mark the scripts as already run on the existing database.
+- **Checked in the sandbox.** Crux builds an empty database from the scripts and compares it with the real one, object by object. Without full-text search (as on LocalDB), full-text objects show as **not checked** rather than failed.
+- **Saved on a branch.** A new folder gets its own repository. An existing one gets a branch `crux/start-migrations`. Push and pull request happen only when you click.
+- **Very big databases:** choose which schemas to include. Whatever the chosen objects need comes along, and both lists are shown.
+- **Never written, always listed with a reason:** logins, users and permissions, encrypted modules, and server-level objects.
+
+#### Sandbox previews: sample data, rehearsals, the query playground and simulations
+These run in the sandbox, on made-up rows. Crux still never reads rows from your own database, and a model only ever sees the names of tables and columns.
+- **Sample data:** made-up rows that fit the schema's keys, checks and types, sized like production.
+  - Change them in words ("70% of orders are shipped") or by hand.
+  - Values can go together, for example a cancel date only when an order is cancelled.
+- **Rehearse a migration:** run it on a production-sized copy to see how long it takes, what it locks and whether it fails.
+- **Query playground:** write and run queries in the sandbox. Each run's changes are undone.
+- **Simulate:** see which queries slow down or stop working when the data changes ("ten times as many rows", "one customer has 90%"). The slow ones are grouped by cause, with the fix that suits each.
+- **A short tour** for each of these pages, on first use and from Settings.
+
+#### Visual history (preview)
+- **Watch the tables grow, migration by migration,** on a map of every table that ever existed.
+- **Opens from:**
+  - **Visual history** on the database's home page;
+  - **History** on a table;
+  - `/history [table]` in the chat.
+- **Drag the timeline or press play.** Each migration shows its date, author, pull request and what it changed.
+- **Pick a table** to see its whole life, from created to dropped.
+
+#### Crux in the editor (preview)
+- **`crux lsp`** is a language server that brings Crux's history to where you write SQL:
+  - **Hover** a table or column for who added it, when, in which pull request and why.
+  - **Notes above each migration** show what every statement changed and what became of it.
+  - **Checks as you write:** a new migration gets the same checks as `/script`.
+- It reads migrations, git and GitHub only, never a database.
+- The VS Code extension that uses it isn't on the Marketplace yet.
+
+#### Faster and steadier
+- **Starts faster on big repositories.** The migrations' git history is saved between starts: on a repository with 554 migrations, commits are ready in under a tenth of a second instead of about 15 seconds.
+- **Stop now stops Ollama too.** Before, a long request kept the model busy for minutes after you pressed Stop.
+- **Reasoning models in Ollama no longer go round in circles.** qwen3 could think for many minutes without answering. It now uses the settings its makers recommend.
+- **Ollama on localhost** no longer waits on IPv6 first.
+- **A tidier home page.** The previews are now tiles, two per row, under one Previews heading. Click a tile to open it.
+
 ## 0.7.0 — 10 December 2026
 
 Azure SQL with Microsoft Entra sign-in, a schema designer (preview), and a sandbox in Docker with one click. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.7.0)

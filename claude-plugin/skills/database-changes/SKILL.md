@@ -1,0 +1,23 @@
+---
+name: database-changes
+description: How to change a SQL Server or PostgreSQL database through code with Crux. Use whenever a task adds, changes, renames or drops a table, column, index, view, procedure or function, writes a migration script, or changes application code that reads or writes a table whose shape is changing.
+---
+
+# Changing the database with Crux
+
+Crux knows this repository's database: its history (why and when each object came to be, with sources), what depends on what, and, when production is connected in Crux or a `crux-production.json` snapshot is committed, how production uses it. You write the code; Crux checks it. Crux never writes files.
+
+## The loop
+
+1. **Plan.** Before writing anything, call `plan_change` with every table, column (`Table.Column`), view or procedure the change touches, and a few words saying what the change does. Use `search_objects` first if a name is not exact. Tell the user what depends on them, whether they are still used, and the risks it lists, before going on. If it says to search the application code for a name, do that too: Crux sees the database's code, not the application's.
+2. **Prepare.** Call `prepare_migration` with a short summary. Create the script at the exact path it gives, in the style it describes (guards, brackets, batches, naming). Never edit a migration that is already merged; add a new one.
+3. **Write** the script, and the application code that goes with it. Change every view, procedure, function and trigger that `plan_change` said would break, in the same script.
+4. **Try.** Call `try_migration`. It reads every new or changed migration file (uncommitted ones too) against the history and production, and runs the new ones in Crux's sandbox. Fix what it reports and call it again until it reports no problems. Pass `rehearse: true` when a table is big, to see how long the script takes and what it blocks at production's size.
+
+Crux's hooks also read each script you edit and, before you finish, run the session's scripts in the sandbox. Treat what they report like a failing test: fix it.
+
+## Saying what you found
+
+- Cite Crux's sources by their ids, such as [P3] or [M12], with the links it gives. Do not state reasons the sources do not give.
+- Give the user the quietest time to run the change when Crux knows it.
+- Never drop or rename something without `plan_change` first, even if it looks unused.

@@ -1,0 +1,14 @@
+{
+  "description": "Crux checks the database side of Claude's work: what it knows about the repository's database at the start, each migration script Claude edits, and the scripts written in the session, in a sandbox, before Claude finishes.",
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "${user_config.crux_path}", "args": ["hook", "session-start"], "timeout": 30 } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Write|Edit|MultiEdit", "hooks": [ { "type": "command", "command": "${user_config.crux_path}", "args": ["hook", "post-tool-use"], "timeout": 60 } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "${user_config.crux_path}", "args": ["hook", "stop", "--rehearse", "${user_config.rehearse}"], "timeout": 600 } ] }
+    ]
+  }
+}

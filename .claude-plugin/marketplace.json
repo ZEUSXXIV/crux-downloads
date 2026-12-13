@@ -1,0 +1,18 @@
+{
+  "name": "crux",
+  "owner": {
+    "name": "Crux"
+  },
+  "metadata": {
+    "description": "Crux for Claude Code: the database half of Claude's coding loop."
+  },
+  "plugins": [
+    {
+      "name": "crux",
+      "source": "./claude-plugin",
+      "description": "Before changing a database Claude asks Crux what depends on it and how production uses it, writes the migration in the repository's style, and Crux checks and sandboxes every script before Claude finishes. Read-only: metadata, never rows.",
+      "version": "0.11.0",
+      "category": "database"
+    }
+  ]
+}

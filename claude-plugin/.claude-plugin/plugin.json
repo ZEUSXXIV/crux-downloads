@@ -1,0 +1,30 @@
+{
+  "name": "crux",
+  "version": "0.11.0",
+  "description": "The database half of Claude's coding loop: before changing a database Claude asks Crux what depends on it and how production uses it, writes the migration in the repository's style, and Crux checks every script Claude edits and runs it in a sandbox before Claude finishes. Crux reads metadata only and writes nothing to the repository or a real database.",
+  "author": {
+    "name": "Crux"
+  },
+  "homepage": "https://github.com/ZEUSXXIV/crux-downloads",
+  "keywords": [
+    "database",
+    "migrations",
+    "sql-server",
+    "postgresql",
+    "schema"
+  ],
+  "userConfig": {
+    "crux_path": {
+      "type": "file",
+      "title": "Crux program",
+      "description": "Crux's program. On Windows, with the Crux app installed: C:\\Users\\<you>\\AppData\\Local\\Programs\\Crux\\Crux.exe. Elsewhere, the crux command-line program.",
+      "required": true
+    },
+    "rehearse": {
+      "type": "boolean",
+      "title": "Rehearse before finishing",
+      "description": "Before Claude finishes, also time the new migrations on made-up rows like production's (needs production connected in Crux). Adds a minute or more.",
+      "default": false
+    }
+  }
+}
