@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Azure DevOps · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
+<body data-root=".." data-page="docs-azure-devops">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Reference</div>
+<h1>Azure DevOps</h1>
+<p class="intro">Crux reads a repository in Azure Repos the way it reads a GitHub one: each change's commit, the pull request that merged it, the discussion on that pull request, and the <strong>work items</strong> linked to it. It checks Azure Repos pull requests before they're merged, comments on them, and sets statuses a branch policy can require. This is a preview, from Crux 0.13.0.</p>
+
+<h2>Add a repository</h2>
+<p>In the app, open <strong>Add a database</strong>, choose <strong>From a link</strong> and paste the repository's link. Crux clones it into its own folder and removes it again when you remove the database. A repository you've already cloned can be added as a folder: Crux recognises an <code>origin</code> in Azure Repos in any of its forms.</p>
+<table>
+<tr><th>Remote</th><th>Example</th></tr>
+<tr><td>dev.azure.com</td><td><code>https://dev.azure.com/contoso/Shop/_git/shop-db</code>, with or without a user name before the host</td></tr>
+<tr><td>visualstudio.com</td><td><code>https://contoso.visualstudio.com/Shop/_git/shop-db</code></td></tr>
+<tr><td>SSH</td><td><code>git@ssh.dev.azure.com:v3/contoso/Shop/shop-db</code></td></tr>
+</table>
+<p>Links in answers open the commit, the file at its line and the pull request in Azure DevOps. Pull requests are written as Azure DevOps writes them: "Pull request 12", or <code>!12</code> where space is short.</p>
+
+<h2>Why each change was made</h2>
+<p>For each change, Crux asks Azure DevOps which pull request merged its commit, whether by squash or by merge, and which one had the commit on its branch. Completed pull requests come first. When that finds nothing, the message Azure DevOps writes when it completes a pull request ("Merged PR 123: …") names it. From that pull request Crux reads:</p>
+<ul>
+  <li><strong>The description.</strong></li>
+  <li><strong>The discussion</strong>, leaving out Azure DevOps' own comments (votes, pushes, policy results) and pipelines' comments.</li>
+  <li><strong>Review comments</strong> on the file you asked about.</li>
+  <li><strong>Linked work items</strong>, with their title and description, a bug's repro steps and a story's acceptance criteria. Answers cite them the way they cite GitHub's linked issues, and the pull request page in the app lists them under <strong>Linked work items</strong>.</li>
+</ul>
+<p>Answers in chat, reports such as <code>/explain</code>, the visual history and Claude's tools all use them. The app can also open pull requests for baseline scripts on Azure Repos when you ask, as it does on GitHub (see <a href="start-migrations.html">Start from a database</a>).</p>
+
+<h2>Signing in</h2>
+<p>A public project needs no sign-in. For a private one, Crux uses the first of these it finds:</p>
+<ol>
+  <li><strong><code>AZURE_DEVOPS_EXT_PAT</code></strong>: a personal access token with <strong>Code (Read)</strong> and <strong>Work Items (Read)</strong>. Opening pull requests also needs <strong>Code (Read &amp; write)</strong>. It's the variable the Azure CLI's DevOps extension reads.</li>
+  <li><strong><code>SYSTEM_ACCESSTOKEN</code></strong>: the token an Azure Pipelines job is given.</li>
+  <li><strong>Git's own sign-in.</strong> Git Credential Manager, which comes with Git for Windows, keeps a sign-in after you clone or pull from Azure Repos, and Crux asks git for it. On its own, that sign-in reads code only: pull requests are found but their work items aren't, and the answer says so.</li>
+  <li><strong>The Azure CLI's</strong> sign-in (<code>az login</code>), when it's installed.</li>
+</ol>
+<p>To read work items, click <strong>Sign in to Azure DevOps</strong> under the link in <strong>Add a database</strong>. It asks Git Credential Manager for your Microsoft account, which can read work items too. It often finishes by itself with the account Windows is signed in with. Otherwise Microsoft's window waits for you to pick an account. If you have two screens, the window may open on the other one: look for Git Credential Manager in the taskbar. After that, Crux gets the account's sign-in without a window.</p>
+<div class="callout safe"><b>No token is stored.</b> Crux remembers only the organization's name and the account's name. It never stores a password or token, and never puts one on a command line: git is given the token through its environment, for requests to <code>https://dev.azure.com/</code> only.</div>
+
+<h2>Check a pull request</h2>
+<p><code>/pr 42</code> in the app, <code>crux check --pr 42</code> and Claude's <code>check_branch</code> fetch the pull request as Azure DevOps merges it into its target branch (<code>refs/pull/42/merge</code>). They then check what it changes, as described in <a href="pull-requests.html">Check a pull request</a>. Add <code>--comment</code> to post the result on the pull request:</p>
+<pre>crux check --repo . --pr 42 --comment</pre>
+<ul>
+  <li><strong>One comment thread</strong>, updated on each later run instead of adding another. It's left <strong>active</strong> while the check fails, so a "Check for comment resolution" policy holds the pull request too, and it's closed when the check passes.</li>
+  <li><strong>A status for each part of the check:</strong> <code>crux/migrations</code>, plus <code>crux/readiness</code> and <code>crux/tests</code> when those run. A branch policy (<strong>Status checks</strong>, Add status policy) can require any of them. Each status is set on the pull request's latest push, so a new push waits for Crux again.</li>
+</ul>
+
+<h2>Azure Pipelines</h2>
+<p>The <a href="https://github.com/ZEUSXXIV/crux-action/tree/main/azure-pipelines">Azure Pipelines template</a> in <code>ZEUSXXIV/crux-action</code> does what the <a href="ci.html">GitHub Action</a> does. It installs Crux, starts a throwaway SQL Server on the agent, runs the pull request's new migrations there, then comments and sets the statuses.</p>
+<ol>
+  <li><strong>Copy <code>crux-check.yml</code></strong> into your repository, for example as <code>azure-pipelines/crux-check.yml</code>.</li>
+  <li><strong>Add a pipeline</strong> that uses it, and create the pipeline in Azure DevOps (Pipelines, New pipeline, Azure Repos Git, Existing Azure Pipelines YAML file). It needs a Linux agent with Docker, such as Microsoft's <code>ubuntu-latest</code>.
+<pre>trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - template: azure-pipelines/crux-check.yml
+    parameters:
+      migrations: db/migrations</pre></li>
+  <li><strong>Let it comment.</strong> In Project settings, Repositories, your repository, Security, give the project's build service (<em>Project name</em> Build Service) <strong>Contribute to pull requests</strong>. Without that permission the check still passes or fails, but warns that it couldn't comment.</li>
+  <li><strong>Run it on pull requests.</strong> In the target branch's policies (such as <code>main</code>'s), add a <strong>Build validation</strong> policy with this pipeline. To make merging wait for it, set the policy to Required, or add a <strong>Status check</strong> policy for <code>crux/migrations</code>.</li>
+</ol>
+<p>The template takes the same settings as the GitHub Action, such as <code>failOn</code>, <code>sandbox</code>, <code>readiness</code>, <code>tests</code>, <code>production</code> and <code>rehearse</code>. The <a href="https://github.com/ZEUSXXIV/crux-action/tree/main/azure-pipelines">template's README</a> lists them all. Everything runs on your agent: no code or scripts are sent anywhere else, and no model is used.</p>
+<p>When a pipeline runs <code>crux check</code> itself instead, Crux reads the pull request from the run. That gives it the target branch (<code>--base</code>), the pull request's name in the report, and the run's page for the statuses to link to. Findings show as the run's warnings and errors at their file and line, and <code>--summary</code> adds the report as a tab of the run's summary. The step needs the job's token and a checkout with history (<code>fetchDepth: 0</code>):</p>
+<pre>- checkout: self
+  fetchDepth: 0
+- script: crux check --repo . --comment --summary $(Agent.TempDirectory)/Crux.md
+  env:
+    SYSTEM_ACCESSTOKEN: $(System.AccessToken)</pre>
+<p>If Azure DevOps refuses the comment, Crux warns, and the run still passes or fails on the check.</p>
+
+<h2>Claude</h2>
+<p><a href="claude.html">Crux for Claude</a> and <a href="mcp.html"><code>crux mcp</code></a> read Azure Repos the same way:</p>
+<ul>
+  <li><code>get_timeline</code> and <code>run_report</code> cite the pull request and its work items.</li>
+  <li><code>get_pull_request</code> reads a pull request in full.</li>
+  <li><code>check_branch</code> checks a pull request by its number before it's merged.</li>
+</ul>
+<p>They never open a sign-in window. They use the account you signed in with in the app, or git's own sign-in. When that sign-in can read code only, the answer says to sign in from the app to read work items.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li>Only Azure DevOps Services (dev.azure.com and visualstudio.com). Azure DevOps Server, installed on your own servers, isn't recognised yet.</li>
+  <li>The sandbox is SQL Server only, in the pipeline template as everywhere else (see <a href="limits.html">Limits</a>).</li>
+</ul>
+</article></div>
+<script src="../assets/site.js?v=10"></script>
+</body></html>

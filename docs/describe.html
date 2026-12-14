@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Document the database · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<title>Document the database · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
 <body data-root=".." data-page="docs-describe">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Document and score</div>
@@ -24,5 +24,5 @@
 <div class="callout"><b>Why not write to the database?</b> Crux reads only, which is what makes it safe to point at production. A description added straight to one database is missing from every other, and <code>/drift</code> would rightly call it a hand change. As a migration, descriptions go through review like any change.</div>
 <p>On Bitwarden, which has none, <code>/describe TwoFactorRememberToken</code> drafted all 8 with a local qwen3:8b in about 15 seconds, the same in three runs. On PostgreSQL, drafts are written as <code>COMMENT ON</code>.</p>
 </article></div>
-<script src="../assets/site.js?v=9"></script>
+<script src="../assets/site.js?v=10"></script>
 </body></html>

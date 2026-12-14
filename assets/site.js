@@ -99,7 +99,7 @@
     ["Change safely", "branch", [["pull-requests", "Check a pull request"], ["ci", "CI and the GitHub Action"], ["designer", "Schema designer", "preview"], ["plan-mode", "Plan mode and checked fixes"], ["start-migrations", "Start from a database"]]],
     ["Document and score", "file", [["describe", "Document the database"], ["readiness", "SQL Readiness"]]],
     ["AI and tools", "plug", [["claude", "Crux for Claude", "new"], ["mcp", "MCP for AI tools"], ["ssms", "SSMS 22"], ["editors", "Editors", "preview"]]],
-    ["Reference", "list", [["postgres", "PostgreSQL"], ["flyway", "Flyway and layouts"], ["ef-core", "EF Core"], ["cli", "Command line"], ["security", "Security and privacy"], ["limits", "Limits and troubleshooting"]]],
+    ["Reference", "list", [["postgres", "PostgreSQL"], ["flyway", "Flyway and layouts"], ["ef-core", "EF Core"], ["azure-devops", "Azure DevOps", "preview"], ["cli", "Command line"], ["security", "Security and privacy"], ["limits", "Limits and troubleshooting"]]],
   ];
   window.CRUX.DOCS = DOCS.map(([g, , items]) => [g, items]);
   const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

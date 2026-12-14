@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quick start · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<title>Quick start · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
 <body data-root=".." data-page="docs-quickstart">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Get started</div>
@@ -10,12 +10,12 @@
 <h2>1. Add a repository</h2>
 <p>Open Crux and press <strong>+</strong> beside Databases. In Crux, a database is a repository of migrations.</p>
 <ul>
-  <li><strong>From a GitHub link:</strong> Crux clones it (blobless, so only the latest files come down at first). Private repositories work when the GitHub CLI is signed in (<code>gh auth login</code>); nothing ever asks for a password.</li>
+  <li><strong>From a link</strong> to GitHub or Azure Repos: Crux clones it (blobless, so only the latest files come down at first). Private GitHub repositories work when the GitHub CLI is signed in (<code>gh auth login</code>); for a private Azure DevOps project, click <strong>Sign in to Azure DevOps</strong> under the link (see <a href="azure-devops.html#signing-in">Signing in</a>). Nothing ever asks for a password.</li>
   <li><strong>From a folder</strong> of a repository on this computer. Nothing in it is changed.</li>
 </ul>
 <p>The migrations folder is found automatically (Flyway names, numbered or dated scripts, Prisma, golang-migrate, EF Core), or you can name it. No migrations yet? Choose <strong>No migrations yet</strong> to <a href="start-migrations.html">start from a running database</a>.</p>
 
-<figure class="shot small"><img src="../assets/shots/add-database.jpg" alt="Add a database dialog" loading="lazy"><figcaption>Add a database: from GitHub, from a folder on this machine, or from a running database with no migrations yet.</figcaption></figure>
+<figure class="shot small"><img src="../assets/shots/add-database.jpg" alt="Add a database dialog" loading="lazy"><figcaption>Add a database: from a link, from a folder on this machine, or from a running database with no migrations yet.</figcaption></figure>
 
 <h2>2. Ask why</h2>
 <p>Pick a model from the button beside <strong>Ask</strong> (Claude, NVIDIA's free models or a local Ollama model; see <a href="chat.html#models">Models</a>) and ask in plain words:</p>
@@ -51,9 +51,9 @@ crux serve                                    # the chat page at http://127.0.0.
 <h2>Next</h2>
 <ul>
   <li>Let Claude write migrations with Crux: <a href="claude.html">Crux for Claude</a>.</li>
-  <li>Check every pull request: <a href="ci.html">CI and the GitHub Action</a>.</li>
+  <li>Check every pull request: <a href="ci.html">CI and the GitHub Action</a>, or <a href="azure-devops.html#azure-pipelines">Azure Pipelines</a>.</li>
   <li>Use it inside SSMS: <a href="ssms.html">SSMS 22</a>.</li>
 </ul>
 </article></div>
-<script src="../assets/site.js?v=9"></script>
+<script src="../assets/site.js?v=10"></script>
 </body></html>

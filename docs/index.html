@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documentation · Crux</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<title>Documentation · Crux</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
 <body data-root=".." data-page="docs-index">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Get started</div>
@@ -19,7 +19,7 @@
   <li><strong>Read the migrations.</strong> Every script is parsed with Microsoft's T-SQL parser (ScriptDom), or PostgreSQL's own parser, in the order the scripts are applied. Flyway names are ordered by version; others by path, with numbers sorted as numbers.</li>
   <li><strong>Build a history.</strong> Each table and column gets a stable identity, so its history survives <code>sp_rename</code> and drop-and-recreate.</li>
   <li><strong>Find the commit.</strong> <code>git blame</code> finds the commit that wrote each statement.</li>
-  <li><strong>Find the reason.</strong> The GitHub API supplies the pull request for that commit, with its description, review discussion and linked issues.</li>
+  <li><strong>Find the reason.</strong> GitHub or Azure DevOps supplies the pull request for that commit, with its description, review discussion and linked issues or work items.</li>
   <li><strong>Answer.</strong> The model answers from that evidence only and cites each source. Where no reason was recorded, the answer says so.</li>
 </ol>
 <div class="callout info"><b>No Redgate product needed.</b> A Flyway project works as it is, including with the free Community edition, because Crux reads the same <code>.sql</code> files Flyway does.</div>
@@ -30,14 +30,14 @@
 <tr><td><a href="chat.html">Ask and explore</a></td><td>Cited chat answers, ready-made reports, diagrams, impact, comparing two points in time, reading any branch.</td></tr>
 <tr><td><a href="connect.html">Running database</a></td><td>Drift, deployments, sizes, index and column usage, Query Store, slower-after-deploy, quiet hours. Read-only, metadata only.</td></tr>
 <tr><td><a href="sandbox.html">Sandbox</a></td><td>Scripts run for real and rolled back; sample data, rehearsals, simulations, a query playground, database tests.</td></tr>
-<tr><td><a href="pull-requests.html">Change safely</a></td><td>Pull request checks, lock warnings, the GitHub Action, the schema designer, plan mode, baselines from a live database.</td></tr>
+<tr><td><a href="pull-requests.html">Change safely</a></td><td>Pull request checks, lock warnings, the GitHub Action and Azure Pipelines, the schema designer, plan mode, baselines from a live database.</td></tr>
 <tr><td><a href="describe.html">Document and score</a></td><td>Descriptions drafted from history; SQL Readiness for text-to-SQL.</td></tr>
 <tr><td><a href="claude.html">AI and tools</a></td><td>Claude Code plugin, MCP server, SSMS 22, VS Code and other editors.</td></tr>
 </table>
 
 <h2>Scope</h2>
-<p>SQL Server (including Azure SQL) and PostgreSQL; plain <code>.sql</code> migrations in Flyway, DbUp, Liquibase formatted SQL, Prisma, golang-migrate, dbmate or numbered/dated layouts, and EF Core migrations; repositories on GitHub or any folder on disk. See <a href="limits.html">Limits</a> for what it does not do yet.</p>
+<p>SQL Server (including Azure SQL) and PostgreSQL; plain <code>.sql</code> migrations in Flyway, DbUp, Liquibase formatted SQL, Prisma, golang-migrate, dbmate or numbered/dated layouts, and EF Core migrations; repositories on GitHub, in <a href="azure-devops.html">Azure Repos</a>, or any folder on disk. See <a href="limits.html">Limits</a> for what it does not do yet.</p>
 <div class="callout"><b>Formerly Schema Memory.</b> Anything saved under that name keeps working: data in <code>%LOCALAPPDATA%\SchemaMemory</code> is brought into Crux's data folder the first time Crux runs, and the <code>SCHEMA_MEMORY_*</code> environment variables are still read when the <code>CRUX_*</code> ones are not set.</div>
 </article></div>
-<script src="../assets/site.js?v=9"></script>
+<script src="../assets/site.js?v=10"></script>
 </body></html>

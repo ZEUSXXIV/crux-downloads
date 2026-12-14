@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Editors · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<title>Editors · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
 <body data-root=".." data-page="docs-editors">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / AI and tools</div>
@@ -14,7 +14,7 @@
 <tr><td>A merged migration</td><td>A note above the script with its commit or pull request, and above each statement what it changed and what became of it ("now Users.Email", "dropped later")</td></tr>
 <tr><td>A migration new on the branch</td><td>Checked as you write it, with the same checks as <code>/script</code>, plus notes on what uses what each statement touches</td></tr>
 </table>
-<p>It reads the migrations, git and GitHub only; it never connects to a database. On Bitwarden (554 migrations) a hover takes under a millisecond and a check about 50 ms.</p>
+<p>It reads the migrations, git and GitHub or Azure DevOps only; it never connects to a database. On Bitwarden (554 migrations) a hover takes under a millisecond and a check about 50 ms.</p>
 
 <h2>Setting it up</h2>
 <div class="tabs left" data-tabs="ed">
@@ -50,5 +50,5 @@ language-servers = ["crux"]</pre></div>
 <h2>The repository</h2>
 <p>The server works out which saved Crux database each workspace folder belongs to. For a folder with <code>.sql</code> files that no saved database covers, it asks <em>Add this repository to Crux?</em> The store is shared with the app and <code>crux serve</code>, so a repository added in one is there in the others. Saving a migration reads the history again.</p>
 </article></div>
-<script src="../assets/site.js?v=9"></script>
+<script src="../assets/site.js?v=10"></script>
 </body></html>

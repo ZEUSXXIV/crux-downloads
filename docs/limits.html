@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Limits and troubleshooting · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<title>Limits and troubleshooting · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
 <body data-root=".." data-page="docs-limits">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Reference</div>
@@ -10,7 +10,7 @@
 <h2>What it does not do yet</h2>
 <ul>
   <li>Databases other than SQL Server and PostgreSQL, or migrations written in application frameworks other than <a href="ef-core.html">EF Core</a>.</li>
-  <li>GitLab, Bitbucket or Azure DevOps as a repository host (<code>crux check</code> still runs in their CI).</li>
+  <li>GitLab or Bitbucket as a repository host (<code>crux check</code> still runs in their CI), or Azure DevOps Server installed on your own servers. <a href="azure-devops.html">Azure DevOps</a> Services is read.</li>
   <li>Reading the contents of external tickets such as Jira; ticket keys and links in a pull request are listed.</li>
   <li>Comparing check constraints, permissions or data with a connected database.</li>
   <li>Deadlocks, blocking and wait statistics, so for a slower query whose plan didn't change, Crux can't say what it waited on.</li>
@@ -31,13 +31,15 @@
 <tr><td>The migrations folder isn't found</td><td>Name it when adding the database, or pass <code>--migrations</code>; the error lists the folders with the most <code>.sql</code> files</td></tr>
 <tr><td>A script "could not be parsed"</td><td><code>crux stats</code> lists them. Answers still use the rest; differences involving such a script are flagged as possible reading gaps</td></tr>
 <tr><td>Private repository won't clone</td><td>Sign the GitHub CLI in (<code>gh auth login</code>) or sign in under Settings → GitHub</td></tr>
+<tr><td>Azure DevOps: "work items weren't read"</td><td>Git's own sign-in reads code only. Click <strong>Sign in to Azure DevOps</strong> under the link in Add a database, or set <code>AZURE_DEVOPS_EXT_PAT</code>; see <a href="azure-devops.html#signing-in">Signing in</a></td></tr>
+<tr><td>Azure Pipelines: Crux couldn't comment</td><td>Give the project's build service <strong>Contribute to pull requests</strong> on the repository (Project settings, Repositories, Security)</td></tr>
 <tr><td>GitHub rate limit</td><td>Set <code>GITHUB_TOKEN</code> or sign in; responses are cached under <code>.git/crux/</code></td></tr>
 <tr><td><code>/usage</code> shows sizes only</td><td>Grant <code>VIEW DATABASE STATE</code>; turn Query Store on for query detail</td></tr>
 <tr><td>LocalDB is slow to answer</td><td>LocalDB stops itself after idle minutes; the first request starts it again.</td></tr>
 <tr><td><code>/drift</code> in Git Bash becomes a path</td><td>Prefix the command with <code>MSYS_NO_PATHCONV=1</code></td></tr>
-<tr><td>The CI check can't find the base</td><td>Use <code>fetch-depth: 0</code> in <code>actions/checkout</code></td></tr>
+<tr><td>The CI check can't find the base</td><td>Use <code>fetch-depth: 0</code> in <code>actions/checkout</code>, or <code>fetchDepth: 0</code> on an Azure Pipelines checkout</td></tr>
 <tr><td>Anything else</td><td>Settings → About → <strong>Report a problem</strong>, then <a href="https://github.com/ZEUSXXIV/crux-downloads/issues">open an issue</a></td></tr>
 </table>
 </article></div>
-<script src="../assets/site.js?v=9"></script>
+<script src="../assets/site.js?v=10"></script>
 </body></html>

@@ -6,7 +6,7 @@
 <title>Features · Crux</title>
 <meta name="description" content="Every Crux feature: cited answers, reports, impact, pull request checks, drift, usage, the sandbox, sample data, rehearsals, simulations, the schema designer, SSMS, editors, CI and Claude.">
 <link rel="icon" href="assets/crux-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 </head>
 <body data-root="." data-page="features">
 <main>
@@ -33,7 +33,7 @@
     <div class="showcase" style="margin-bottom:40px">
       <div>
         <h2 style="font-size:2rem">The history of every table and column, with sources</h2>
-        <p class="muted">Crux reads every migration in order, then follows each change to its git commit and GitHub pull request, including the review discussion. Ask in plain words, or run a report with no model at all.</p>
+        <p class="muted">Crux reads every migration in order, then follows each change to its git commit and its pull request on GitHub or Azure DevOps, including the review discussion and linked work items. Ask in plain words, or run a report with no model at all.</p>
       </div>
       <figure class="shot crop"><img src="assets/shots/13-chat-runs-a-report.png" alt="Chat answering with a report and citations" loading="lazy"></figure>
     </div>
@@ -59,7 +59,7 @@
     <div class="grid g3">
       <a class="card" href="docs/pull-requests.html"><h3>Check a pull request</h3><p><code>/pr 8805</code> or <code>crux check</code>: drops and renames still in use, edited migrations, version clashes, NOT NULL without a default, narrowed columns, <code>SELECT *</code> views.</p><span class="more">Pull requests →</span></a>
       <a class="card" href="docs/pull-requests.html#how-long-a-change-would-hold-its-table"><h3>Lock and rewrite warnings</h3><p>How long a statement would hold a big table, how often it's queried, the quietest time to run it, and a safer way to write it.</p><span class="more">Lock warnings →</span></a>
-      <a class="card" href="docs/ci.html"><h3>GitHub Action</h3><p>Runs the check and the new scripts in a throwaway SQL Server on every pull request. One comment, annotations, separate checks, a nightly drift issue.</p><span class="more">CI →</span></a>
+      <a class="card" href="docs/ci.html"><h3>GitHub Action and Azure Pipelines</h3><p>Runs the check and the new scripts in a throwaway SQL Server on every pull request. One comment, annotations, separate checks; on GitHub, a nightly drift issue.</p><span class="more">CI →</span></a>
       <a class="card" href="docs/designer.html"><h3>Schema designer <span class="pill preview">preview</span></h3><p>Edit tables in a grid or in words. Crux writes the migration in your repository's style, safely: renames, batched NOT NULL, online indexes.</p><span class="more">Designer →</span></a>
       <a class="card" href="docs/plan-mode.html"><h3>Plan mode and checked fixes</h3><p>Plan a change as expand and contract steps, then generate one migration per step, checked together. SQL the model writes is checked before you see it.</p><span class="more">Plan mode →</span></a>
       <a class="card" href="docs/start-migrations.html"><h3>Start from a database</h3><p>No migrations yet? <code>crux baseline</code> writes them from a running database, as plain, Flyway, DbUp or Liquibase scripts, proven identical in a sandbox.</p><span class="more">Baseline →</span></a>
@@ -154,12 +154,12 @@
     <div class="cta">
       <img class="logo" src="assets/crux-logo.svg" alt="">
       <h2>Try it on your own repository</h2>
-      <p class="muted" style="max-width:560px;margin:0 auto 26px">Add a GitHub URL or a folder, and ask why. No database connection needed to start.</p>
+      <p class="muted" style="max-width:560px;margin:0 auto 26px">Add a GitHub or Azure Repos link, or a folder, and ask why. No database connection needed to start.</p>
       <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="download.html">Download Crux</a><a class="btn btn-lg" href="docs/quickstart.html">Quick start</a></div>
     </div>
   </div>
 </section>
 </main>
-<script src="assets/site.js?v=9"></script>
+<script src="assets/site.js?v=10"></script>
 </body>
 </html>

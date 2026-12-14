@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start from a database · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<title>Start from a database · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
 <body data-root=".." data-page="docs-start-migrations">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Change safely</div>
@@ -16,7 +16,7 @@
   <li><strong>Choose a format:</strong> plain numbered scripts, Flyway (with a <code>flyway.toml</code> and no password), DbUp, or Liquibase formatted SQL with a <code>changelog.xml</code>. Scripts come in the order they must run. 2,000+ objects get a file each, in folders by kind.</li>
   <li><strong>Check.</strong> Crux builds an empty database from the scripts in a sandbox, reads it back, compares it object by object, and removes it. "Identical" means nothing was missed.</li>
   <li><strong>Save.</strong> In a git repository, Crux starts a branch <code>crux/start-migrations</code> and commits only its own files. Nothing is pushed. The folder is added to Crux, already connected.</li>
-  <li><strong>Pull request, on a click:</strong> with a GitHub remote and Crux signed in, <strong>Push and open a pull request</strong> opens one with the check's result.</li>
+  <li><strong>Pull request, on a click:</strong> with a GitHub or Azure Repos remote and Crux signed in, <strong>Push and open a pull request</strong> opens one with the check's result.</li>
 </ol>
 <div class="callout"><b>Tell your migration tool the scripts already ran</b> on the existing database before running anything else there: <code>migrations/README.md</code> says how (<code>flyway baseline</code>, DbUp's <code>MarkAsExecuted</code>, <code>liquibase changelog-sync</code>). Crux never does it: that would write to the database.</div>
 
@@ -35,5 +35,5 @@
 <h2>Listed, never written</h2>
 <p>Users, roles and permissions; encrypted modules; .NET assemblies; server-wide triggers; selective XML and spatial indexes; Service Broker; partition functions and schemes; memory-optimized, graph and external tables; filegroups other than PRIMARY. Collation, compatibility level and database settings go in the README. LocalDB has no full-text search, so full-text objects are written but marked <strong>not checked</strong> there.</p>
 </article></div>
-<script src="../assets/site.js?v=9"></script>
+<script src="../assets/site.js?v=10"></script>
 </body></html>

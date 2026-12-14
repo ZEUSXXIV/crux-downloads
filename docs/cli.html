@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Command line · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<title>Command line · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
 <body data-root=".." data-page="docs-cli">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Reference</div>
@@ -52,6 +52,7 @@
 <tr><td><code>ANTHROPIC_API_KEY</code>, <code>NVIDIA_API_KEY</code>, <code>NVIDIA_BASE_URL</code></td><td>Model keys and endpoint</td></tr>
 <tr><td><code>OLLAMA_HOST</code>, <code>OLLAMA_CONTEXT</code></td><td>Ollama's address and context window</td></tr>
 <tr><td><code>GITHUB_TOKEN</code></td><td>GitHub access, or an existing GitHub CLI login</td></tr>
+<tr><td><code>AZURE_DEVOPS_EXT_PAT</code>, <code>SYSTEM_ACCESSTOKEN</code></td><td>Azure DevOps access; otherwise git's own sign-in or the Azure CLI's. See <a href="azure-devops.html#signing-in">Azure DevOps</a></td></tr>
 <tr><td><code>CRUX_HOME</code></td><td>Crux's data folder</td></tr>
 </table>
 
@@ -61,5 +62,5 @@ crux eval evals/recipes.json --facts-only          # no model, about 30 seconds<
 <p>Each case lists what a correct answer must say, must not say and must cite. <code>--repeat</code> reports PASS, FLAKY or FAIL per case, so models and prompts are compared on pass rates, not one run.</p>
 <div class="callout"><b>Git Bash:</b> write <code>MSYS_NO_PATHCONV=1</code> before a command with a report, or Git Bash turns <code>/drift</code> into a Windows path.</div>
 </article></div>
-<script src="../assets/site.js?v=9"></script>
+<script src="../assets/site.js?v=10"></script>
 </body></html>

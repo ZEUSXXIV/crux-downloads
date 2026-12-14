@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EF Core · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<title>EF Core · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
 <body data-root=".." data-page="docs-ef-core">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Reference</div>
@@ -32,16 +32,17 @@
 <h2>Tested on real projects</h2>
 <table>
 <tr><th>Project</th><th>Result</th></tr>
-<tr><td>bitwarden/server (PostgreSQL)</td><td>All 172 migrations, no parse errors. All 73 tables match EF Core's own model. It also found four columns that migrations add and never drop, which the model no longer lists.</td></tr>
-<tr><td>eShopOnWeb (SQL Server)</td><td>Both contexts match their models and build a sandbox on LocalDB</td></tr>
+<tr><td>bitwarden/server (PostgreSQL)</td><td>All 172 migrations, no parse errors, nothing left unread. All 73 tables match EF Core's own model. It also found four columns that migrations add and never drop, which the model no longer lists.</td></tr>
+<tr><td>Npgsql 8.0.11's own script (PostgreSQL)</td><td>All 744 statements for Bitwarden's 172 migrations written the same way</td></tr>
+<tr><td>EF Core 8.0.2's own script (SQL Server)</td><td>For eShopOnWeb's migrations and Crux's test migrations, every statement EF Core writes, Crux writes the same way</td></tr>
+<tr><td>eShopOnWeb (SQL Server)</td><td>Both contexts match their models and build a sandbox on LocalDB. <code>/drift</code> and <code>/deployed</code> work against a database with EF Core's history table.</td></tr>
 </table>
 
 <h2>Limits</h2>
 <ul>
   <li>Seed data (<code>InsertData</code>, <code>UpdateData</code>, <code>DeleteData</code>), code that decides at run time what to run, and a project's own <code>MigrationBuilder</code> extensions (other than ones that run an embedded script) aren't read. Each is noted in the SQL, and the rest of the migration still is.</li>
   <li>Scripts Crux writes, such as a planned change, are <code>.sql</code>. In an EF Core project, change the model and run <code>dotnet ef migrations add</code>, or put the SQL in <code>migrationBuilder.Sql(…)</code>.</li>
-  <li>A finding on an EF Core migration points at the line of the SQL Crux wrote for it, not at the C#.</li>
 </ul>
 </article></div>
-<script src="../assets/site.js?v=9"></script>
+<script src="../assets/site.js?v=10"></script>
 </body></html>

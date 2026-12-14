@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CI and the GitHub Action · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<title>CI and the GitHub Action · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
 <body data-root=".." data-page="docs-ci">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Change safely</div>
@@ -100,13 +100,16 @@ jobs:
 <tr><td><code>rehearse</code>, <code>rehearse-rows</code></td><td><code>auto</code>, 200000</td><td>Rehearse new scripts on production-shaped rows</td></tr>
 </table>
 
-<h2>Outside GitHub</h2>
-<p>The action wraps <code>crux check</code>, so the same check runs in Azure DevOps, GitLab, Jenkins or on your machine:</p>
+<h2>Azure Pipelines</h2>
+<p>For pull requests in Azure Repos, an <strong>Azure Pipelines template</strong> runs the same check: a throwaway SQL Server on the agent, one comment thread on the pull request, and statuses (<code>crux/migrations</code>, <code>crux/readiness</code>, <code>crux/tests</code>) a branch policy can require. See <a href="azure-devops.html#azure-pipelines">Azure DevOps</a>.</p>
+
+<h2>Elsewhere</h2>
+<p>The action wraps <code>crux check</code>, so the same check runs in GitLab, Jenkins or on your machine:</p>
 <pre>crux check --base origin/main                                   # read only, prints Markdown
-crux check --pr 42                                              # a GitHub pull request
+crux check --pr 42                                              # a GitHub or Azure Repos pull request
 export CRUX_SANDBOX="Server=localhost,1433;User Id=sa;Password=...;TrustServerCertificate=true"
 crux check --base origin/main --out report.md                   # also run the new scripts</pre>
-<p>Options include <code>--head</code>, <code>--migrations</code>, <code>--sandbox</code>, <code>--fail-on</code>, <code>--out</code>, <code>--summary</code>, <code>--label</code>, <code>--annotations</code>, <code>--connection</code> and <code>--production</code>.</p>
+<p>Options include <code>--head</code>, <code>--migrations</code>, <code>--sandbox</code>, <code>--fail-on</code>, <code>--out</code>, <code>--summary</code>, <code>--label</code>, <code>--annotations</code> (<code>github</code>, <code>azure</code> or <code>none</code>), <code>--comment</code> (Azure Repos), <code>--connection</code> and <code>--production</code>.</p>
 </article></div>
-<script src="../assets/site.js?v=9"></script>
+<script src="../assets/site.js?v=10"></script>
 </body></html>
