@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact and diagrams · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-impact">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Ask and explore</div>
+<h1>Impact and diagrams</h1>
+<p class="intro">Before you rename or drop something, see everything that uses it. Before you design, see everything it's linked to.</p>
+
+<h2 id="impact">/impact: what a change would affect</h2>
+<p><code>/impact Device.PushToken</code> reads the code of every view, procedure, function and trigger, as its latest migration defines it, with Microsoft's T-SQL parser rather than a text search, so a name in a comment or a string does not count. For each piece of code that uses the target it says how: names the column, writes to the table, calls the procedure, or selects <code>*</code> from it. Then it goes one step further, to the code that reads those views or calls those procedures. Each line cites the migration that last defined that code.</p>
+<figure class="shot crop"><img src="../assets/shots/10-impact.png" alt="/impact on Bitwarden's Device.PushToken"><figcaption>/impact on Bitwarden's Device.PushToken</figcaption></figure>
+<ul>
+  <li>A view that selects <code>*</code> is flagged: SQL Server keeps such a view's column list from when it was created, so after adding, dropping or reordering columns it needs <code>sp_refreshview</code>.</li>
+  <li>A column with a former name also lists any code still using the old name.</li>
+  <li>With a database connected, procedures and indexes that exist only there are included too.</li>
+  <li>A column is matched by name in code that also uses its table. Dynamic SQL built at run time and application code are not searched.</li>
+</ul>
+<div class="callout"><b>Want proof, not just a reading?</b> With a <a href="sandbox.html">sandbox</a>, every module is bound again after the change. Renaming <code>Organization.UseSso</code> in Bitwarden, the reading finds 6 objects that use it; the sandbox finds 31.</div>
+
+<h2 id="er">/er: a table and everything linked to it</h2>
+<p><code>/er Organization</code> draws the table in the middle with:</p>
+<ul>
+  <li><strong>Tables linked by foreign key:</strong> the ones it points at above, the ones pointing at it below, each with its key columns and crow's feet for one and many. Click one to draw it in turn.</li>
+  <li><strong>Indexes:</strong> columns marked <code>IX</code> when an index is on them, and the indexes listed at the foot, unique ones first. Hover one for its included columns and filter.</li>
+  <li><strong>Code that writes to it</strong> on the left, and <strong>code that only reads it</strong> on the right, on dotted lines. Views are marked V, procedures P, functions F. Click one to see its impact.</li>
+  <li><strong>Triggers:</strong> a ⚡ count in its heading.</li>
+</ul>
+<p>Switches above the diagram show or hide indexes, views, and procedures and functions.</p>
+
+<figure class="shot"><img src="../assets/shots/er-device.jpg" alt="/er Device: Device with its linked tables, the procedures that write to it and the views that read it" loading="lazy"><figcaption>/er Device: the tables it links to, the 9 procedures that write to it, the 2 views that read it, and its indexes.</figcaption></figure>
+
+<h2>Other diagrams</h2>
+<table>
+<tr><th>Diagram</th><th>What it draws</th></tr>
+<tr><td>Relationships</td><td>Cards with each table's key columns and types, the table asked about in the middle, right-angled lines with one-or-many ends, dashed for nullable keys. Up to 24 linked tables.</td></tr>
+<tr><td>Timeline</td><td>A card per day or month, each change coloured by kind. A table created in a period is one line, not a line per column.</td></tr>
+<tr><td>Activity</td><td>A bar chart of changes by author, month, year or table.</td></tr>
+<tr><td>Where it came from</td><td>The change, with its migration, commit and pull request, each opening on GitHub.</td></tr>
+<tr><td>Custom</td><td>The model's own sketch, marked "Based on the model's assumptions, not checked", with what it assumed.</td></tr>
+</table>
+<div class="grid g2">
+<figure class="shot"><img src="../assets/shots/timeline.jpg" alt="Timeline diagram of October 2026" loading="lazy"><figcaption>The timeline in /changes 2026-10: a card per day, each change coloured by kind.</figcaption></figure>
+<figure class="shot"><img src="../assets/shots/activity.jpg" alt="Activity chart of changes by month in 2026" loading="lazy"><figcaption>/activity 2026: changes by month.</figcaption></figure>
+</div>
+<p><strong>Expand</strong> redraws a diagram for the whole window; <strong>Download image</strong> saves an SVG in the page's light or dark colours; <strong>Copy source</strong> gives Mermaid, which GitHub draws natively. The Mermaid library is bundled, so nothing is loaded from the internet.</p>
+
+<h2 id="history">Visual history <span class="pill preview">preview</span></h2>
+<p><strong>Visual history</strong> on a database's page watches the tables grow, migration by migration, with the commit and pull request behind each change.</p>
+<ul>
+  <li><strong>The map:</strong> every table as it was at that point. Drag to move, scroll to zoom, and click a table for its story.</li>
+  <li><strong>The timeline</strong> along the bottom: play it, or click along it to go to any migration.</li>
+  <li><strong>What changed:</strong> the migration at that point, what it changed, and links to its commit and pull request.</li>
+  <li><strong>Follow one table:</strong> find a table by name to follow it through time. <strong>Dropped tables</strong> adds the tables that were removed.</li>
+</ul>
+<figure class="shot"><img src="../assets/shots/history.jpg" alt="Visual history following Bitwarden's Device table" loading="lazy"><figcaption>Following Device through 554 migrations: its neighbours on the map, and every change to it from 2017 to 2026.</figcaption></figure>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

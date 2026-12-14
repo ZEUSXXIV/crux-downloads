@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document the database · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-describe">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Document and score</div>
+<h1>Document the database</h1>
+<p class="intro"><code>MS_Description</code> is SQL Server's standard place for a table's or column's description; SSMS and most documentation tools show it. Few databases have many, because writing them is tedious and the person who knew why a column exists has often moved on. Crux has the raw material for each one.</p>
+
+<h2 id="undocumented">/undocumented</h2>
+<p>Counts the tables and columns with no description and lists the tables to document first, most-used first (by how many views and procedures use them). Descriptions are read from the migrations' <code>sp_addextendedproperty</code>, <code>sp_updateextendedproperty</code> and <code>sp_dropextendedproperty</code> calls and, with a database connected, from <code>sys.extended_properties</code>. Descriptions the database has but the migrations don't are listed apart: other environments lack them. <code>/undocumented Device</code> shows one table's columns.</p>
+
+<h2 id="describe">/describe</h2>
+<p><code>/describe Device</code> drafts a description for the table and each column without one, from the same history as every other answer.</p>
+<ul>
+  <li>Each draft <strong>cites its sources</strong>, or says it came from the name and type alone.</li>
+  <li>Where the history doesn't say what something is for, the draft is <strong>left blank</strong> rather than guessed.</li>
+  <li>The drafts come in a review table and a script that adds each description, or updates it, so it can run more than once. Up to 25 columns at a time.</li>
+</ul>
+<figure class="shot crop"><img src="../assets/shots/16-describe.png" alt="/describe on Bitwarden's Device table"><figcaption>/describe on Bitwarden's Device table</figcaption></figure>
+
+<h2>Save as a migration</h2>
+<p>Under the script, <strong>Save as a migration</strong> writes it into the migrations folder with the next name in the repository's own style. It asks first, never overwrites, and never commits or pushes. The next question reads it, so <code>/undocumented</code> counts it straight away.</p>
+<div class="callout"><b>Why not write to the database?</b> Crux reads only, which is what makes it safe to point at production. A description added straight to one database is missing from every other, and <code>/drift</code> would rightly call it a hand change. As a migration, descriptions go through review like any change.</div>
+<p>On Bitwarden, which has none, <code>/describe TwoFactorRememberToken</code> drafted all 8 with a local qwen3:8b in about 15 seconds, the same in three runs. On PostgreSQL, drafts are written as <code>COMMENT ON</code>.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample data · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-sample-data">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Sandbox</div>
+<h1>Sample data <span class="pill preview">preview</span></h1>
+<p class="intro"><strong>Sample data</strong> on a database's page, or <code>/sample</code>, fills the sandbox's tables with made-up rows, so a query returns something and a script runs against data. Nothing is copied from any database: every value is worked out from the migrations.</p>
+
+<figure class="shot"><img src="../assets/shots/sample-data.jpg" alt="Sample data page with Bitwarden's Organization table filled" loading="lazy"><figcaption>Bitwarden's 72 tables filled at Small: 16,100 made-up rows. Each column's label says what kind of value it gets.</figcaption></figure>
+
+<h2>Rows that fit</h2>
+<ul>
+  <li><strong>Keys and checks hold.</strong> Foreign keys point at rows that exist, unique columns don't repeat, and checks Crux can read (<code>IN</code>, <code>BETWEEN</code>, <code>&gt;</code>, lengths, "one of these columns") are met. A <code>UserId</code> with no foreign key still points at <code>User</code>. Values your procedures compare with (<code>WHERE Status = 2</code>) are used.</li>
+  <li><strong>Values that look right</strong>, from each column's name and type: names, emails (only at <code>example.com</code>), prices, dates that come after the dates they should.</li>
+  <li><strong>The same every time.</strong> A seed decides every value; <strong>Shuffle</strong> picks another.</li>
+</ul>
+
+<h2>Shape it your way</h2>
+<ul>
+  <li><strong>Yours to change.</strong> The label under a column says what it gets; click it for another kind of value, your own values or NULL. A table's row count can be typed over.</li>
+  <li><strong>As uneven as you like.</strong> <code>Order.CustomerId</code> can give each customer about the same, or 90% of the orders to one, to see what your largest customer does to a query.</li>
+  <li><strong>Shares:</strong> 90% shipped, 10% cancelled. Where a procedure reads a column as JSON, it gets JSON.</li>
+  <li><strong>Values that go together:</strong> a cancel date only where the status is cancelled; a city in the country; prices between 10 and 500; patterns like <code>INV-######</code>.</li>
+</ul>
+
+<h2>Or say it</h2>
+<p>Type what the data should be like ("cancelled orders have a cancel date, and products are medicines"), or after <code>/sample</code> in the chat. Crux lists what it would change, with a few rows as they would be. Leave out any line, then use them; <strong>Undo</strong> takes them back. <strong>Make everything realistic</strong> finds values that seem wrong for your database and offers better ones.</p>
+<div class="callout safe"><b>The model changes the rules, not the rows.</b> It is told table and column names, types and what each gets: never a row, and it writes no SQL. Crux still makes the rows. Without a model, plain sentences such as "80% of orders have status 3" still work.</div>
+
+<h2>How much</h2>
+<table>
+<tr><th>Size</th><th>Rows</th></tr>
+<tr><td>Small</td><td>Up to 500 a table</td></tr>
+<tr><td>Large</td><td>Up to 50,000 a table</td></tr>
+<tr><td>Like production</td><td>The share you choose of each table's rows in the connected database (only the counts are read)</td></tr>
+</table>
+<p>Bitwarden's 72 tables take about 6 seconds at Small and half a minute at Large; a million rows take about a minute on LocalDB. Triggers are off while their table is filled; checks and foreign keys stay on. <strong>Clear</strong> puts the sandbox back. Scripts then run on the rows and are rolled back, so a column added as <code>NOT NULL</code> with no default fails there as it would in production. Needs a SQL Server sandbox.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

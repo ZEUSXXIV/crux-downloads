@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick start · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-quickstart">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Get started</div>
+<h1>Quick start</h1>
+<p class="intro">From install to a cited answer, a pull request check and a script run in the sandbox.</p>
+
+<h2>1. Add a repository</h2>
+<p>Open Crux and press <strong>+</strong> beside Databases. In Crux, a database is a repository of migrations.</p>
+<ul>
+  <li><strong>From a GitHub link:</strong> Crux clones it (blobless, so only the latest files come down at first). Private repositories work when the GitHub CLI is signed in (<code>gh auth login</code>); nothing ever asks for a password.</li>
+  <li><strong>From a folder</strong> of a repository on this computer. Nothing in it is changed.</li>
+</ul>
+<p>The migrations folder is found automatically (Flyway names, numbered or dated scripts, Prisma, golang-migrate, EF Core), or you can name it. No migrations yet? Choose <strong>No migrations yet</strong> to <a href="start-migrations.html">start from a running database</a>.</p>
+
+<figure class="shot small"><img src="../assets/shots/add-database.jpg" alt="Add a database dialog" loading="lazy"><figcaption>Add a database: from GitHub, from a folder on this machine, or from a running database with no migrations yet.</figcaption></figure>
+
+<h2>2. Ask why</h2>
+<p>Pick a model from the button beside <strong>Ask</strong> (Claude, NVIDIA's free models or a local Ollama model; see <a href="chat.html#models">Models</a>) and ask in plain words:</p>
+<pre>Why does Organization.UseSso exist?
+What changed in the database last month?
+Who added the index on Cipher.UserId, and why?</pre>
+<p>The page shows each lookup as it happens, then the answer with citations: <span class="cite">M3</span> opens the migration at the line, <span class="cite">C2</span> the commit, <span class="cite">P1</span> the pull request.</p>
+
+<figure class="shot"><img src="../assets/shots/home.jpg" alt="A database's home page in Crux" loading="lazy"><figcaption>A database's page: counts from its migrations, the connected database, the sandbox and the previews.</figcaption></figure>
+
+<h2>3. Run a report</h2>
+<p>Type <code>/</code> in the question box for a <a href="reports.html">report</a>. Reports need no model: the facts come straight from the history, the same every time.</p>
+<pre>/explain Organization
+/impact Device.PushToken
+/compare v2026.9.0..v2026.10.0
+/pr my-branch</pre>
+
+<h2>4. Set up the sandbox</h2>
+<p>In the side panel, choose <strong>Sandbox → Set up a sandbox…</strong>. LocalDB is filled in when it is installed; or choose <strong>Run one in Docker</strong>. Crux builds a database from your migrations (Bitwarden's 560 build on LocalDB in about 12 seconds) and from then on runs every script you check in it, then rolls it back. See <a href="sandbox.html">The sandbox</a>.</p>
+
+<h2>5. Connect a running database (optional)</h2>
+<p>From the database's menu choose <strong>Connect to a running database…</strong>. A login with <code>VIEW DEFINITION</code> is enough (add <code>VIEW DATABASE STATE</code> for usage). Then try <code>/drift</code>, <code>/deployed</code> and <code>/usage</code>. See <a href="connect.html">Connect and drift</a>.</p>
+
+<h2>From the command line</h2>
+<pre>crux stats                                    # what was found, including scripts that could not be parsed
+crux timeline Organization.UseSso             # the recorded history, with links
+crux why Organization.UseSso                  # the timeline plus a cited answer
+crux chat "/explain Organization"             # any report
+crux report /drift --connection "Server=…"    # one report, no model, for a script or CI
+crux serve                                    # the chat page at http://127.0.0.1:5177</pre>
+<div class="callout"><b>Git Bash:</b> write <code>MSYS_NO_PATHCONV=1</code> before a command with a report, or Git Bash turns <code>/drift</code> into a Windows path.</div>
+
+<h2>Next</h2>
+<ul>
+  <li>Let Claude write migrations with Crux: <a href="claude.html">Crux for Claude</a>.</li>
+  <li>Check every pull request: <a href="ci.html">CI and the GitHub Action</a>.</li>
+  <li>Use it inside SSMS: <a href="ssms.html">SSMS 22</a>.</li>
+</ul>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

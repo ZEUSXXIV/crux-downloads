@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CI and the GitHub Action · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-ci">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Change safely</div>
+<h1>CI and the GitHub Action</h1>
+<p class="intro">Crux checks every pull request's migrations before they're merged. It reads the scripts, <strong>runs</strong> them on a throwaway SQL Server, comments with what would break, and fails the check if something would.</p>
+<table>
+<tr><th>Layer</th><th>What it finds</th></tr>
+<tr><td><strong>Reading</strong></td><td>Drops and renames still in use, edits to migrations that already exist, duplicate or out-of-order versions, NOT NULL without a default, narrowed columns, <code>SELECT *</code> views</td></tr>
+<tr><td><strong>Running</strong></td><td>SQL Server's own errors on the script's line, and every view, procedure, function and trigger that no longer compiles</td></tr>
+</table>
+<div class="callout safe"><b>Runs on your runner.</b> No Crux server, nothing to host. Code and scripts never leave the runner; no model or AI service is used. Free apart from runner minutes (usually one to two).</div>
+
+<h2>Set it up</h2>
+<ol class="steps">
+<li>Create <code>.github/workflows/crux.yml</code> in the repository with your migrations:
+<pre>name: Crux
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write   # to comment on the pull request
+  checks: write          # to show the parts as separate checks
+
+jobs:
+  migrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0     # the check reads both sides from git
+      - uses: ZEUSXXIV/crux-action@v1</pre></li>
+<li>If Crux picks the wrong migrations folder, name it: <code>with: { migrations: db/migrations }</code> (several: <code>db/core;db/reporting</code>).</li>
+<li>Open a pull request that adds a migration. Within a couple of minutes the <strong>Crux / migrations</strong> check appears, with a comment.</li>
+<li>Optional: require <strong>Crux / migrations</strong> in <strong>Settings → Branches</strong> (or Rulesets) so a breaking migration can't be merged.</li>
+</ol>
+<p>The runner must be Linux with Docker (GitHub's Ubuntu runners have both), because SQL Server runs in a container.</p>
+
+<h2>What you get on a pull request</h2>
+<ul>
+  <li><strong>One comment</strong>, updated in place on every push: findings, the scripts in the change, the schema before and after, how the sandbox was built, and what ran.</li>
+  <li><strong>Annotations</strong> beside the lines in <strong>Files changed</strong>.</li>
+  <li><strong>The job summary</strong>, with the whole report (useful for forks, which can't comment).</li>
+  <li><strong>Separate checks</strong>: Crux · migrations, Crux · SQL Readiness, Crux · database tests, Crux · rehearsal, so branch protection can require some and leave others advisory.</li>
+</ul>
+<p>Exit code 0 passes, 2 means findings at or above <code>fail-on</code>, anything else means Crux couldn't run the check. If the sandbox can't be built at all, that is a warning, not the change's fault.</p>
+
+<figure class="shot"><img src="../assets/shots/ci-pr-comment.jpg" alt="Crux's comment on a pull request" loading="lazy"><figcaption>On a public test repository: the pull request drops an index and a column that production still uses, and the comment says how much production still uses them.</figcaption></figure>
+
+<h2 id="production-snapshot">Production: sizes, use and rehearsals</h2>
+<p>CI shouldn't be given a way into production. So Crux writes what it needs into a small file. Run this anywhere that can reach production, with a metadata-only login:</p>
+<pre>crux snapshot --connection "Server=prod-sql;Database=Shop;User Id=crux_reader;Password=…" --out crux-production.json</pre>
+<p>It holds the structure, each table's rows and size and the server's edition, index read and write counts, which tables and columns queries read (names and counts only), and quiet hours. Never a row, never query text. Commit it at the top of the repository; the action finds it by itself. With it, the check:</p>
+<ul>
+  <li><strong>warns when the change drops or renames something production still uses</strong>: an index read thousands of times a day, a table or column queries read, including queries sent by applications;</li>
+  <li><strong>sizes what each statement costs</strong> against the table's rows, edition, busyness and quiet hours;</li>
+  <li><strong>rehearses</strong> each new script on made-up rows shaped like production's (up to 200,000 a table), timing it, watching what it blocks, and scaling the time to production's size.</li>
+</ul>
+
+<h2>A nightly drift check</h2>
+<pre># .github/workflows/crux-drift.yml
+name: Crux drift check
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: ZEUSXXIV/crux-action/drift@v1
+        with:
+          connection: ${{ secrets.CRUX_PRODUCTION }}
+          snapshot: true</pre>
+<p>It keeps <strong>one GitHub issue</strong> open while production has drifted, updates it each night, and closes it once production matches again.</p>
+
+<h2>Inputs</h2>
+<table>
+<tr><th>Input</th><th>Default</th><th>What it does</th></tr>
+<tr><td><code>migrations</code></td><td>found</td><td>The migrations folder(s)</td></tr>
+<tr><td><code>base</code></td><td>the PR's base</td><td>The branch or commit to compare with</td></tr>
+<tr><td><code>fail-on</code></td><td><code>error</code></td><td><code>error</code>, <code>warning</code> or <code>never</code></td></tr>
+<tr><td><code>comment</code></td><td><code>true</code></td><td>Comment on the pull request</td></tr>
+<tr><td><code>sandbox</code></td><td><code>true</code></td><td>Run the new scripts in a throwaway SQL Server</td></tr>
+<tr><td><code>separate-checks</code></td><td><code>true</code></td><td>One check per part (needs <code>checks: write</code>)</td></tr>
+<tr><td><code>version</code></td><td><code>latest</code></td><td>The Crux version to download</td></tr>
+<tr><td><code>sql-server-image</code></td><td>2022-latest</td><td>The SQL Server container, e.g. to match production</td></tr>
+<tr><td><code>readiness</code>, <code>readiness-*</code></td><td>on</td><td>Measure and gate <a href="readiness.html">SQL Readiness</a></td></tr>
+<tr><td><code>seed</code>, <code>tests</code></td><td>found</td><td>Seed data and database tests folders</td></tr>
+<tr><td><code>tests-fail-on</code></td><td><code>new</code></td><td><code>new</code>, <code>any</code> or <code>never</code></td></tr>
+<tr><td><code>production</code></td><td><code>crux-production.json</code></td><td>A production snapshot, or <code>none</code></td></tr>
+<tr><td><code>production-connection</code></td><td></td><td>Production's connection from a secret, instead of a snapshot</td></tr>
+<tr><td><code>rehearse</code>, <code>rehearse-rows</code></td><td><code>auto</code>, 200000</td><td>Rehearse new scripts on production-shaped rows</td></tr>
+</table>
+
+<h2>Outside GitHub</h2>
+<p>The action wraps <code>crux check</code>, so the same check runs in Azure DevOps, GitLab, Jenkins or on your machine:</p>
+<pre>crux check --base origin/main                                   # read only, prints Markdown
+crux check --pr 42                                              # a GitHub pull request
+export CRUX_SANDBOX="Server=localhost,1433;User Id=sa;Password=...;TrustServerCertificate=true"
+crux check --base origin/main --out report.md                   # also run the new scripts</pre>
+<p>Options include <code>--head</code>, <code>--migrations</code>, <code>--sandbox</code>, <code>--fail-on</code>, <code>--out</code>, <code>--summary</code>, <code>--label</code>, <code>--annotations</code>, <code>--connection</code> and <code>--production</code>.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

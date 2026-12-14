@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQL · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-postgres">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Reference</div>
+<h1>PostgreSQL</h1>
+<p class="intro">Crux reads PostgreSQL migrations as well as SQL Server's. Everything that comes from the migrations and their history works the same way: why and when, <code>/impact</code>, <code>/pr</code>, <code>crux check</code>, reports, diagrams, comparisons and MCP. A running PostgreSQL database can be connected for <code>/drift</code>, <code>/deployed</code>, <code>/usage</code>, sizes and lock warnings.</p>
+
+<h2>How Crux reads it</h2>
+<p>With <strong>PostgreSQL's own parser</strong>: libpg_query, the code inside PostgreSQL 17 extracted as a library. Anything PostgreSQL accepts, Crux reads the same way, including dollar-quoted bodies, <code>CONCURRENTLY</code>, <code>NOT VALID</code> and <code>USING</code> casts. It was checked against every migration in Cal.com, Documenso, Mattermost, Kestra and Conductor (more than 1,000 scripts) without a parse error.</p>
+<ul>
+  <li><strong>Tables and columns</strong> through renames, drops and partial changes (<code>ALTER COLUMN … TYPE</code>, <code>SET NOT NULL</code>, <code>SET DEFAULT</code>…).</li>
+  <li><strong>Keys and indexes</strong>, including partial and expression indexes and <code>INCLUDE</code>.</li>
+  <li><strong>Views, materialized views, functions, procedures and triggers</strong>, and what each uses, including every statement inside a PL/pgSQL body.</li>
+  <li><strong><code>COMMENT ON</code></strong>, PostgreSQL's description; <code>/describe</code> writes drafts as <code>COMMENT ON</code>.</li>
+  <li><strong><code>DO</code> blocks</strong> and <strong><code>SET search_path</code></strong>.</li>
+</ul>
+
+<h2>Migration layouts</h2>
+<table>
+<tr><th>Layout</th><th>Example</th></tr>
+<tr><td>Flyway</td><td><code>V12__add_bookings.sql</code>, <code>R__views.sql</code></td></tr>
+<tr><td>Prisma</td><td><code>prisma/migrations/20230102030405_add_bookings/migration.sql</code></td></tr>
+<tr><td>golang-migrate, dbmate</td><td><code>000012_add_bookings.up.sql</code> (<code>.down.sql</code> is left out)</td></tr>
+<tr><td>Numbered or dated</td><td><code>001_users.sql</code>, <code>2024-01-02_add.sql</code></td></tr>
+</table>
+
+<h2>Connecting</h2>
+<p>Host, port, database, user, password and SSL mode (<em>Prefer</em> by default; <em>Require</em>, <em>Verify CA</em> or <em>Verify full</em>), or a connection string:</p>
+<pre>postgresql://crux_reader:secret@db.example.com:5432/shop?sslmode=require</pre>
+<p>Crux's session is set to read only, so the server itself refuses anything else. A user that only reads:</p>
+<pre>CREATE ROLE crux_reader LOGIN PASSWORD '...';
+GRANT CONNECT ON DATABASE shop TO crux_reader;
+GRANT SELECT ON public._prisma_migrations TO crux_reader;   -- or flyway_schema_history, or schema_migrations
+GRANT pg_read_all_stats TO crux_reader;                     -- to see every user's queries in /usage</pre>
+<p>Queries in <code>/usage</code> come from <code>pg_stat_statements</code>; most hosts (Amazon RDS, Azure, Google Cloud SQL, Supabase, Neon) can switch it on. Without it, <code>/usage</code> still shows sizes and table and index reads and writes.</p>
+
+<h2>What /drift compares</h2>
+<p>Tables, columns, keys, foreign keys, indexes, views, functions, procedures and triggers, allowing for how PostgreSQL rewrites things (<code>SERIAL</code> is <code>integer</code>, <code>VARCHAR(26)</code> is <code>character varying(26)</code>, views by what they use). Checked on Documenso, Mattermost and Conductor with no false differences.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li>No query plans or "slower after a deployment": those come from SQL Server's Query Store.</li>
+  <li>Quiet hours take a week of hourly readings (<code>crux usage-snapshot</code> hourly helps).</li>
+  <li>golang-migrate records only the newest version, so <code>/deployed</code> can't say when each ran.</li>
+  <li>No sandbox for PostgreSQL yet, and the schema designer is SQL Server only.</li>
+</ul>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

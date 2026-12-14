@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSMS 22 · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-ssms">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / AI and tools</div>
+<h1>Crux in SSMS 22</h1>
+<p class="intro">Crux adds itself to SQL Server Management Studio 22, so you can ask why something exists, or check a script, without leaving SSMS.</p>
+
+<h2>Object Explorer</h2>
+<p>Right-click a table, column, view, procedure or function, then <strong>Crux</strong>:</p>
+<table>
+<tr><th>Item</th><th>Opens</th></tr>
+<tr><td>Why does this exist?</td><td><code>/explain</code> for a table, <code>/column</code> for a column: when and why, and every change since, with sources</td></tr>
+<tr><td>What depends on it?</td><td><code>/impact</code>: foreign keys, indexes, and code that uses it</td></tr>
+<tr><td>How is it used? / Does anything run it?</td><td><code>/usage</code>: size, reads and writes, queries and quiet hours, when connected</td></tr>
+</table>
+
+<h2>The query editor</h2>
+<ul>
+  <li><strong>Crux: Check this script</strong> (or the selected script) checks it the way Crux checks a pull request, before you run it: dropping or renaming what code still uses, risky column changes, and with a database connected, statements that would lock a big table and when it's quietest. Nothing runs on your databases. With a <a href="sandbox.html">sandbox</a>, it also runs there and is rolled back.</li>
+  <li><strong>Crux: Explain &lt;name&gt;</strong>, when a table or column name is selected.</li>
+</ul>
+
+<h2>Quick look, status bar, and "why did it fail?"</h2>
+<ul>
+  <li><strong>Quick look</strong> (<kbd>Ctrl</kbd>+<kbd>K</kbd>, <kbd>Ctrl</kbd>+<kbd>Q</kbd> on a name) opens a small card in SSMS's colours: columns, when it was made and last changed with its pull request, former names, size, and what uses it. It asks neither a model nor the database, so it opens at once. Hovering a name shows a shorter tip.</li>
+  <li><strong>The status bar</strong> item follows what's selected (<code>Crux · Organization · 2017 · used by 45</code>).</li>
+  <li><strong>Why a query failed:</strong> when a query fails because a table, view, procedure or column isn't there, the item reads <strong>⚠ Crux: why?</strong>. Its card says what the migrations say happened to each missing name: renamed (to what, in which script), dropped, in a migration this database hasn't run, or never there (with the nearest names). <strong>Copy fixed query</strong> puts the query with renamed names changed on the clipboard.</li>
+</ul>
+
+<h2>The Crux panel</h2>
+<p>Answers open in the <strong>Crux panel</strong>, docked in SSMS: Crux's own page in a layout for a narrow window, following SSMS's light or dark theme. <strong>View → Other Windows → Crux</strong> opens it on its own.</p>
+<figure class="shot"><img src="../assets/shots/panel-compact.jpg" alt="Crux's page in a narrow panel"></figure>
+<p>Crux matches the SSMS connection to the Crux database connected to the same server and database. When none or two are, the panel asks once and remembers.</p>
+
+<h2>Installing</h2>
+<p>Setup shows <strong>Add Crux to SSMS 22</strong> when SSMS 22 is installed. SSMS loads extensions only from its own folder under Program Files, so Windows asks for permission once; Crux writes a single small file there, pointing at the extension in your Crux install. Updating Crux updates the extension with no further prompt. Restart SSMS afterwards. Uninstalling Crux removes it from SSMS too.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

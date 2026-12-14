@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Readiness · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-readiness">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Document and score</div>
+<h1>SQL Readiness</h1>
+<p class="intro"><code>/readiness</code> scores from 0 to 100 how ready the connected database is for a model to write SQL against it: <strong>Ready</strong> at 80 or more, <strong>Needs work</strong> from 50, <strong>Not ready</strong> below.</p>
+
+<figure class="shot"><img src="../assets/shots/readiness.jpg" alt="SQL Readiness report" loading="lazy"><figcaption>/readiness on the Bitwarden stand-in: 78 out of 100, Needs work. Descriptions score 7; the rest are 71 or more.</figcaption></figure>
+
+<h2>The nine checks</h2>
+<div class="grid g3" style="margin-bottom:1.4em">
+  <div class="card"><h3>Relationships</h3><p>Declared as foreign keys</p></div>
+  <div class="card"><h3>Clear names</h3><p>Column names that say what they hold</p></div>
+  <div class="card"><h3>Descriptions</h3><p>Tables and columns documented</p></div>
+  <div class="card"><h3>Consistent names</h3><p>The same thing called the same across tables</p></div>
+  <div class="card"><h3>Sensible types</h3><p>Data types that fit the data</p></div>
+  <div class="card"><h3>No near-duplicates</h3><p>No tables that are almost copies</p></div>
+  <div class="card"><h3>Logic in sight</h3><p>Rather than hidden in triggers</p></div>
+  <div class="card"><h3>Coded values explained</h3><p>Status 1, 2, 3 mean something written down</p></div>
+  <div class="card"><h3>Clean values</h3><p>Values a model can rely on</p></div>
+</div>
+<p>Columns that may hold personal data, and big tables with no index, are flagged apart, so the score can't look good while they are left.</p>
+<p>The scan reads only the catalog and statistics. <code>/readiness sampling</code> also reads a small sample of each table, kept as counts and rates; no row is ever stored or sent anywhere.</p>
+
+<h2>Fixing what it finds</h2>
+<ul>
+  <li><strong>Missing descriptions:</strong> <a href="describe.html">/describe</a> drafts them from the history, with sources.</li>
+  <li><strong>Unclear names:</strong> check them with <a href="impact.html">/impact</a> before renaming.</li>
+  <li><strong>Foreign keys and renames:</strong> the scan writes these as scripts. Each has <strong>Check</strong>, which runs it in the sandbox, and <strong>Save as a migration</strong>.</li>
+</ul>
+<p>Crux never changes the database itself. Scans are kept, so the side panel shows the latest score and how it moved.</p>
+
+<h2>Command line and CI</h2>
+<pre>crux readiness --out report.html        # the full report, as a self-contained page
+crux readiness --min-score 70           # exits with 2 below 70, as a gate in CI</pre>
+<p>The GitHub Action measures what each pull request does to the score and can fail on a drop or new findings (<code>readiness-max-drop</code>, <code>readiness-min-score</code>, <code>readiness-fail-on-new</code>). AI tools get the score through the <code>get_readiness</code> MCP tool.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

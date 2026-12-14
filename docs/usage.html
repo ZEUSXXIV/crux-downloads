@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage and growth · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-usage">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Running database</div>
+<h1>Usage and growth</h1>
+<p class="intro">SQL Server keeps its own records of how a database is used. <code>/usage</code> reads them, so someone without access to production can ask whether a table is still used, how big it is and what reads it.</p>
+<div class="callout"><b>One more permission:</b> <code>GRANT VIEW DATABASE STATE TO [login]</code> lets the login read these statistics and nothing else. Without it, <code>/usage</code> still shows sizes and says what it could not read.</div>
+
+<h2>What it reads</h2>
+<table>
+<tr><th></th><th>From</th><th>What you learn</th></tr>
+<tr><td><strong>Sizes</strong></td><td><code>sys.partitions</code>, <code>sys.allocation_units</code></td><td>Rows and space per table</td></tr>
+<tr><td><strong>Index usage</strong></td><td><code>sys.dm_db_index_usage_stats</code></td><td>Seeks, scans, lookups and writes per index, and when each was last read. Counts restart with the server, so "never read" means "not since then"</td></tr>
+<tr><td><strong>Queries</strong></td><td>Query Store</td><td>For the last 30 days, which queries used each table, how often and how long. Query text is parsed where it is read and dropped, because literal values can be customers' data</td></tr>
+</table>
+
+<h2>What it tells you</h2>
+<ul>
+  <li><strong>Columns no query reads.</strong> A column counts as read when a query names it anywhere but an <code>INSERT</code> list or the left of a <code>SET</code>, or selects <code>*</code>. Queries through a view count for the view's columns. Crux can wrongly say a column is read, never wrongly say it is unread.</li>
+  <li><strong>Views and procedures:</strong> <code>/usage &lt;name&gt;</code> gives how often and how long it ran in 30 days, its heaviest statements, the tables it uses. <code>/usage</code> alone lists procedures and views nothing used.</li>
+  <li><strong>Quiet hours:</strong> a heatmap of the week, and once a week is covered, its quietest two hours. Each <code>/pr</code> warning names the table's quietest time.</li>
+</ul>
+
+<figure class="shot crop"><img src="../assets/shots/usage-table.jpg" alt="/usage dbo.Device on a connected database" loading="lazy"><figcaption>/usage dbo.Device: size, indexes and the queries Query Store recorded, each named by the procedure it runs in.</figcaption></figure>
+
+<h3 id="slower-after-a-deployment">Slower after a deployment</h3>
+<p>Lining up Query Store's daily figures with the history table, a query on a table a script changed that averaged at least twice as long in the 7 days after as in the 7 before (50+ runs each side) is listed under the script in <code>/deployed</code> and in <code>/usage &lt;table&gt;</code>. Crux then says why, from the plan that ran most each week:</p>
+<ul>
+  <li>the script dropped an index the old plan used;</li>
+  <li>the plan changed for another reason, with the <code>sp_query_store_force_plan</code> statement a DBA could run to try the old one (Crux never runs it);</li>
+  <li>or the plan stayed the same, so the plan is not the cause.</li>
+</ul>
+<p>A chart shows the query's daily average two weeks either side of the script, coloured by plan. Plan XML is read and dropped once its operators and indexes are noted.</p>
+
+<h2 id="growth">Counts kept across restarts, and growth</h2>
+<p>Each time Crux reads a database's usage, it saves the index counts, table sizes and the columns queries read in its own store, one row per day, for 400 days. Nothing is written to the database. Counts then add up across restarts, so "never read" can cover months. The saved sizes give each table's growth: a chart in <code>/usage &lt;table&gt;</code>, a "Fastest growing tables" section, and in <code>/pr</code>, how big a table will be in 90 days.</p>
+<p>Keep the counts even when nobody opens <code>/usage</code>, for example daily from Task Scheduler or cron:</p>
+<pre>crux usage-snapshot --connection "Server=…;Database=…;…"</pre>
+<p><code>--no-history</code> on any command keeps nothing, for a CI runner.</p>
+
+<h2>Without a connection: snapshots</h2>
+<p><code>crux snapshot --connection "…"</code> writes production's structure, sizes, how its indexes, tables and columns are used and its quiet hours (never rows or query text) to <code>crux-production.json</code>. Committed beside the migrations, CI and <a href="claude.html">Claude</a> use it with no way into production. See <a href="ci.html#production-snapshot">CI</a>.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehearse and simulate · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-rehearse">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Sandbox</div>
+<h1>Rehearse and simulate <span class="pill preview">preview</span></h1>
+<p class="intro">Find out how long a migration will take and what it will block, and what your queries do when the data looks different, before production finds out for you.</p>
+
+<h2 id="rehearse">Rehearse a migration</h2>
+<p><strong>Rehearse</strong> on a database's page, or <code>/rehearse</code>, runs a migration for real on tables as big as production's, and says how long it took, what it kept others from reading or writing, and how that grows. Pick a migration (the ones the connected database hasn't run come first), or a script of your own; scripts Crux writes in the chat and the designer have a <strong>Rehearse</strong> button too.</p>
+<ul>
+  <li><strong>In a database of its own</strong>, <code>&lt;sandbox&gt;_rehearsal</code>, built from the migrations before the one you picked. Only the tables the script touches are made big: as many rows as the connected database has (2 million at most to begin with), or a million.</li>
+  <li><strong>What it blocks is measured.</strong> While the script runs, other connections keep trying to read and lock a row of each table it touches. Waiting more than a twentieth of a second counts as blocked.</li>
+  <li><strong>How it grows</strong> comes from running it twice, on a tenth of the rows and then all of them. For a bigger production table the time there is estimated.</li>
+  <li><strong>Compare.</strong> The first run is the baseline. Change the script, rehearse again, and see what it bought: "About the same time, reads blocked 97% → 16%". The last ten runs are kept.</li>
+</ul>
+<div class="callout"><b>What carries over best:</b> what it blocks and how it grows; times are your computer's. LocalDB and Express can't build indexes online, and write a new column's default into every row where Enterprise and Azure do it at once; Crux says when that changes the answer.</div>
+
+<figure class="shot"><img src="../assets/shots/rehearse.jpg" alt="Rehearsal of a CREATE INDEX on 600,000 rows" loading="lazy"><figcaption>Rehearsing an index on Bitwarden's Device table at 600,000 rows: it blocked 94% of writes for up to 602 ms, while reads went on.</figcaption></figure>
+
+<h2 id="simulate">Simulate</h2>
+<p>What if one customer had 90% of the orders? <strong>Simulate</strong>, or <code>/simulate</code>: type the "what if" as a sentence, look over what Crux made of it, and press <strong>Run</strong>. Crux makes rows like that, runs the queries your database already has, and says which get slower or stop working.</p>
+<table>
+<tr><th>Kind</th><th>Example</th></tr>
+<tr><td>Uneven</td><td>One customer has most of the orders</td></tr>
+<tr><td>Growth</td><td>10 times as many orders, and the order lines that belong to them</td></tr>
+<tr><td>Mix</td><td>Half the orders are cancelled; 80% have no email</td></tr>
+</table>
+<figure class="shot"><img src="../assets/shots/simulate-setup.jpg" alt="Simulate, set up from a sentence" loading="lazy"><figcaption>"One Organization has 90% of OrganizationUser", read into a setup: 200,000 rows, and 59 procedures and a playground query to run on them.</figcaption></figure>
+<p>Anything else ("a thousand people at once") gets a plain "Crux cannot simulate that" and the closest it can do.</p>
+<ul>
+  <li><strong>The queries</strong> are the procedures that use those tables, directly or through views, and the playground's queries: 60 at most, the closest first.</li>
+  <li><strong>Against ordinary data.</strong> The same queries run on ordinary rows first, so the result is a ratio: "reads 3 pages usually, 17,010 then".</li>
+  <li><strong>Everyone else too.</strong> Each procedure also runs on the plan SQL Server made for the other kind of customer, which is how one big customer slows all the rest.</li>
+  <li><strong>Why, in words</strong>: far more rows, reads the whole table, locks it, or fails, with SQL Server's reason.</li>
+  <li><strong>Try a fix</strong>: a branch, a script or the index SQL Server suggests, on the same data. "4 of the 5 are about as quick as usual."</li>
+</ul>
+<figure class="shot crop"><img src="../assets/shots/simulate-result.jpg" alt="Simulation result" loading="lazy"><figcaption>The result: 34 of 54 queries get slower, mostly because SQL Server reuses a plan made for other rows. ReadByMinimumRole reads 23,471 pages instead of 5.</figcaption></figure>
+<p>It runs in <code>&lt;sandbox&gt;_simulation</code>; the sandbox stays as it is. The sentence goes to your model with table and column names, never rows. The last ten results are kept as numbers only. Needs a SQL Server sandbox.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

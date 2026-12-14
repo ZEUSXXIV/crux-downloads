@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan mode and checked fixes · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-plan-mode">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Change safely</div>
+<h1>Plan mode and checked fixes</h1>
+<p class="intro">Plan a schema change as safe steps before any SQL is written, and never be shown SQL that names something that doesn't exist.</p>
+
+<h2>Plan mode</h2>
+<p>The <strong>Ask | Plan</strong> switch sits beside the chat box. In <strong>Plan</strong>, describe a change ("split Users.Name into first and last name") and the model looks up what it touches, then writes a plan in Markdown:</p>
+<ul>
+  <li>the goal;</li>
+  <li>the steps, each with the objects it touches, whether it ships with the application or only after the application stops using something (<strong>expand, then contract</strong>), its risk, and how to back it out;</li>
+  <li>the deployment order;</li>
+  <li>open questions.</li>
+</ul>
+<p>No SQL yet. Reply to change the plan, or press <strong>Generate migrations</strong>: the model writes one migration per step, which Crux checks <em>together, in order</em> (step 2 against what step 1 did), runs as one set in the sandbox, and corrects as below. Each step is named the way the repository names its scripts, and <strong>Save all as migrations</strong> writes them into it. Nothing is committed.</p>
+
+<h2>Checked fixes</h2>
+<p>SQL the chat's model writes is checked <strong>before</strong> the answer is shown. A query naming a table or column the migrations don't have, a script SQL Server rejects in the sandbox, or a migration that breaks a view or procedure, is handed back to the model with SQL Server's own message and the columns the tables really have, up to two times.</p>
+<div class="callout"><b>You see what was fixed.</b> The answer shows the corrected script, marked "Corrected before it was shown", with what the first draft got wrong. A script still wrong after two tries is shown with its warning. Without a sandbox, names are still checked against the migrations.</div>
+<p>SQL in an answer has <strong>Try it</strong> (opens the <a href="playground.html">playground</a>) and <strong>Rehearse</strong> (see <a href="rehearse.html">Rehearse</a>).</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

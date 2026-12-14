@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a pull request · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-pull-requests">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Change safely</div>
+<h1>Check a pull request</h1>
+<p class="intro"><code>/pr</code> in the chat page, or <code>crux check</code> on the command line, reads the migrations twice from git: where the branch started from the branch it will merge into, and on the branch. Nothing is checked out. Only the scripts the branch adds, edits, renames or removes are checked.</p>
+<pre>/pr my-branch            the branch against origin's default branch
+/pr 8805                 a GitHub pull request, fetched into refs/crux/pull/8805
+/pr main..my-branch      any two branches or commits</pre>
+<figure class="shot crop"><img src="../assets/shots/11-pr-check.png" alt="/pr on a deliberately risky branch"><figcaption>/pr on a deliberately risky branch</figcaption></figure>
+
+<h2>What it reports</h2>
+<table>
+<tr><th></th><th>Finding</th></tr>
+<tr><td>error</td><td>A column, table, view or procedure is dropped or renamed while views, procedures, functions or triggers still use it. Their code is read as the branch leaves it, so code the same change updates doesn't count.</td></tr>
+<tr><td>error / warning</td><td>A migration that already exists is edited, removed or renamed. Databases that ran it won't run it again. With a database connected, a script it already ran is an error.</td></tr>
+<tr><td>error / warning</td><td>A Flyway version used twice, or not after the newest version where the branch started; for DbUp-style scripts, a name that sorts before the newest.</td></tr>
+<tr><td>warning</td><td>A NOT NULL column added to an existing table with no default; a column made NOT NULL; a column narrowed.</td></tr>
+<tr><td>warning</td><td>A view that selects <code>*</code> from a table whose columns change, unless the script refreshes it.</td></tr>
+<tr><td>warning</td><td>With a database: the change touches a table already changed by hand there, or replaces a procedure hotfixed there.</td></tr>
+<tr><td>warning / note</td><td>With a database: a statement whose cost grows with its table, on a table of a million rows or 1 GB (warning) or 100,000 rows (note).</td></tr>
+<tr><td>error</td><td>With a database: an index built <code>WITH (ONLINE = ON)</code> on an edition that can't, so the script fails there.</td></tr>
+</table>
+<p>Then each table, view and procedure the change touches is drawn before and after. With a <a href="sandbox.html">sandbox</a>, the new scripts also run, one after another, and SQL Server's errors and code that no longer compiles are errors too.</p>
+
+<h2 id="how-long-a-change-would-hold-its-table">How long a change would hold its table</h2>
+<p>The same statement can take a millisecond on a small table and lock a big one for an hour. With a database connected (or a <a href="ci.html#production-snapshot">snapshot</a>), <code>/pr</code> looks up each touched table's size and the server's edition, and warns about:</p>
+<table>
+<tr><th>Statement</th><th>What SQL Server does</th></tr>
+<tr><td>Changing a column's type (INT → BIGINT)</td><td>Changes every row under a lock that blocks all reads and writes. Making a VARCHAR, NVARCHAR or VARBINARY longer is instant.</td></tr>
+<tr><td>Making a column NOT NULL</td><td>Reads every row to check, under the same lock</td></tr>
+<tr><td>Adding a NOT NULL column with a default</td><td>Instant on Enterprise, Developer and Azure SQL; elsewhere, or with <code>NEWID()</code>, writes every row</td></tr>
+<tr><td>Persisted computed or identity column</td><td>Writes every row</td></tr>
+<tr><td><code>CREATE INDEX</code>, primary key, unique constraint</td><td>Sorts every row; without <code>ONLINE = ON</code>, blocks writes (and reads, for a clustered index)</td></tr>
+<tr><td>Foreign key or check <code>WITH CHECK</code></td><td>Reads every row to check it</td></tr>
+<tr><td><code>UPDATE</code> or <code>DELETE</code></td><td>One transaction; past about 5,000 row locks the whole table is locked until it commits</td></tr>
+<tr><td><code>REBUILD</code></td><td>Rewrites the table or index</td></tr>
+</table>
+<p>Each warning gives the size, a rough time (seconds to a minute under 1 GB, minutes up to 10 GB, tens of minutes beyond), how often queries ran on the table, its quietest time of the week, how big it will be in 90 days if growing fast, and a safer way to write it: <code>WITH (ONLINE = ON)</code>, <code>WITH NOCHECK</code> and checking later, batches, or a new column filled in batches and swapped in.</p>
+
+<h2>Trying it</h2>
+<p><code>samples/make-demo-branch.ps1</code> adds a branch <code>crux-demo</code> to the Bitwarden sample with a deliberately risky script and an edit to a script that already ran. <code>/pr crux-demo</code> finds 3 errors and 7 warnings, all planted. Four real merged Bitwarden changes that drop or rename columns come back clean, because Bitwarden updates its procedures in the same script.</p>
+<p>To run the check on every pull request, see <a href="ci.html">CI and the GitHub Action</a>.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

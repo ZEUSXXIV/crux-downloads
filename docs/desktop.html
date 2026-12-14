@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The desktop app · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-desktop">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Ask and explore</div>
+<h1>The desktop app</h1>
+<p class="intro">The chat page in a window of its own, with nothing else to start. It runs on your machine, so it reaches everything your machine can: LocalDB, SQL Server on your network or VPN, Windows sign-in, and your repositories as they are checked out.</p>
+<figure class="shot"><img src="../assets/shots/2-connected.png" alt="The Crux window with a connected database"></figure>
+
+<h2>The window</h2>
+<ul>
+  <li><strong>Its own title bar</strong>, with the Crux mark, <strong>Terminal</strong> and <strong>Files</strong> buttons, and Windows' own controls. Drag to move, double-click to maximise, drag to an edge to snap.</li>
+  <li><strong>A tour on first start</strong>, one card per part of the window. Settings → About takes it again.</li>
+  <li><strong>Light and dark</strong> follow Windows unless Settings → General picks one.</li>
+  <li><strong>One set of data</strong>: the same databases, chats, model choices and keys as <code>crux serve</code> and the MCP server.</li>
+</ul>
+
+<h3>Settings (<kbd>Ctrl</kbd>+<kbd>,</kbd>)</h3>
+<table>
+<tr><th>Section</th><th>What it holds</th></tr>
+<tr><td>General</td><td>Theme, next-question suggestions, Enter or Ctrl+Enter to ask, Ask or Plan for new chats</td></tr>
+<tr><td>Models</td><td>Default model, Claude and NVIDIA keys (checked, then encrypted), Ollama's address with Test</td></tr>
+<tr><td>GitHub</td><td>The account used for private repositories; signing in or out</td></tr>
+<tr><td>Databases</td><td>Each database's migrations, running database, SQL Readiness score, sandbox, whether AI tools may read its running database, removing it</td></tr>
+<tr><td>AI tools</td><td>Adding Crux to Claude Code, Claude Desktop, VS Code or Cursor</td></tr>
+<tr><td>Privacy and data</td><td>Where data is kept, what leaves the machine, usage history, clearing chats, removing keys and sign-ins, log level</td></tr>
+<tr><td>Updates</td><td>Check now; check by itself at start</td></tr>
+<tr><td>About</td><td>Version, data folder, keys, the tour, Report a problem</td></tr>
+</table>
+
+<figure class="shot small"><img src="../assets/shots/settings.jpg" alt="Crux settings" loading="lazy"><figcaption>Settings, General.</figcaption></figure>
+
+<h2>The side panel</h2>
+<p>Tabs on the right. <strong>Details</strong> and <strong>Files</strong> are always there; everything else opens as a tab of its own. Drag the left edge to widen it.</p>
+<div class="tabs left" data-tabs="panel">
+  <button class="tab" data-tab="p-details">Details</button>
+  <button class="tab" data-tab="p-tests">Database tests</button>
+  <button class="tab" data-tab="p-files">Files and viewer</button>
+  <button class="tab" data-tab="p-git">Commits and PRs</button>
+  <button class="tab" data-tab="p-term">Browser and terminals</button>
+</div>
+<div class="tab-panel" data-group="panel" data-panel="p-details"><p>What Crux knows about the open database and chat: the tables the chat named, its charts, the database's facts, Sync, the reports, and with a running database connected, its SQL Readiness score. See <a href="chat.html#the-side-panel">the chat page</a>.</p></div>
+<div class="tab-panel" data-group="panel" data-panel="p-tests">
+  <p>Under the sandbox, <strong>Database tests</strong> lists the repository's tests: <code>.sql</code> files in a <code>tests</code> folder beside the migrations, which pass when they return no rows, and <strong>tSQLt</strong> test classes. Failing groups come first.</p>
+  <ul>
+    <li><strong>Run all</strong>, <strong>Run failing</strong>, or <strong>Run</strong> on one test, in the sandbox, each rolled back, with progress and <strong>Stop</strong>.</li>
+    <li>A tSQLt case's <strong>Run</strong> runs only that case; <strong>Run class</strong> runs its class.</li>
+    <li>Click a test for how it went: the rows it returned, SQL Server's error with its line, or tSQLt's message; <strong>Open at line</strong>, <strong>Run again</strong> and <strong>Ask Crux</strong>.</li>
+    <li>No tSQLt yet? <strong>Get tSQLt…</strong> downloads a pinned version from tsqlt.org, only when you click.</li>
+  </ul>
+</div>
+<div class="tab-panel" data-group="panel" data-panel="p-files"><p><strong>Files</strong> shows the repository folder by folder, git's changes marked and migrations first. A migration citation such as <span class="cite">M3</span> opens the script at the cited line in the <strong>viewer</strong>, with T-SQL in colour.</p></div>
+<div class="tab-panel" data-group="panel" data-panel="p-git"><p><span class="cite">C2</span> opens the commit with its diffs; <span class="cite">P1</span> the pull request with its discussion, inside the app.</p></div>
+<div class="tab-panel" data-group="panel" data-panel="p-term"><p>GitHub and other links open in a <strong>browser tab</strong> inside the app. <strong>Terminals</strong> open PowerShell by default, with Git Bash and Command Prompt, in the database's folder. These two are the desktop app's alone; everything else also works in <code>crux serve</code>.</p></div>
+
+<h2>Safety</h2>
+<p>The app's page is served on <code>127.0.0.1</code> only, on a port chosen at start, and refuses requests that don't come from its own page. Terminals are offered only in the desktop app. See <a href="security.html">Security and privacy</a>.</p>
+
+<h2>Troubleshooting</h2>
+<ul>
+  <li><strong>SmartScreen warns about Setup:</strong> choose <strong>More info → Run anyway</strong>.</li>
+  <li><strong>"Crux needs the Microsoft Edge WebView2 Runtime":</strong> install it from Microsoft (it is free), then open Crux again.</li>
+  <li><strong>Another program has port 5180:</strong> Crux uses any free port instead; the window then forgets panel widths and the last database.</li>
+  <li><strong>Git Bash is missing from the + menu:</strong> install Git for Windows.</li>
+  <li><strong>A commit takes a while to open the first time:</strong> git is fetching old versions of its files in a clone made without them; next time it is immediate.</li>
+  <li><strong>Something else:</strong> Settings → About → <strong>Report a problem</strong> builds a text report to send. Logs are in <code>%LOCALAPPDATA%\Crux\logs</code>, never with questions, answers or keys.</li>
+</ul>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

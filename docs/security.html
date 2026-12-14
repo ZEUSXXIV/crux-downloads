@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and privacy · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-security">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Reference</div>
+<h1>Security and privacy</h1>
+<p class="intro">For security reviewers, on one page. Applies to the desktop app, the <code>crux</code> command line, the SSMS extension, the VS Code extension and the MCP server.</p>
+<div class="callout safe"><b>In one paragraph.</b> Crux runs on your own computer. It reads a repository's migration scripts and their git history and, if you connect one, the <strong>metadata</strong> of a running database: names, types, sizes, index usage, which migrations ran. It never reads rows. The only text that leaves the computer goes to the <strong>language model you choose</strong> (a local one means nothing leaves), to <strong>GitHub</strong>, and to the download sites below when you ask. <strong>The maker of Crux receives nothing</strong>: no telemetry, no usage counts, no crash reports, no account.</div>
+
+<h2>What leaves the computer</h2>
+<table>
+<tr><th>To</th><th>What</th><th>Can it be off?</th></tr>
+<tr><td>The model you pick (Anthropic, NVIDIA, or Ollama on your machine)</td><td>The question, the chat so far, what Crux looked up (names, migration excerpts, commit messages, pull request discussion), attached files, and with a database connected, sizes, counts and quiet hours</td><td>Yes: use a local model, or no model</td></tr>
+<tr><td>GitHub</td><td>Requests to clone, fetch and read the repository and its pull requests</td><td>Yes: a folder on disk needs no GitHub</td></tr>
+<tr><td>GitHub Releases</td><td>A request for the newest release, with no identifier</td><td>Yes: Settings → Updates</td></tr>
+<tr><td>Microsoft Container Registry</td><td>Docker downloads the SQL Server image</td><td>Only if you choose Docker for the sandbox</td></tr>
+<tr><td>tsqlt.org</td><td>The tSQLt test framework</td><td>Only when you click Get tSQLt</td></tr>
+</table>
+<p><strong>Never sent anywhere:</strong> rows of any table, query text from Query Store (parsed on the computer and dropped), connection strings, passwords, keys.</p>
+
+<h2>Running databases</h2>
+<ul>
+  <li><strong>Read-only, metadata only.</strong> Catalog and statistics queries, and the migration tool's history table. Never user tables. A login with <code>VIEW DEFINITION</code> (and <code>VIEW DATABASE STATE</code> for usage) is enough; it should have no write permissions at all.</li>
+  <li><strong>The sandbox is the one place Crux writes</strong>, and it's fenced: a database Crux creates on a server you pick (never production), marked as its own and checked before every write; scripts run as a user without a login; every run is rolled back. Azure SQL Database is refused as a host.</li>
+  <li>Rows in the sandbox are made up from the schema, never copied.</li>
+  <li><strong>Production snapshots</strong> hold structure, sizes, use counts and quiet hours: no rows, no query text, not who ran each migration.</li>
+</ul>
+
+<h2>On the computer</h2>
+<ul>
+  <li>Data lives in <code>%USERPROFILE%\.crux</code>: a SQLite store with databases, chats, settings and daily usage history (which can be off).</li>
+  <li>Logs in <code>%LOCALAPPDATA%\Crux\logs</code>, kept 7 days by default (3 days to 3 months). Never questions, answers or keys.</li>
+  <li>Connection strings, model keys and the GitHub sign-in are encrypted with Windows DPAPI for the current user.</li>
+  <li>The app's web server listens on <code>127.0.0.1</code> only, and refuses requests that don't come from its own page.</li>
+  <li>The MCP and language servers talk only over the pipes of the program that started them. AI tools can use a database's connection (never rows) unless you turn that off per database.</li>
+</ul>
+
+<h2>Model providers</h2>
+<p>Requests go straight from your computer to the provider with your own key; there is no Crux server in between. For Anthropic's API, inputs and outputs are not used for training by default. Teams that want nothing to leave can use Ollama with a local model.</p>
+
+<h2>Updates and integrity</h2>
+<p>Updates come from GitHub Releases of <code>ZEUSXXIV/crux-downloads</code> over HTTPS and install only when you click Update. Linux and macOS downloads come with a SHA-256. <em>Not yet:</em> code signing of the installer and app.</p>
+
+<h2>Problem reports</h2>
+<p><strong>Report a problem</strong> (Settings → About) builds a text report: version, system, which parts are set up and the recent log, with database, repository, server and folder names, your name, keys, passwords, emails and IP addresses taken out. You read and edit it, then send it yourself. Crux sends nothing.</p>
+
+<h2>Contact</h2>
+<p>Security questions and reports: <a href="https://github.com/ZEUSXXIV/crux-downloads/issues">open an issue</a>.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

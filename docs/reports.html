@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-reports">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Ask and explore</div>
+<h1>Reports</h1>
+<p class="intro">Type <code>/</code> in the chat box for a report instead of a question. The lookups are chosen by code, not a model, and every table and diagram is built straight from the migrations, commits and pull requests, so the facts come out the same every time.</p>
+<div class="callout info"><b>No model needed.</b> With a model, a two- or three-sentence summary is added on top, marked as the model's own and checked for citations. Without one, the report arrives without it.</div>
+
+<h2>Every report</h2>
+<div class="tabs left" data-tabs="rep">
+  <button class="tab" data-tab="r-history">History</button>
+  <button class="tab" data-tab="r-change">Changes</button>
+  <button class="tab" data-tab="r-db">Running database</button>
+  <button class="tab" data-tab="r-docs">Documentation</button>
+</div>
+<div class="tab-panel" data-group="rep" data-panel="r-history">
+<table>
+<tr><th>Report</th><th>What you get</th></tr>
+<tr><td><code>/explain &lt;table&gt;</code></td><td>At a glance (created when, by whom, in which PR; last change), every column with when it was added, keys in both directions, the history, and the relationships diagram</td></tr>
+<tr><td><code>/column &lt;table.column&gt;</code></td><td>One column's story: its definition, when and by whom it was added, former names, every change since with its pull request</td></tr>
+<tr><td><code>/changes [period]</code></td><td>Every schema change in a period, one row per migration with its pull request, plus a timeline</td></tr>
+<tr><td><code>/who &lt;name&gt; [period]</code></td><td>One person's schema changes, with their pull requests</td></tr>
+<tr><td><code>/dropped [period]</code></td><td>Tables and columns that were dropped, with the reasons their pull requests give</td></tr>
+<tr><td><code>/renames [period]</code></td><td>Old names and what replaced them, for finding code that still uses the old ones</td></tr>
+<tr><td><code>/unexplained [period]</code></td><td>Migrations with no recorded reason: no pull request, or only its template</td></tr>
+<tr><td><code>/activity [month|year|author|table]</code></td><td>A chart and table counting changes</td></tr>
+<tr><td><code>/stale [count]</code></td><td>The tables whose structure has gone longest without a change</td></tr>
+<tr><td><code>/er &lt;table&gt;</code></td><td>The table and everything linked to it, instantly (see <a href="impact.html#er">/er</a>)</td></tr>
+</table>
+</div>
+<div class="tab-panel" data-group="rep" data-panel="r-change">
+<table>
+<tr><th>Report</th><th>What you get</th></tr>
+<tr><td><code>/impact &lt;name&gt;</code></td><td>What depends on a table, column, view or procedure before you change it (see <a href="impact.html">Impact</a>)</td></tr>
+<tr><td><code>/compare &lt;from&gt;..&lt;to&gt;</code></td><td>The schema at two tags, branches, commits or dates, drawn before and after (see <a href="compare.html">Compare</a>)</td></tr>
+<tr><td><code>/pr [branch|number|base..head]</code></td><td>A branch or pull request's migrations checked before merge (see <a href="pull-requests.html">Pull requests</a>)</td></tr>
+<tr><td><code>/script</code></td><td>The same checks on a script handed over from SSMS or attached in the chat</td></tr>
+<tr><td><code>/design &lt;table&gt;</code></td><td>Opens the <a href="designer.html">schema designer</a></td></tr>
+<tr><td><code>/sandbox</code></td><td>Which migrations fail on an empty database, and which code does not compile after all of them</td></tr>
+<tr><td><code>/sample</code>, <code>/rehearse</code>, <code>/simulate</code>, <code>/play</code></td><td><a href="sample-data.html">Sample data</a>, <a href="rehearse.html">rehearsals, simulations</a> and the <a href="playground.html">playground</a></td></tr>
+</table>
+</div>
+<div class="tab-panel" data-group="rep" data-panel="r-db">
+<table>
+<tr><th>Report</th><th>What you get (needs a connection)</th></tr>
+<tr><td><code>/drift</code></td><td>Where the database and its migrations disagree (see <a href="connect.html">Drift</a>)</td></tr>
+<tr><td><code>/deployed [period]</code></td><td>Which scripts reached the database and when, how long after their commit, and queries that got slower after one</td></tr>
+<tr><td><code>/usage [name]</code></td><td>Biggest, busiest and fastest-growing tables, and what nothing uses; for one object, its size, reads, writes, queries and quiet hours (see <a href="usage.html">Usage</a>)</td></tr>
+<tr><td><code>/readiness</code></td><td>The <a href="readiness.html">SQL Readiness</a> score</td></tr>
+</table>
+</div>
+<div class="tab-panel" data-group="rep" data-panel="r-docs">
+<table>
+<tr><th>Report</th><th>What you get</th></tr>
+<tr><td><code>/undocumented [table]</code></td><td>Which tables and columns have no description, most-used first</td></tr>
+<tr><td><code>/describe &lt;table&gt;</code></td><td>Drafted descriptions with sources, as a script to save as a migration (see <a href="describe.html">Documenting</a>)</td></tr>
+<tr><td><code>/help</code></td><td>The list of reports</td></tr>
+</table>
+</div>
+
+<figure class="shot crop"><img src="../assets/shots/explain.jpg" alt="/explain Device" loading="lazy"><figcaption>/explain Device: at a glance, every column with when and by whom it was added, and its keys. Each fact cites its migration [M] and commit [C].</figcaption></figure>
+
+<h2>Periods and names</h2>
+<p>A period is a month (<code>2026-10</code>), a year (<code>2026</code>), a range (<code>2026-10-01..2026-10-31</code>) or a start date. Left out, it means the last 30 days for <code>/changes</code>, the last 12 months for <code>/who</code>, <code>/dropped</code>, <code>/unexplained</code> and <code>/activity</code>, and the whole history for <code>/renames</code>.</p>
+<p>A name is a table, <code>schema.table</code>, <code>table.column</code> or <code>schema.table.column</code>.</p>
+
+<h2>From the command line</h2>
+<pre>crux chat "/explain Organization"
+crux report /drift --connection "Server=…;Database=…"    # one report, no model</pre>
+<p>A report is saved with the chat, so a follow-up question can refer back to it.</p>
+
+<h2>Examples</h2>
+<figure class="shot crop"><img src="../assets/shots/5-deployed.png" alt="/deployed"><figcaption>/deployed on a connected database</figcaption></figure>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

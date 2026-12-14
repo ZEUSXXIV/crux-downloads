@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-releases">
+<div class="docs"><article class="doc" data-toc="h2">
+<div class="crumbs">Docs / Get started</div>
+<h1>What's new</h1>
+<p class="intro">What changed in each version of Crux, newest first. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs the latest; every installer is also on <a href="https://github.com/ZEUSXXIV/crux-downloads/releases">GitHub</a>.</p>
+<!-- Written by tools/release_notes.py from the release notes on GitHub; edit the notes there, not here. -->
+
+<section class="release" data-tag="v0.11.2" data-published="2026-12-13T15:22:18Z">
+<h2 id="v0-11-2">0.11.2<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-13">13 Dec 2026</time></span></h2>
+<p class="rel-lede">Before Claude changes a table, Crux now hands it the code it will have to change, as that code is today.</p>
+<ul><li><strong><code>plan_change</code> gives the code to change.</strong> When a change drops, renames or rewrites something, the plan has a <strong>Code to change</strong> section. It lists each view, procedure, function and trigger that uses the object, with:
+<ul><li>its current definition, the latest one in the migrations;</li><li>the migration that last defined it;</li><li>every other file in the repository that defines it, such as a schema project's copy.</li></ul>
+<p>Claude starts from the real current text rather than an older copy, and updates the other files too.</p></li><li><strong>Named objects come with their text.</strong> A procedure or view named in the plan comes with its own text, whatever the change. The table's own copies are listed under <strong>Also defined in</strong>.</li><li><strong>The Claude Code plugin's skill</strong> tells Claude to start from that text and change the other files it names.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.11.2">0.11.2 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.11.1" data-published="2026-12-13T14:07:31Z">
+<h2 id="v0-11-1">0.11.1<span class="pill rel-date"><time datetime="2026-12-13">13 Dec 2026</time></span></h2>
+<p class="rel-lede">Claude no longer waits for the sandbox, and the Claude Code plugin runs on Linux and macOS too.</p>
+<ul><li><strong>A sandbox with nothing to set up.</strong> On Windows with LocalDB, Claude's sessions get a sandbox on LocalDB named after the repository, unless one is set up in the app. <code>CRUX_SANDBOX=off</code> turns it off.</li><li><strong>Ready before Claude needs it.</strong> Crux builds the sandbox in the background as a session starts and keeps LocalDB from stopping while it is open. LocalDB stops itself after a few idle minutes and could take minutes to start again; that wait was most of the time <code>try_migration</code> took. Later calls now take a second or two.</li><li><strong>The plugin finds Crux on its own.</strong> Its Crux program option is now optional:
+<ul><li>On Windows it uses the installed app. With an app older than 0.11.0, the hooks do nothing and say to update it, rather than opening Crux's window.</li><li>On Linux and macOS (WSL, containers, the cloud) it uses <code>crux</code> on the PATH, or downloads Crux's command line once from these releases and checks it against its SHA-256. Set <code>CRUX_SANDBOX</code> to a SQL Server there for the sandbox.</li></ul></li><li><strong>Command lines for Linux and macOS</strong>, on Intel and ARM, with each release.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.11.1">0.11.1 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.11.0" data-published="2026-12-13T08:06:58Z">
+<h2 id="v0-11-0">0.11.0<span class="pill rel-date"><time datetime="2026-12-13">13 Dec 2026</time></span></h2>
+<p class="rel-lede">Crux joins Claude's coding loop, and CI learns production's facts without a way into production.</p>
+<h3 id="v0-11-0-crux-for-claude">Crux for Claude</h3>
+<p>Claude writes the code; Crux tells it what it needs to know first, and tries each migration Claude writes before Claude says it's done. Crux still reads metadata only, never rows, and never changes the repository or a real database.</p>
+<ul><li><strong>Three new tools for AI tools:</strong>
+<ul><li><code>plan_change</code> covers everything to know before changing a table, column, view or procedure: what depends on it, how production uses it and when it's quiet, why it exists (with sources), and the risks.</li><li><code>prepare_migration</code> gives the next migration's exact path and name, and the repository's own style.</li><li><code>try_migration</code> reads every new or changed migration, uncommitted ones too, against the history. It then runs them in Crux's sandbox and rolls them back, and can time them on rows like production's.</li></ul></li><li><strong>A Claude Code plugin.</strong> It teaches Claude the loop (plan, prepare, write, try, fix) and adds <code>/crux:plan-change</code> and <code>/crux:check</code>. Crux checks the database side on its own:
+<ul><li>It briefs Claude when a session starts.</li><li>It reads each migration as Claude edits it.</li><li>It runs the session's scripts in the sandbox before Claude finishes, so problems go back to Claude, not to your CI.</li></ul></li><li><strong>Views in the conversation.</strong> In Claude Desktop, VS Code's Copilot Chat and other apps that can show them, "Before a change" and "Trying the migrations" appear as views. They show sizes, quiet hours, risks, problems by line with <strong>Ask Claude to fix</strong>, what the sandbox changed, and <strong>Run again</strong>.</li><li><strong>Setup adds Crux where you work.</strong> The new <strong>Add Crux to</strong> row covers the desktop, SSMS 22, Claude Desktop and Claude Code, each shown only when it's on your computer.
+<ul><li>Claude Desktop gets Crux in its settings. The rest of the file is kept, and the old file is saved beside it.</li><li>Claude Code gets the plugin, with Crux's path already filled in.</li><li>Uninstalling takes Crux out of both again.</li></ul></li><li><strong>Use Crux in AI tools</strong> (in Settings) has the plugin's install commands, and an <strong>Add to Claude Desktop</strong> button that shows exactly what it will write first.</li><li><strong>Production facts without production:</strong> with a committed <code>crux-production.json</code>, the AI tools get sizes, usage and quiet hours without any connection.</li></ul>
+<h3 id="v0-11-0-ci-with-production-s-facts">CI with production's facts</h3>
+<ul><li><strong><code>crux snapshot</code></strong> saves production's structure, sizes, how often each table, index and column is read, and its quiet hours to <code>crux-production.json</code>. It never saves rows or query text. Commit it beside your migrations, and CI knows production without being able to reach it.</li><li><strong>Usage warnings.</strong> Dropping or renaming something production still reads is now a warning, even when only the application reads it.</li><li><strong>Rehearsals in CI</strong> run each new script on made-up rows shaped like production's. Crux times them and watches what they block, scaled up to production's size.</li><li><strong><code>crux drift</code></strong> compares production with the migrations, for a nightly job that opens an issue when they differ.</li></ul>
+<p>Details: <a href="https://github.com/ZEUSXXIV/crux-downloads/blob/main/claude-plugin/README.md">Crux for Claude</a> and the CI guide.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.11.0">0.11.0 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.9.0" data-published="2026-12-12T19:56:02Z">
+<h2 id="v0-9-0">0.9.0<span class="pill rel-date"><time datetime="2026-12-12">12 Dec 2026</time></span></h2>
+<p class="rel-lede">Ready for a pilot: Crux keeps working when no sandbox can be reached, problems can be reported in a few clicks, and what Crux sends where is set out on one page.</p>
+<h3 id="v0-9-0-without-localdb-or-docker">Without LocalDB or Docker</h3>
+<ul><li><strong>A sandbox server that doesn't answer no longer slows everything down.</strong> Crux remembers it for half a minute, so checks, the side panel and previews say so at once instead of each waiting. <strong>Try again</strong> asks straight away.</li><li><strong>Use your team's development server as the sandbox host.</strong> Settings, Databases, Sandbox has a new section, "Using your team's development server", with the one permission your administrator needs to grant and a button to copy the request for them. On a shared server Crux suggests a sandbox name with your name in it, so teammates don't collide.</li><li><strong>A missing permission now names your login,</strong> and gives the exact line to ask for.</li><li><strong>A LocalDB that is still shutting down is explained.</strong> LocalDB can hold its files for minutes after it says it has stopped; Crux now says so instead of "try again".</li></ul>
+<h3 id="v0-9-0-report-a-problem">Report a problem</h3>
+<ul><li><strong>Settings, About, Report a problem.</strong> Say what happened, and Crux adds its version, your system, which parts are set up and its recent log. The names of your databases, repositories, servers and folders, your user name, keys, passwords, emails and addresses are taken out. You read and edit it, then copy it, save it, or email it from your own mail program. Crux sends nothing itself.</li><li><strong>Crux keeps a log</strong> in <code>%LOCALAPPDATA%\Crux\logs</code>: problems, crashes, failed background jobs, the sandbox and LocalDB, and model errors. In Settings, Privacy and data choose <strong>Basic</strong>, <strong>Detailed</strong> (also what Crux did and how long it took) or <strong>Everything</strong> (also every request and git command), keep it from 3 days to 3 months, open the folder, or delete it. It never holds your questions, answers or keys.</li></ul>
+<h3 id="v0-9-0-privacy-and-paperwork">Privacy and paperwork</h3>
+<ul><li><strong>What leaves your computer, on one page.</strong> Settings, Privacy and data lists everything Crux sends and to whom, and gathers the choices: next-question suggestions, reading pull requests on GitHub (now a switch per database), AI tools using your running databases, and update checks.</li><li><strong>Read in Crux, under Settings, About:</strong> the licence agreement (now 1.1), a privacy policy, a security and privacy note for your security team, and pilot terms. The open-source notices also list what Crux downloads only when you ask: tSQLt, SQL Server's Docker image and Git.</li></ul>
+<h3 id="v0-9-0-side-panel">Side panel</h3>
+<ul><li><strong>Previews in the side panel,</strong> with a small live view of each (migrations by month, the designer's draft, the latest rehearsal, simulation and playground runs), and quick actions for the table a chat is about.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.9.0">0.9.0 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.8.1" data-published="2026-12-12T17:15:35Z">
+<h2 id="v0-8-1">0.8.1<span class="pill rel-date"><time datetime="2026-12-12">12 Dec 2026</time></span></h2>
+<p class="rel-lede">Fixes for the sandbox on LocalDB, faster preview pages, and sample data with ranges.</p>
+<h3 id="v0-8-1-fixed">Fixed</h3>
+<ul><li><strong>A sandbox on LocalDB no longer shows "Could not reach" by mistake.</strong> LocalDB stops itself after a few idle minutes and starts again when a program connects. If two programs started it at once, one of them could fail, and Crux reported the failure at once. Crux now tries twice more, over a few seconds, before saying anything.</li><li><strong>"Could not reach" now offers Try again first.</strong> Before, the only button was <strong>Rebuild now</strong>, which would rebuild a healthy sandbox from every migration. If LocalDB really won't start, the message says how to restart it.</li><li><strong>Preview tours no longer jump from the first step to the last.</strong> A tour could start before the page had drawn its parts (for example before the sandbox was set up). It now leaves out steps whose part isn't on screen, and waits for a later visit when nothing is.</li></ul>
+<h3 id="v0-8-1-faster">Faster</h3>
+<ul><li><strong>The playground opens at once.</strong> It no longer waits for the sandbox to answer: the page opens from the migrations, and the sandbox's state and row counts follow.</li><li><strong>Preview pages show their shape while they open,</strong> with what Crux is doing, instead of a line of text. If it takes a while, the seconds so far and the reason are shown.</li></ul>
+<h3 id="v0-8-1-sample-data">Sample data</h3>
+<ul><li><strong>A share of the rows can be a range:</strong> <code>50% 0 to 1, 33% 2 to 10, 17% 11 to 15</code>, or <code>60% last 30 days</code>. Type it by hand, or say it in words ("half are phones, a third are browsers, the rest desktop apps").</li><li><strong>When a model changes one column twice, Crux asks it again.</strong> Before, only the last change was kept, so a sentence describing three groups could end up as one of them.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.8.1">0.8.1 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.8.0" data-published="2026-12-12T13:51:53Z">
+<h2 id="v0-8-0">0.8.0<span class="pill rel-date"><time datetime="2026-12-12">12 Dec 2026</time></span></h2>
+<p class="rel-lede">Start using migrations on a database that has none, sandbox previews on made-up rows, a visual history, and Crux in the editor.</p>
+<h3 id="v0-8-0-start-using-migrations">Start using migrations</h3>
+<p>For SQL Server databases changed straight in SSMS, with no migration scripts.</p>
+<ul><li><strong>+ → No migrations yet</strong> connects to the database and writes the scripts that build it as it is today. On the command line: <code>crux baseline</code>.</li><li><strong>Reads the catalog only.</strong> Crux never reads rows and never changes the database. A login with <code>VIEW DEFINITION</code> is enough.</li><li><strong>Four formats:</strong>
+<ul><li>plain numbered SQL;</li><li>Flyway, with a <code>flyway.toml</code> that holds no password;</li><li>DbUp;</li><li>Liquibase formatted SQL.</li></ul>
+<p>Each comes with a README that says how to mark the scripts as already run on the existing database.</p></li><li><strong>Checked in the sandbox.</strong> Crux builds an empty database from the scripts and compares it with the real one, object by object. Without full-text search (as on LocalDB), full-text objects show as <strong>not checked</strong> rather than failed.</li><li><strong>Saved on a branch.</strong> A new folder gets its own repository. An existing one gets a branch <code>crux/start-migrations</code>. Push and pull request happen only when you click.</li><li><strong>Very big databases:</strong> choose which schemas to include. Whatever the chosen objects need comes along, and both lists are shown.</li><li><strong>Never written, always listed with a reason:</strong> logins, users and permissions, encrypted modules, and server-level objects.</li></ul>
+<h3 id="v0-8-0-sandbox-previews-sample-data-rehearsals-the-query-playground-and-simulations">Sandbox previews: sample data, rehearsals, the query playground and simulations</h3>
+<p>These run in the sandbox, on made-up rows. Crux still never reads rows from your own database, and a model only ever sees the names of tables and columns.</p>
+<ul><li><strong>Sample data:</strong> made-up rows that fit the schema's keys, checks and types, sized like production.
+<ul><li>Change them in words ("70% of orders are shipped") or by hand.</li><li>Values can go together, for example a cancel date only when an order is cancelled.</li></ul></li><li><strong>Rehearse a migration:</strong> run it on a production-sized copy to see how long it takes, what it locks and whether it fails.</li><li><strong>Query playground:</strong> write and run queries in the sandbox. Each run's changes are undone.</li><li><strong>Simulate:</strong> see which queries slow down or stop working when the data changes ("ten times as many rows", "one customer has 90%"). The slow ones are grouped by cause, with the fix that suits each.</li><li><strong>A short tour</strong> for each of these pages, on first use and from Settings.</li></ul>
+<h3 id="v0-8-0-visual-history-preview">Visual history (preview)</h3>
+<ul><li><strong>Watch the tables grow, migration by migration,</strong> on a map of every table that ever existed.</li><li><strong>Opens from:</strong>
+<ul><li><strong>Visual history</strong> on the database's home page;</li><li><strong>History</strong> on a table;</li><li><code>/history [table]</code> in the chat.</li></ul></li><li><strong>Drag the timeline or press play.</strong> Each migration shows its date, author, pull request and what it changed.</li><li><strong>Pick a table</strong> to see its whole life, from created to dropped.</li></ul>
+<h3 id="v0-8-0-crux-in-the-editor-preview">Crux in the editor (preview)</h3>
+<ul><li><strong><code>crux lsp</code></strong> is a language server that brings Crux's history to where you write SQL:
+<ul><li><strong>Hover</strong> a table or column for who added it, when, in which pull request and why.</li><li><strong>Notes above each migration</strong> show what every statement changed and what became of it.</li><li><strong>Checks as you write:</strong> a new migration gets the same checks as <code>/script</code>.</li></ul></li><li>It reads migrations, git and GitHub only, never a database.</li><li>The VS Code extension that uses it isn't on the Marketplace yet.</li></ul>
+<h3 id="v0-8-0-faster-and-steadier">Faster and steadier</h3>
+<ul><li><strong>Starts faster on big repositories.</strong> The migrations' git history is saved between starts: on a repository with 554 migrations, commits are ready in under a tenth of a second instead of about 15 seconds.</li><li><strong>Stop now stops Ollama too.</strong> Before, a long request kept the model busy for minutes after you pressed Stop.</li><li><strong>Reasoning models in Ollama no longer go round in circles.</strong> qwen3 could think for many minutes without answering. It now uses the settings its makers recommend.</li><li><strong>Ollama on localhost</strong> no longer waits on IPv6 first.</li><li><strong>A tidier home page.</strong> The previews are now tiles, two per row, under one Previews heading. Click a tile to open it.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.8.0">0.8.0 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.7.0" data-published="2026-12-10T04:06:34Z">
+<h2 id="v0-7-0">0.7.0<span class="pill rel-date"><time datetime="2026-12-10">10 Dec 2026</time></span></h2>
+<p class="rel-lede">Azure SQL with Microsoft Entra sign-in, a schema designer (preview), and a sandbox in Docker with one click.</p>
+<h3 id="v0-7-0-azure-sql-microsoft-entra-sign-in-with-mfa">Azure SQL: Microsoft Entra sign-in with MFA</h3>
+<ul><li><strong>Microsoft Entra</strong> is now a sign-in choice in <strong>Connect to a running database</strong>, alongside Windows sign-in and SQL Server login. Enter your email (optional) and press Connect.</li><li>Windows' own account window opens over Crux for your password and MFA. No password is saved.</li><li>Windows keeps the sign-in for the whole machine, so Crux usually doesn't ask again.</li><li><strong>Command line and CI:</strong> use a connection string with <code>Authentication=Active Directory Default</code>, which signs in with <code>az login</code>, Visual Studio or a managed identity. On a machine with no screen, use <code>Authentication=Active Directory Device Code Flow</code>.</li><li><strong>Clearer errors</strong> when you're signed in but have no user in the database (Crux shows the <code>CREATE USER … FROM EXTERNAL PROVIDER</code> fix), and when Azure's firewall blocks your computer.</li><li><strong>The sandbox is never made on Azure SQL Database</strong>, since every new database there is billed.</li></ul>
+<h3 id="v0-7-0-schema-designer-preview">Schema designer (preview)</h3>
+<ul><li><strong>Change tables in a grid, or describe the change in words.</strong> Crux writes the migration in your repository's style, shows what each change touches, and checks it. It never applies anything to a database: the result is a migration file to review and merge like any other.</li><li><strong>Opens from:</strong> <strong>Design…</strong> on a table, <strong>Edit in designer</strong> under a relationships diagram, <strong>Open the designer</strong> on the home page, or <code>/design [table]</code> in the chat.</li><li><strong>What you can edit:</strong>
+<ul><li>columns: type, NULL, default, identity, description;</li><li>the primary key;</li><li>indexes and unique constraints, with key order, INCLUDE and filter;</li><li>foreign keys, with ON DELETE and ON UPDATE.</li></ul></li><li><strong>Several tables at once, including new ones.</strong> A live diagram highlights what's added, changed and dropped.</li><li>SQL Server only for now.</li></ul>
+<h3 id="v0-7-0-sandbox-in-docker">Sandbox in Docker</h3>
+<ul><li><strong>Sandbox → Set up a sandbox… → Run one in Docker</strong> starts Docker Desktop if needed and makes Crux's own <code>crux-sql</code> container (SQL Server 2025), reachable from this computer only.</li><li>Its random <code>sa</code> password is kept encrypted.</li><li>Crux waits for SQL Server, then builds the sandbox there. You no longer need a SQL Server of your own for the sandbox.</li></ul>
+<h3 id="v0-7-0-smaller-changes">Smaller changes</h3>
+<ul><li>With seed data loaded, the "Ran in the sandbox" section says how many rows the sandbox held.</li><li>The <strong>New test…</strong> tooltip now says what the button does: Crux drafts a test in the chat, for you to save and run.</li><li>Docs for the GitHub Action's <code>seed</code>, <code>tests</code>, <code>tests-fail-on</code> and <code>tsqlt-version</code> inputs.</li><li><code>samples/build-bitwarden-database.ps1</code>:
+<ul><li>can load the demo schema into an existing Azure SQL database (<code>-Login</code>);</li><li>retries when the connection drops;</li><li><code>-Resume</code> carries on after a run that stopped.</li></ul></li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.7.0">0.7.0 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.6.0" data-published="2026-12-04T15:28:29Z">
+<h2 id="v0-6-0">0.6.0<span class="pill rel-date"><time datetime="2026-12-04">4 Dec 2026</time></span></h2>
+<p class="rel-lede">Database tests: seed data, tests that must return no rows, and tSQLt, run in Crux's sandbox in CI and now in the app.</p>
+<h3 id="v0-6-0-in-the-app">In the app</h3>
+<ul><li><strong>Database tests</strong> box under the sandbox, and a <strong>Tests</strong> tab beside Details and Files. Tests are grouped by tSQLt class and by folder. You can use <strong>Run all</strong>, <strong>Run failing</strong>, <strong>Run class</strong>, or <strong>Run</strong> on one test (a tSQLt test case runs on its own). While tests run you see progress, and <strong>Stop</strong> halts them.</li><li>Each result says what happened: the rows a test returned, SQL Server's error with its number and line, a syntax error, or tSQLt's message. It also gives the likely cause, how long the test took, and <strong>Open at line</strong>, <strong>Run again</strong> and <strong>Ask Crux</strong>.</li><li><strong>Get tSQLt…</strong> downloads the pinned tSQLt release, checks its SHA-256, keeps it with Crux's data, and rebuilds the sandbox to install it. Each step shows as it happens.</li><li><code>/tests [class or folder]</code> in the chat runs the tests and reports them grouped.</li></ul>
+<h3 id="v0-6-0-seed-data">Seed data</h3>
+<ul><li><code>.sql</code> files in a <code>seed</code> (or <code>seeds</code>, <code>test-data</code>) folder beside the migrations load representative rows into the sandbox after the migrations. Use <code>--seed</code> / <code>CRUX_SEED</code> to name another folder, or <code>none</code> to turn it off.</li><li>This catches failures that only happen with rows: a text column converted to <code>INT</code> while a row holds <code>'N/A'</code>, a unique index over duplicates, or <code>NOT NULL</code> on a column with NULLs.</li></ul>
+<h3 id="v0-6-0-database-tests-in-ci">Database tests in CI</h3>
+<ul><li>Each <code>.sql</code> file in a <code>tests</code> folder beside the migrations is a test. It passes when it returns no rows and raises no error. Tests run in a transaction that is always rolled back.</li><li><strong>tSQLt</strong> test classes run in the same folder. Crux finds tSQLt with <code>--tsqlt</code>, in a <code>tSQLt</code> folder beside the migrations, or in the tests folder.</li><li>In a pull request, the tests run before and after the change. A test the change breaks fails the check, controlled by <code>--tests-fail-on new|any|never</code>. A test that already failed is a warning, and a test the change fixes is reported as fixed.</li><li>The report groups tests by class and folder, with a dropdown for each failing group.</li><li><code>crux test --sandbox &lt;connection&gt;</code> runs the tests once, from the working tree.</li><li><code>crux check --checks &lt;file&gt;</code> writes migrations, SQL Readiness and database tests as three separate results, which the GitHub Action can post as separate checks.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.6.0">0.6.0 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.5.10" data-published="2026-12-03T21:41:56Z">
+<h2 id="v0-5-10">0.5.10<span class="pill rel-date"><time datetime="2026-12-03">3 Dec 2026</time></span></h2>
+<p class="rel-lede">The CI report shows the scripts its SQL Readiness fixes point to.</p>
+<ul><li><strong>Fixed:</strong> a new finding in CI whose fix is a script, such as a missing foreign key, said "A script is below" with no script in the comment. The SQL Readiness section now ends with each one's script, labelled by column, ready to check and save as a migration.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.10">0.5.10 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.5.9" data-published="2026-12-03T21:15:33Z">
+<h2 id="v0-5-9">0.5.9<span class="pill rel-date"><time datetime="2026-12-03">3 Dec 2026</time></span></h2>
+<p class="rel-lede">SQL Readiness catches more unclear names and missing foreign keys.</p>
+<ul><li><strong>Abbreviated names.</strong> A column whose name has a short abbreviation, such as <code>flg2</code>, <code>TxnDt</code> or <code>order_nbr</code>, is now an unclear name. Acronyms in capitals (<code>JSON</code>, <code>SKU</code>) and well-known short words (<code>Html</code>, <code>Gb</code>) are not flagged. The finding names the word.</li><li><strong><code>Ref</code> columns.</strong> A column ending in <code>Ref</code>, such as <code>CustRef</code>, is checked for a missing foreign key like one ending in <code>Id</code>, and gets the script that adds it.</li><li>Naming findings are described in plain words.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.9">0.5.9 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.5.8" data-published="2026-12-03T20:59:35Z">
+<h2 id="v0-5-8">0.5.8<span class="pill rel-date"><time datetime="2026-12-03">3 Dec 2026</time></span></h2>
+<p class="rel-lede">A clearer CI report when SQL Readiness fails a pull request.</p>
+<ul><li><strong>The failure comes first.</strong> When the sandbox or a SQL Readiness gate fails the check, the report and the pull request comment open with a red <strong>This check fails</strong> box that names the columns. Before, it opened with "No problems found" from reading the scripts.</li><li><strong>An unchanged score is explained.</strong> The SQL Readiness section leads with the failure. When a change adds findings but the score stays the same, for example undescribed columns on a table that already had no descriptions, it says why. The new findings are still counted, and they're what <code>readiness-fail-on-new</code> checks.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.8">0.5.8 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.5.7" data-published="2026-12-03T20:47:03Z">
+<h2 id="v0-5-7">0.5.7<span class="pill rel-date"><time datetime="2026-12-03">3 Dec 2026</time></span></h2>
+<p class="rel-lede">SQL Readiness is now part of Crux: how ready a database is for text-to-SQL, in the app and on every pull request.</p>
+<ul><li><strong><code>/readiness</code></strong> scores a connected SQL Server database 0–100 for how well a model can write SQL against it, in nine dimensions: naming, descriptions, keys and more. It lists the tables to start with, each finding with its fix, and the change since the last scan. The side panel and Settings, Databases show the latest score, with <strong>Scan again</strong>.</li><li><strong>Fixes, checked first.</strong> Missing descriptions point to <code>/describe</code>, unclear names to <code>/impact</code>. The scan's foreign-key and rename scripts come with <strong>Check</strong>, which runs them in the sandbox and shows what they affect, and <strong>Save as a migration</strong>. <strong>Check</strong> now appears on every script you can save.</li><li><strong><code>crux readiness</code></strong> on the command line (<code>--min-score</code> fails below a score), and <strong><code>get_readiness</code></strong> in Crux's MCP server for AI tools.</li><li><strong>In CI:</strong> <code>crux check --sandbox ... --readiness</code> scores the database before and after a pull request's scripts and reports the change, the new findings with their fixes, and the findings it resolves. It only reports, unless you set <code>--readiness-fail-on-new</code>, <code>--readiness-max-drop</code> or <code>--readiness-min-score</code>. The <a href="https://github.com/ZEUSXXIV/crux-action">GitHub Action</a> does this by default from v1.1.0.</li><li><strong>A score that means something on small databases.</strong> Every table now counts, including empty ones, and descriptions are scored as the share of each table's columns that have one. A database with few rows and no descriptions no longer scores "Ready".</li><li>Crux reads the database only; it never runs a fix on it.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.7">0.5.7 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.5.6" data-published="2026-11-28T08:21:09Z">
+<h2 id="v0-5-6">0.5.6<span class="pill rel-date"><time datetime="2026-11-28">28 Nov 2026</time></span></h2>
+<p class="rel-lede">A sandbox on a different SQL Server version from production no longer blames your scripts, and Crux now has a licence agreement.</p>
+<h3 id="v0-5-6-sandbox-and-sql-server-versions">Sandbox and SQL Server versions</h3>
+<ul><li>The sandbox report names its SQL Server version, such as SQL Server 2019. With a running database connected, it also says when the sandbox's version differs from production's, and which way round.</li><li>With a running database connected, a new sandbox takes production's compatibility level before any migration runs.</li><li>When SQL Server's error is about a built-in function newer than the sandbox, such as <code>GREATEST</code> on a 2019 server, Crux says it is most likely a version difference. It is reported as a warning, not as a mistake in the script: the CI check no longer fails on it, and the chat does not try to rewrite the script around it.</li><li>In CI, choose the sandbox's version with the action's <code>sql-server-image</code> input, such as <code>mcr.microsoft.com/mssql/server:2022-latest</code>.</li></ul>
+<h3 id="v0-5-6-licence">Licence</h3>
+<ul><li>Crux is free to use while it is a preview, under the <a href="https://github.com/ZEUSXXIV/crux-downloads/blob/main/EULA.md">Crux End-User Licence Agreement</a>. Setup asks you to accept it on a new install, and can show it in full.</li><li>Settings, About links the agreement and lists the open-source components Crux includes, with their licences.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.6">0.5.6 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.5.5" data-published="2026-11-21T07:32:54Z">
+<h2 id="v0-5-5">0.5.5<span class="pill rel-date"><time datetime="2026-11-21">21 Nov 2026</time></span></h2>
+<p class="rel-lede">Every setting in one place: Crux has a Settings window.</p>
+<h3 id="v0-5-5-settings">Settings</h3>
+<p>Open it from the gear at the bottom of the sidebar, or with <strong>Ctrl+,</strong>. Changes apply at once.</p>
+<ul><li><strong>General</strong>: the theme (System, Light or Dark), next-question suggestions, whether Enter or Ctrl+Enter asks, and whether new chats start in Ask or Plan.</li><li><strong>Models</strong>: the default model for new chats, the Claude and NVIDIA keys, and Ollama's address with a Test button.</li><li><strong>GitHub</strong>: your account, the repositories Crux may read, signing in or out.</li><li><strong>Databases</strong>: each database's migrations, running database, sandbox and AI-tools access, in one place.</li><li><strong>AI tools</strong>: adding Crux to Claude Code, Claude Desktop, VS Code or Cursor.</li><li><strong>Privacy and data</strong>: where Crux keeps its data, what leaves your machine, daily usage history, clearing all chats, and removing saved keys and sign-ins.</li><li><strong>Updates</strong>: check now, and whether Crux checks by itself when it starts.</li><li><strong>About</strong>: the version, keyboard shortcuts and the tour.</li></ul>
+<h3 id="v0-5-5-claude-without-environment-variables">Claude without environment variables</h3>
+<p>Add a Claude API key in Settings, Models. Crux checks it with a request that costs nothing and keeps it encrypted for your Windows user. <code>ANTHROPIC_API_KEY</code>, when set, still comes first.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.5">0.5.5 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.5.4" data-published="2026-11-20T19:51:03Z">
+<h2 id="v0-5-4">0.5.4<span class="pill rel-date"><time datetime="2026-11-20">20 Nov 2026</time></span></h2>
+<p class="rel-lede">Your GitHub account gets its own place in Crux.</p>
+<h3 id="v0-5-4-your-github-account-at-the-bottom-of-the-sidebar">Your GitHub account, at the bottom of the sidebar</h3>
+<ul><li>The bottom of the sidebar shows the GitHub account Crux reads private repositories with: your picture and name.</li><li>Click it to <strong>choose repositories</strong> Crux may read, open your profile, or sign out. Signed out, it is a <strong>Sign in to GitHub</strong> button, with a code to enter at github.com and no token to create.</li><li>GitHub is no longer under <strong>Models and keys</strong>, which now holds only models and the NVIDIA key.</li></ul>
+<h3 id="v0-5-4-fixed">Fixed</h3>
+<ul><li>When a suggestion was showing in the question box, switching between Ask and Plan drew the placeholder on top of it.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.4">0.5.4 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.5.3" data-published="2026-11-20T12:28:30Z">
+<h2 id="v0-5-3">0.5.3<span class="pill rel-date"><time datetime="2026-11-20">20 Nov 2026</time></span></h2>
+<p class="rel-lede">Check every pull request's migrations by running them: Crux now has a GitHub Action.</p>
+<h3 id="v0-5-3-crux-in-github-actions">Crux in GitHub Actions</h3>
+<p><a href="https://github.com/ZEUSXXIV/crux-action">ZEUSXXIV/crux-action</a> runs on each pull request: it starts a throwaway SQL Server on the runner, builds a database there from the migrations on the branch the pull request merges into, runs the pull request's new scripts in it and rolls them back. It comments on the pull request with SQL Server's errors and every view, procedure, function and trigger the change breaks, marks them beside the lines of the diff, and fails the check, which you can make required. Everything stays on the runner; no model is used.</p>
+<pre><code>- uses: actions/checkout@v5
+  with: { fetch-depth: 0 }
+- uses: ZEUSXXIV/crux-action@v1</code></pre>
+<h3 id="v0-5-3-on-the-command-line">On the command line</h3>
+<ul><li><code>crux check --sandbox</code> (or <code>CRUX_SANDBOX</code>) does the same against any SQL Server that lets you create databases.</li><li><code>--summary</code> adds the report to a file such as GitHub's job summary, <code>--label</code> names the change, and on GitHub Actions findings are printed as annotations.</li><li>Each release now includes <strong>crux-linux-x64.tar.gz</strong>, Crux's command line for Linux, which the action uses.</li></ul>
+<h3 id="v0-5-3-fixed">Fixed</h3>
+<ul><li>An error SQL Server raises inside a view a script refreshes was placed on the wrong line of the script.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.3">0.5.3 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.5.2" data-published="2026-11-20T11:03:28Z">
+<h2 id="v0-5-2">0.5.2<span class="pill rel-date"><time datetime="2026-11-20">20 Nov 2026</time></span></h2>
+<p class="rel-lede">Private repositories, without the GitHub CLI: sign in to GitHub from Crux.</p>
+<h3 id="v0-5-2-sign-in-to-github">Sign in to GitHub</h3>
+<p><strong>Models and keys → Sign in to GitHub…</strong> shows a code; enter it at github.com/login/device and approve. Crux signs in through its own GitHub App, so it can read <strong>only the repositories you choose</strong>, and only read: their code, pull requests and linked issues. <strong>Choose repositories…</strong> in the same menu opens GitHub's page for adding or removing them. You can paste a fine-grained token instead.</p>
+<p>The login is saved encrypted for your Windows user, and is used to clone and update private repositories and to read their pull requests, in the app and for AI tools through MCP. <strong>Add a database → From GitHub</strong> offers to sign in when a repository is private.</p>
+<h3 id="v0-5-2-also">Also</h3>
+<ul><li>When GitHub hides a repository, Crux now says it needs a sign-in, or that it isn't one you chose, instead of leaving pull requests out.</li><li>The Models and keys menu fits small windows and scrolls.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.2">0.5.2 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.5.1" data-published="2026-11-20T06:37:30Z">
+<h2 id="v0-5-1">0.5.1<span class="pill rel-date"><time datetime="2026-11-20">20 Nov 2026</time></span></h2>
+<p class="rel-lede">The chat now checks its own SQL, plans before it writes, and shows query plans at production size.</p>
+<h3 id="v0-5-1-checked-fixes">Checked fixes</h3>
+<p>SQL the chat writes is checked before you see it: names your migrations don't have, errors SQL Server gives in the sandbox, and code a migration breaks go back to the model with the real columns. The answer shows the corrected script, marked "Corrected before it was shown".</p>
+<h3 id="v0-5-1-plan-mode">Plan mode</h3>
+<p>An <strong>Ask | Plan</strong> switch by the chat box. Describe a schema change and get a plan first: the steps, what each touches, risks and how to back out. <strong>Generate migrations</strong> writes one migration per step, checked and run together in order in the sandbox; <strong>Save all as migrations</strong> writes them with your repository's naming.</p>
+<h3 id="v0-5-1-plans-at-production-size">Plans at production size</h3>
+<p>With a database connected, the sandbox's tables are given the real row counts inside the rolled-back run, and SQL Server's estimated plans show what a query would read, flag big scans, and say whether a new index is used.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.1">0.5.1 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.5.0" data-published="2026-11-20T04:50:18Z">
+<h2 id="v0-5-0">0.5.0<span class="pill rel-date"><time datetime="2026-11-20">20 Nov 2026</time></span></h2>
+<p class="rel-lede">The first full release since <a href="#v0-2-1">0.2.1</a>. It brings together everything from the 0.3 and 0.4 previews, plus two new things: a <strong>sandbox</strong> that runs your scripts for real, and <strong>updates from inside Crux</strong>.</p>
+<h3 id="v0-5-0-new-run-scripts-in-a-sandbox">New: run scripts in a sandbox</h3>
+<p>Crux checks a script by reading it. With a sandbox, it also runs it. Crux builds a database of its own from your migrations, on a SQL Server you choose (LocalDB is filled in when it is installed), runs each script you check in it, then rolls it back. The report says:</p>
+<ul><li>what SQL Server made of the script, with its errors on your script's own lines;</li><li>every view, procedure, function and trigger that no longer compiles;</li><li>the schema before and after.</li></ul>
+<p>On the Bitwarden sample, renaming one column, reading the script finds 6 objects that use it. The sandbox finds 31. All 560 of its migrations build on LocalDB in about 12 seconds.</p>
+<p>It runs for SSMS's <strong>Check this script</strong>, files you attach in the chat, scripts the chat writes, and pull requests in <code>/pr</code>. <code>/sandbox</code> shows which migrations fail on an empty database. Set it up from the side panel: <strong>Sandbox → Set up a sandbox…</strong></p>
+<p>It is fenced, as the one place Crux writes to a database:</p>
+<ul><li>Crux only changes a database it created and marked as its own.</li><li>It runs scripts as a database user with no login, which SQL Server keeps off the server and out of your other databases.</li><li>Scripts that reach outside are refused with the reason.</li><li>Every run is rolled back.</li></ul>
+<h3 id="v0-5-0-new-crux-updates-itself">New: Crux updates itself</h3>
+<p>When a newer Crux is out, an <strong>Update</strong> button appears in the title bar. <strong>Install and restart</strong> downloads it, checks it is the file GitHub lists, and Crux opens again updated, with your chats kept. You can also look from the settings menu: <strong>Check for updates</strong>. This is the last version you install by hand.</p>
+<h3 id="v0-5-0-from-the-0-3-and-0-4-previews">From the 0.3 and 0.4 previews</h3>
+<ul><li><strong>PostgreSQL.</strong> Migrations read with PostgreSQL's own parser (Flyway, Prisma, golang-migrate). Connect a running database for <code>/drift</code>, <code>/deployed</code> and <code>/usage</code>, with lock and rewrite warnings sized against your tables.</li><li><strong>More in SSMS 22:</strong>
+<ul><li><strong>Quick look</strong> (Ctrl+K, Ctrl+Q) and <strong>history on hover</strong> on names in a query.</li><li>Crux on the <strong>status bar</strong>, following your selection.</li><li><strong>⚠ Crux: why?</strong> when a query fails on a missing table or column: renamed (to what), dropped, or never there, with <strong>Copy fixed query</strong> and <strong>Ask Crux to fix it</strong>.</li><li><strong>Use SSMS's connection</strong> with Windows sign-in.</li></ul></li><li><strong>The chat:</strong>
+<ul><li>Queries and migrations it writes are checked against your migrations, and a made-up table or column is flagged.</li><li>Attach text files: scripts, logs, query plans.</li><li><strong>Context</strong> in the side panel, and <strong>Compact</strong> for long chats.</li></ul></li><li><strong>Fixed:</strong> in a repository that moved its migrations folder, scripts now show the commit that really wrote them, not the move.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.5.0">0.5.0 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.4.3" data-published="2026-11-19T18:17:19Z">
+<h2 id="v0-4-3">0.4.3<span class="pill preview">Preview</span><span class="pill rel-date"><time datetime="2026-11-19">19 Nov 2026</time></span></h2>
+<p class="rel-lede">A preview that puts Crux on SSMS's status bar and explains why a query failed. The latest full release, <a href="#v0-2-1">0.2.1</a>, stays the main download. This replaces <a href="#v0-4-2">0.4.2</a>.</p>
+<h3 id="v0-4-3-crux-on-the-status-bar">Crux on the status bar</h3>
+<p>Crux has an item at the right of SSMS's status bar, in SSMS's own colours. It follows what you select in a query, for example <code>Crux · Organization · 2017 · used by 45</code>. Click it for the quick look, or for the Crux panel when nothing is selected.</p>
+<h3 id="v0-4-3-why-did-my-query-fail">Why did my query fail?</h3>
+<p>When a query fails because a table, view, procedure or column isn't there, the item reads <strong>⚠ Crux: why?</strong>. Click it, and a card says what the migrations say happened to each missing name:</p>
+<ul><li><strong>renamed:</strong> to what, and in which script;</li><li><strong>dropped:</strong> and by which script;</li><li><strong>not run here:</strong> it's in a migration this database hasn't run yet;</li><li><strong>never there:</strong> with the nearest names, if any.</li></ul>
+<p><strong>Copy fixed query</strong> copies the query with renamed names changed. <strong>Ask Crux to fix it</strong> hands the query, its errors, what Crux found and the tables' real columns to the chat.</p>
+<h3 id="v0-4-3-queries-the-chat-writes-are-checked">Queries the chat writes are checked</h3>
+<p>Every query the model writes is checked against the migrations. A table or column they don't have is flagged under the answer: "<code>x</code> is not a column of <code>dbo.T</code>", "<code>EmailAddress</code> is now <code>Email</code>", "was dropped". So a made-up name can't pass for a fix.</p>
+<h3 id="v0-4-3-also">Also</h3>
+<ul><li>In a query window, Crux uses that window's own connection and database, including one picked from SSMS's database drop-down.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.4.3">0.4.3 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.4.2" data-published="2026-11-19T10:21:08Z">
+<h2 id="v0-4-2">0.4.2<span class="pill preview">Preview</span><span class="pill rel-date"><time datetime="2026-11-19">19 Nov 2026</time></span></h2>
+<p class="rel-lede">A preview that brings Crux into SSMS's query editor and Object Explorer without opening the Crux panel. The latest full release, <a href="#v0-2-1">0.2.1</a>, stays the main download. This replaces <a href="#v0-4-1">0.4.1</a>.</p>
+<p><strong>If you added Crux to SSMS with a preview since 0.3.0, install this one.</strong> Those previews did not include Crux's SSMS extension, so SSMS kept whatever version you had before. This one includes it.</p>
+<h3 id="v0-4-2-quick-look">Quick look</h3>
+<p>Right-click a table, column, view or procedure in Object Explorer and choose <strong>Crux → Quick look</strong>. In a query, put the cursor on a name and press <strong>Ctrl+K, Ctrl+Q</strong>.</p>
+<p>A small card opens next to it, in SSMS's own colours. It shows:</p>
+<ul><li>the column's type, or the table's columns;</li><li>when it was made and last changed, with the script, commit and pull request;</li><li>former names and its description;</li><li>its size;</li><li>what uses it: views, procedures, functions, foreign keys and indexes.</li></ul>
+<p>It opens in a moment, because nothing is asked of a model or the database. Its buttons open the Crux panel when you want more: <strong>Why?</strong>, <strong>What depends on it?</strong>, <strong>Usage</strong>.</p>
+<h3 id="v0-4-2-history-on-hover">History on hover</h3>
+<p>Rest the mouse on a name in a query, and a short tip shows when it was added, by which pull request, and what uses it. It understands names the way you write them, including table aliases (<code>o.UseSso</code> with <code>FROM dbo.Organization o</code>) and bare column names on the query's own tables. Turn it off with <strong>Crux: History on hover</strong> in the query editor's right-click menu.</p>
+<h3 id="v0-4-2-use-ssms-s-connection">Use SSMS's connection</h3>
+<p>If Crux isn't connected to a database, the card offers <strong>Use SSMS's connection</strong>. With Windows sign-in, one click connects Crux the way SSMS does, read only, so sizes, <code>/usage</code> and <code>/drift</code> work. Crux never takes passwords from SSMS: for a SQL login, connect once from the Crux panel.</p>
+<h3 id="v0-4-2-fixed-when-a-script-was-written">Fixed: when a script was written</h3>
+<p>In a repository that moved or copied its migrations folder, every older script said it was written by the move. Crux now follows them back to the commit that really wrote them. Bitwarden's <code>Organization</code> table, for example, now says created 2017-08-19 and first released in v1.9.0, not 2019 and v1.30.1. This shows in the card, the chat's answers and the reports.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.4.2">0.4.2 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.4.1" data-published="2026-11-18T17:02:09Z">
+<h2 id="v0-4-1">0.4.1<span class="pill preview">Preview</span><span class="pill rel-date"><time datetime="2026-11-18">18 Nov 2026</time></span></h2>
+<p class="rel-lede">A preview that makes the chat better at writing and checking SQL, and at long conversations. The latest full release, <a href="#v0-2-1">0.2.1</a>, stays the main download. This replaces <a href="#v0-4-0">0.4.0</a>.</p>
+<h3 id="v0-4-1-scripts-the-model-writes-are-checked">Scripts the model writes are checked</h3>
+<p>Ask for a migration or a query and the model looks up what it touches first, then writes it for your database's dialect. Each script is shown under the answer, ready to copy. A migration is named the way your repository names them (the next Flyway version, a Prisma folder or a golang-migrate number), with <strong>Save as a migration…</strong>, and Crux checks it as written: code that still uses what it drops or renames, risky column changes, and with a database connected, locks and rewrites on big tables. Nothing is run. This works with any model.</p>
+<p>On PostgreSQL, a script that leaves out the double quotes a mixed-case name needs (<code>Recipient</code> for a table created as <code>"Recipient"</code>, as Prisma does) is now an error, since PostgreSQL would look for <code>recipient</code> and fail.</p>
+<h3 id="v0-4-1-attach-files-to-a-question">Attach files to a question</h3>
+<p>Attach text files with the paperclip, by dropping them on the box, or by pasting: scripts, logs, error messages, query plans, CSV or JSON. Up to 5 at a time. An attached script that changes the schema is checked by Crux before the model answers, and the model explains what the check found. Images and documents are not supported yet.</p>
+<h3 id="v0-4-1-context-and-compact">Context and /compact</h3>
+<ul><li><strong>Context</strong>, in the side panel, shows how much of the model's context the chat uses, as a grid of squares with a short breakdown, and lets you change the limit for each model.</li><li>Long chats stay within the limit: once a chat passes 80%, the lookups of earlier questions are left out, oldest first, and the model can look them up again. With Claude, the repeated part of each request is cached, which costs less.</li><li><strong>Compact</strong>, or <code>/compact</code>, has the model summarise the chat so far and carry on from the summary. You can say what to keep: <code>/compact keep the migration we wrote</code>.</li></ul>
+<h3 id="v0-4-1-also">Also</h3>
+<ul><li><strong><code>/deployed</code> on PostgreSQL</strong> lists scripts that have not run on the database yet, and shows failed and rolled-back runs as such.</li><li>The side panel is tidier: Database first, with its counts on one line, then Context, Charts, In this chat and Reports.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.4.1">0.4.1 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.4.0" data-published="2026-11-18T00:47:23Z">
+<h2 id="v0-4-0">0.4.0<span class="pill preview">Preview</span><span class="pill rel-date"><time datetime="2026-11-18">18 Nov 2026</time></span></h2>
+<p class="rel-lede">The third preview of Crux for <strong>PostgreSQL</strong>, and the first that connects to a running PostgreSQL database. The latest full release, <a href="#v0-2-1">0.2.1</a>, stays the main download; install this one to try PostgreSQL. It replaces <a href="#v0-3-1">0.3.1</a>.</p>
+<h3 id="v0-4-0-connect-a-running-postgresql-database">Connect a running PostgreSQL database</h3>
+<p>From a database's menu, <strong>Connect to a running database…</strong> now asks a PostgreSQL database for its host, port, database, user, password and SSL mode, or takes a <code>postgresql://</code> address as a hosting service gives it out. If something is wrong, it says what: a wrong password, a database that does not exist, nothing listening on that port, or a server that wants encryption. Crux only reads: its session is set to read only, and no table's rows are read apart from the migration history table. Any user that can connect is enough.</p>
+<p>Once connected, the database's page offers:</p>
+<ul><li><strong><code>/drift</code></strong>: where the database and its migrations disagree, table by table, with each difference drawn like a pull request. PostgreSQL's own rewrites (<code>SERIAL</code> as <code>integer</code>, <code>-1</code> as <code>'-1'::integer</code>, <code>lower(email)</code> as <code>lower((email)::text)</code>, a view written back its own way) are not counted as differences. Checked on Documenso, Mattermost and Conductor: built from their migrations, each shows no differences.</li><li><strong><code>/deployed</code></strong>: which scripts reached the database, from Flyway's, Prisma's or golang-migrate's history table.</li><li><strong><code>/usage</code></strong>: the biggest and busiest tables, indexes nothing reads, columns no query reads, and each table's queries, from PostgreSQL's statistics and <code>pg_stat_statements</code>. Without the extension, it says what to run to add it.</li><li><strong>The quietest hours</strong> to change a table. PostgreSQL keeps no history by hour, so Crux reads the counts about once an hour while it runs, and names the quietest hours once it has seen a whole week.</li></ul>
+<h3 id="v0-4-0-what-a-change-would-cost">What a change would cost</h3>
+<p><code>/pr</code> and <strong>Check this script</strong> now know PostgreSQL's locks and rewrites, sized against your real tables: <code>CREATE INDEX</code> without <code>CONCURRENTLY</code> (and <code>CONCURRENTLY</code> where it would fail), type changes that rewrite the table, defaults that write every row, <code>SET NOT NULL</code>, and keys or checks added without <code>NOT VALID</code>. Each comes with the safer way to write it, and a reminder to set <code>lock_timeout</code> on a busy table.</p>
+<h3 id="v0-4-0-try-it-with-a-demo-database">Try it with a demo database</h3>
+<p><a href="https://github.com/ZEUSXXIV/crux-downloads/tree/main/demo-database">demo-database</a> now also builds <strong>Documenso's</strong> schema on PostgreSQL from its 169 migrations, with a few changes made by hand for <code>/drift</code> to find.</p>
+<h3 id="v0-4-0-not-on-postgresql">Not on PostgreSQL</h3>
+<p>Query plans, durations by day and "slower after a deployment" come from SQL Server's Query Store, which PostgreSQL has no equivalent of. SQL Server works as in 0.2.1, SSMS extension included.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.4.0">0.4.0 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.3.1" data-published="2026-11-17T20:47:53Z">
+<h2 id="v0-3-1">0.3.1<span class="pill preview">Preview</span><span class="pill rel-date"><time datetime="2026-11-17">17 Nov 2026</time></span></h2>
+<p class="rel-lede">The second preview of Crux for <strong>PostgreSQL</strong>. The latest full release, <a href="#v0-2-1">0.2.1</a>, stays the main download; install this one to try PostgreSQL. It replaces <a href="#v0-3-0">0.3.0</a>.</p>
+<h3 id="v0-3-1-checked-against-real-postgresql-databases">Checked against real PostgreSQL databases</h3>
+<p>Documenso's, Mattermost's and Conductor's migrations were run on PostgreSQL 17.7, and the database was compared with what Crux works out from the scripts. Every table, column, type, nullability, index and foreign key now matches. Getting there fixed:</p>
+<ul><li><strong><code>IF NOT EXISTS</code></strong>: <code>CREATE TABLE</code>, <code>ADD COLUMN</code> and <code>CREATE INDEX … IF NOT EXISTS</code> now do nothing when the object is already there, as in PostgreSQL. 0.3.0 could give a column a default it never got.</li><li><strong>Unnamed keys and indexes</strong> get the names PostgreSQL gives them (<code>users_pkey</code>, <code>posts_userid_fkey</code>, <code>users_lower_idx</code>), so a later script that drops or renames one by name is followed.</li><li><strong>Primary key columns</strong> are NOT NULL even when the key is declared on its own line.</li><li><strong><code>DEFAULT NULL</code></strong> is no default; an expression index's key no longer includes its operator class.</li></ul>
+<h3 id="v0-3-1-new-which-database-at-a-glance">New: which database, at a glance</h3>
+<p>Every database shows a tag, <strong>MSSQL</strong> or <strong>PG</strong>, in the sidebar and beside its name at the top of a chat.</p>
+<h3 id="v0-3-1-still-to-come">Still to come</h3>
+<p>Connecting to a running PostgreSQL database (<code>/drift</code>, <code>/usage</code>, sizes) comes in a later version. SQL Server works as in 0.2.1, SSMS extension included.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.3.1">0.3.1 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.3.0" data-published="2026-11-17T20:09:48Z">
+<h2 id="v0-3-0">0.3.0<span class="pill preview">Preview</span><span class="pill rel-date"><time datetime="2026-11-17">17 Nov 2026</time></span></h2>
+<p class="rel-lede">A preview of Crux for <strong>PostgreSQL</strong>. The latest full release, <a href="#v0-2-1">0.2.1</a>, stays the main download; install this one to try PostgreSQL.</p>
+<h3 id="v0-3-0-new-postgresql-migrations">New: PostgreSQL migrations</h3>
+<ul><li><strong>Crux reads PostgreSQL migrations with PostgreSQL's own parser</strong>, so anything PostgreSQL accepts, Crux reads the same way. Checked against more than 1,000 migrations from Cal.com, Documenso, Mattermost, Kestra and Conductor without a single parse error.</li><li><strong>Everything that comes from the migrations works</strong>, as for SQL Server:
+<ul><li>why and when each table and column came to be, citing the commit and pull request;</li><li><code>/impact</code>, including what views and PL/pgSQL functions and triggers use;</li><li>pull request and script checks;</li><li>the reports and diagrams;</li><li>Crux in AI tools over MCP.</li></ul></li><li><strong>Flyway, Prisma and golang-migrate layouts.</strong> Prisma migrations are named by their folder; <code>.down.sql</code> scripts are left out.</li><li><strong>Follows what PostgreSQL migrations do:</strong>
+<ul><li>renames, and <code>ALTER COLUMN … TYPE / SET NOT NULL / DROP DEFAULT</code>;</li><li><code>COMMENT ON</code> as descriptions (<code>/describe</code> drafts <code>COMMENT ON</code> scripts);</li><li>statements inside <code>DO</code> blocks, and <code>SET search_path</code>.</li></ul></li><li><strong>Crux works out which kind of database it is</strong> from Flyway's url, Prisma's <code>migration_lock.toml</code> or the scripts. The database's page says which and why, with <strong>Read as SQL Server / PostgreSQL</strong> to change it. You can also choose under <strong>More options</strong> when adding a database.</li></ul>
+<h3 id="v0-3-0-not-yet">Not yet</h3>
+<p>Connecting to a running PostgreSQL database (<code>/drift</code>, <code>/usage</code>, sizes) comes in a later version. SQL Server works as in 0.2.1, SSMS extension included.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.3.0">0.3.0 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.2.1" data-published="2026-11-17T12:31:12Z">
+<h2 id="v0-2-1">0.2.1<span class="pill rel-date"><time datetime="2026-11-17">17 Nov 2026</time></span></h2>
+<p class="rel-lede">A fix for Crux in SSMS 22. If you added Crux to SSMS with 0.2.0, update to this version.</p>
+<h3 id="v0-2-1-fixed">Fixed</h3>
+<ul><li><strong>Crux now works on every SSMS 22 update.</strong> 0.2.0's SSMS extension was tied to the exact build of SSMS it was made with, so on a newer SSMS 22 its menu could not load, and SSMS could misbehave. Crux now uses whatever version of SSMS is installed.</li><li><strong>Crux can no longer take SSMS down.</strong> If something in a future SSMS update gets in Crux's way, that Crux feature switches off and the reason is written to <code>%LOCALAPPDATA%\Crux\ssms.log</code>, while SSMS carries on as normal.</li></ul>
+<p>Everything else is as in <a href="#v0-2-0">0.2.0</a>: Crux in SSMS 22 and in AI tools, script checks, better pull request checks, and one data folder.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.2.1">0.2.1 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.2.0" data-published="2026-11-16T18:57:45Z">
+<h2 id="v0-2-0">0.2.0<span class="pill rel-date"><time datetime="2026-11-16">16 Nov 2026</time></span></h2>
+<p class="rel-lede">Crux answers why and when each table and column in your SQL Server database came to be, from your migrations, the commits that wrote them and the pull requests behind them, citing a source for every claim. 0.2.0 brings Crux into the tools you already work in.</p>
+<h3 id="v0-2-0-crux-in-ssms-22">Crux in SSMS 22</h3>
+<ul><li><strong>Right-click in Object Explorer.</strong> On a table, column, view, procedure or function, choose <strong>Crux → Why does this exist? / What depends on it? / How is it used?</strong></li><li><strong>Check a script before you run it.</strong> Right-click in a query window and choose <strong>Crux: Check this script</strong>. Crux shows what it would break: views and procedures that still use a column you drop, risky column changes, and, with a database connected, statements that would lock or rewrite a big table and the quietest time to run them. Nothing is run.</li><li><strong>Explain a selected name</strong> from the query editor.</li><li><strong>Answers in a docked Crux panel</strong> that follows SSMS's light or dark theme. Crux works out which of your Crux databases the SSMS connection is, and asks once when it can't tell.</li><li>Setup offers <strong>Add Crux to SSMS 22</strong> when SSMS 22 is installed. Windows asks for permission once, because SSMS only loads extensions from its own folder under Program Files.</li></ul>
+<h3 id="v0-2-0-crux-in-ai-tools-mcp">Crux in AI tools (MCP)</h3>
+<ul><li>Claude Code, Claude Desktop, VS Code (Copilot) and Cursor can use Crux as an MCP server: <code>Crux.exe mcp</code>. <strong>Settings → Use Crux in AI tools</strong> in the app shows the setup for each, ready to copy.</li><li>AI tools get Crux's lookups as read-only tools, with a link for every source cited. That includes <code>check_script</code>, so an agent can check a migration it just wrote.</li><li>Every Crux report is available as a prompt, such as <code>/mcp__crux__usage</code> in Claude Code, or under <strong>+ → crux</strong> in Claude Desktop.</li><li>Crux picks the right database by itself: the project you have open, the one you last opened in Crux, or the only one that has the table you asked about.</li><li>Crux calls no model of its own here; your AI tool's model writes the answer.</li></ul>
+<h3 id="v0-2-0-better-pull-request-checks">Better pull request checks</h3>
+<ul><li>A connected database is compared with the base branch as it is now, so changes merged and deployed after a branch started aren't reported as hand changes, and neither is a script merged under another name.</li><li>Index warnings now name only the index that changed.</li></ul>
+<h3 id="v0-2-0-one-place-for-your-data">One place for your data</h3>
+<ul><li>Crux keeps its data in <code>C:\Users\&lt;you&gt;\.crux</code>, the same for every copy of Crux, however it's started. What earlier versions saved is brought over automatically: databases, chats, connections and settings.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.2.0">0.2.0 on GitHub, with its downloads</a></p>
+</section>
+
+<section class="release" data-tag="v0.1.0" data-published="2026-11-16T06:04:23Z">
+<h2 id="v0-1-0">0.1.0<span class="pill rel-date"><time datetime="2026-11-16">16 Nov 2026</time></span></h2>
+<p class="rel-lede">The first release of Crux, as a Windows app.</p>
+
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.1.0">0.1.0 on GitHub, with its downloads</a></p>
+</section>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

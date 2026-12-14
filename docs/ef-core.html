@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EF Core · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-ef-core">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Reference</div>
+<h1>EF Core migrations</h1>
+<p class="intro">Many .NET teams never write migration SQL: they change the model and run <code>dotnet ef migrations add</code>, and EF Core writes each migration as a C# class. Crux reads those too, so why and when, <code>/impact</code>, <code>/pr</code>, the sandbox, <code>/drift</code> and <code>/deployed</code> work for an EF Core project as they do for <code>.sql</code> scripts.</p>
+
+<h2>How Crux reads them</h2>
+<p>A migration such as <code>20240215093000_RenameEmail.cs</code> has an <code>Up</code> method made of <code>migrationBuilder</code> calls. Crux reads that method from the source and writes out the SQL that EF Core's SQL Server or PostgreSQL provider would run for it. <strong>It doesn't build the project, restore packages or run any of its code</strong>, so it works on any branch or commit, straight from git.</p>
+<table>
+<tr><th>File</th><th>Read as</th></tr>
+<tr><td><code>20240215093000_RenameEmail.cs</code></td><td>A migration, in the order of its timestamp, described as "Rename email"</td></tr>
+<tr><td><code>….Designer.cs</code>, <code>…ModelSnapshot.cs</code></td><td>Left out: they describe the model, not a change to the database</td></tr>
+<tr><td><code>Down</code> methods</td><td>Left out: they only undo their migration</td></tr>
+</table>
+<p>The folder is found by itself. If the repository also has a folder of Flyway, Prisma or numbered <code>.sql</code> scripts, Crux reads that one; name the EF Core folder with <code>--migrations</code> to read it instead. Folders written for MySQL or SQLite are passed over.</p>
+
+<h2>What it understands</h2>
+<ul>
+  <li><strong>Tables:</strong> <code>CreateTable</code> with its columns, primary key, foreign keys, unique and check constraints; <code>DropTable</code>, <code>RenameTable</code>.</li>
+  <li><strong>Columns:</strong> <code>AddColumn</code>, <code>AlterColumn</code>, <code>DropColumn</code>, <code>RenameColumn</code>, identity columns, defaults and computed columns. Columns without <code>type:</code>, as EF Core 2 and 3 wrote them, get the store type EF Core gives their C# type.</li>
+  <li><strong>Indexes and keys:</strong> unique, filtered, descending and included columns; <code>AddForeignKey</code>, <code>AddPrimaryKey</code>, <code>AddUniqueConstraint</code>, <code>AddCheckConstraint</code> and their drops.</li>
+  <li><strong><code>Sql("…")</code></strong>, including constants, local strings, verbatim and raw string literals, so views, procedures and functions created this way are part of the history.</li>
+  <li><strong>Embedded scripts:</strong> a <code>.sql</code> or <code>.psql</code> file embedded in the project and run from a migration is read from the repository.</li>
+  <li><strong>Comments</strong> on tables and columns, as descriptions.</li>
+  <li><strong>SQL Server or PostgreSQL</strong>, from the provider's annotations and store types in the migrations.</li>
+  <li><strong><code>__EFMigrationsHistory</code></strong> for <code>/drift</code> and <code>/deployed</code>. It records which migrations ran, not when.</li>
+</ul>
+
+<h2>Tested on real projects</h2>
+<table>
+<tr><th>Project</th><th>Result</th></tr>
+<tr><td>bitwarden/server (PostgreSQL)</td><td>All 172 migrations, no parse errors. All 73 tables match EF Core's own model. It also found four columns that migrations add and never drop, which the model no longer lists.</td></tr>
+<tr><td>eShopOnWeb (SQL Server)</td><td>Both contexts match their models and build a sandbox on LocalDB</td></tr>
+</table>
+
+<h2>Limits</h2>
+<ul>
+  <li>Seed data (<code>InsertData</code>, <code>UpdateData</code>, <code>DeleteData</code>), code that decides at run time what to run, and a project's own <code>MigrationBuilder</code> extensions (other than ones that run an embedded script) aren't read. Each is noted in the SQL, and the rest of the migration still is.</li>
+  <li>Scripts Crux writes, such as a planned change, are <code>.sql</code>. In an EF Core project, change the model and run <code>dotnet ef migrations add</code>, or put the SQL in <code>migrationBuilder.Sql(…)</code>.</li>
+  <li>A finding on an EF Core migration points at the line of the SQL Crux wrote for it, not at the C#.</li>
+</ul>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

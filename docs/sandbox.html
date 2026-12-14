@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sandbox · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-sandbox">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Sandbox</div>
+<h1>The sandbox</h1>
+<p class="intro">Crux checks a script by reading it. With a sandbox, it also runs it: Crux builds a database of its own from the migrations, on a SQL Server you choose, runs every script you check in it, then rolls it back.</p>
+
+<h2>What running adds</h2>
+<p>The report gains a <strong>Ran in the sandbox</strong> section with what SQL Server did:</p>
+<ul>
+  <li><strong>SQL Server's own errors</strong>, on the script's own line numbers. The first one stops the run, as migration tools stop.</li>
+  <li><strong>Code that no longer compiles</strong>: every view, procedure, function and trigger is bound again after the script, so one that reads a renamed column through a view is found too. Renaming <code>Organization.UseSso</code> in Bitwarden, the reading finds 6 objects that use it; the sandbox finds 31.</li>
+  <li><strong>What the schema looks like after it</strong>, compared with before, drawn as <code>/drift</code> draws it.</li>
+</ul>
+
+<figure class="shot"><img src="../assets/shots/sandbox-check.jpg" alt="Checking a rename of Organization.UseSso in the sandbox" loading="lazy"><figcaption>Renaming Organization.UseSso in Bitwarden: reading the script finds 6 objects that still use the old name; running it in the sandbox finds 31 that no longer compile.</figcaption></figure>
+
+<h2>Setting one up</h2>
+<p>From the side panel: <strong>Sandbox → Set up a sandbox…</strong>, with a server (LocalDB is filled in when installed) and a name. Crux builds it in the background and keeps it current: new migrations run before the next check; an edited or removed one asks for a rebuild. Bitwarden's 560 migrations build on LocalDB in about 12 seconds.</p>
+<div class="tabs left" data-tabs="where">
+  <button class="tab" data-tab="w-localdb">LocalDB</button>
+  <button class="tab" data-tab="w-docker">Docker</button>
+  <button class="tab" data-tab="w-server">A development server</button>
+  <button class="tab" data-tab="w-ci">CI and Claude</button>
+</div>
+<div class="tab-panel" data-group="where" data-panel="w-localdb"><p>Comes with Visual Studio and SQL Server Express. The sandbox's files go in Crux's data folder, not your profile folder. LocalDB holds 10 GB per database and has no full-text search.</p></div>
+<div class="tab-panel" data-group="where" data-panel="w-docker">
+  <p><strong>Run one in Docker</strong> in the same dialog. Crux starts Docker Desktop if needed and makes a container of its own, <code>crux-sql</code>, from Microsoft's SQL Server 2025 image (Developer edition, free for development; about 1.5 GB the first time). The container:</p>
+  <ul>
+    <li>listens on <code>127.0.0.1</code> only (port 14330, or the next free one);</li>
+    <li>has a random <code>sa</code> password, kept encrypted, passed in its environment rather than its command line;</li>
+    <li>keeps its databases on a Docker volume, serves the sandboxes of all your databases, and is stopped (not deleted) when the last one is removed.</li>
+  </ul>
+  <p>Crux only starts, makes and stops <code>crux-sql</code>; a container of that name it did not make is left alone. To delete it: <code>docker rm -f crux-sql</code>, then remove the <code>crux-sql-data-…</code> volume.</p>
+</div>
+<div class="tab-panel" data-group="where" data-panel="w-server"><p>Any SQL Server your team uses for development. The sign-in needs permission to create databases (<code>GRANT CREATE ANY DATABASE</code> is the only permission needed). It is saved encrypted. Azure SQL Database is refused as a host, since each new database there is billed.</p></div>
+<div class="tab-panel" data-group="where" data-panel="w-ci"><p>Set <code>CRUX_SANDBOX</code> to a SQL Server connection string, such as SQL Server in Docker on a CI runner. The GitHub Action starts one for you. For Claude Code on Windows with LocalDB there is nothing to set up. <code>CRUX_SANDBOX=off</code> turns it off.</p></div>
+
+<h2>What runs in it</h2>
+<p>From then on, these run in the sandbox as well as being read: SSMS's <strong>Check this script</strong>, the MCP <code>try_migration</code> tool, files attached in the chat, migrations and queries the chat's model writes, and the new scripts of a pull request in <code>/pr</code>. <code>/sandbox</code> reports which migrations fail on an empty database (a deployment from scratch would stop there) and which code does not compile after all of them.</p>
+
+<h2>How it is fenced</h2>
+<div class="callout safe"><b>This is the one place Crux writes to a database,</b> so it is fenced on every side.</div>
+<ul>
+  <li><strong>Only its own database.</strong> Crux marks the sandbox with an extended property (<code>crux.sandbox</code>) and checks the mark before every change, drop or restore. A database of the same name without it is never touched, and the connected database cannot be chosen.</li>
+  <li><strong>A user with no login.</strong> Scripts run as <code>crux_runner</code>, a database user without a login, with <code>TRUSTWORTHY</code> off. SQL Server keeps such a user out of the server and other databases, even for dynamic SQL.</li>
+  <li><strong>Refused before it runs.</strong> <code>USE</code>, names in another database or server, creating or dropping databases, backups and restores, logins and server settings, <code>xp_</code> procedures, <code>OPENROWSET</code>, <code>BULK INSERT</code>, <code>SHUTDOWN</code>, <code>KILL</code>, <code>DBCC</code>, and the same written as dynamic SQL strings.</li>
+  <li><strong>Rolled back.</strong> Each run is a transaction that is rolled back. A script that commits its own transaction is followed by a restore from the backup taken after the build.</li>
+</ul>
+<p>The sandbox starts with the schema only. What depends on data (duplicates, NULLs in a column made NOT NULL, how long a statement holds a big table) comes from Crux's reading, unless you fill it with <a href="sample-data.html">sample data</a> or <a href="rehearse.html">rehearse</a>. <strong>Remove…</strong> drops it, after checking the mark.</p>
+
+<h2 id="database-tests">Database tests</h2>
+<p>Under the sandbox, <strong>Database tests</strong> lists the repository's tests: <code>.sql</code> files in a <code>tests</code> folder beside the migrations, which pass when they return no rows, and tSQLt test classes. Run all, the failing ones, one test, or one tSQLt class, each in a rolled-back transaction, and see the rows it returned or the error with its line. CI runs the same tests on every pull request. See <a href="desktop.html">The desktop app</a>.</p>
+
+<h2>Plans at production size</h2>
+<p>With a database connected, Crux gives each sandbox table the real one's row and page counts (<code>UPDATE STATISTICS … WITH ROWCOUNT, PAGECOUNT</code>, inside the rolled-back run) and asks SQL Server for each statement's estimated plan (<code>SET SHOWPLAN_XML</code>, so nothing runs). <strong>Plan at production size</strong> then says what each statement reads and how ("Clustered Index Scan of PK_Cipher on dbo.Cipher, about 41,200,000 rows"), calls out scans of more than 100,000 rows, and says when a plan uses an index the script itself made, which answers "will my new index be used?".</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

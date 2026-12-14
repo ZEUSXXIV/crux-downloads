@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query playground · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-playground">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Sandbox</div>
+<h1>Query playground <span class="pill preview">preview</span></h1>
+<p class="intro"><strong>Playground</strong> on a database's page, or <code>/play</code>, is a place to write a query and run it in the sandbox. Whatever it does is undone, so an <code>UPDATE</code> with the wrong <code>WHERE</code>, or a <code>DROP TABLE</code>, costs nothing to try.</p>
+<p>Fill the sandbox with <a href="sample-data.html">sample data</a> first, so there are rows to find. SQL in the chat has a <strong>Try it</strong> button that opens it here.</p>
+
+<figure class="shot"><img src="../assets/shots/playground.jpg" alt="Query playground running a query on sample data" loading="lazy"><figcaption>A query on the sample rows. The run is undone; the line above the rows says how long it took and how many pages SQL Server read.</figcaption></figure>
+
+<h2>Writing</h2>
+<ul>
+  <li>Tables, columns and joins complete as you type; a join's <code>ON</code> comes from the foreign keys.</li>
+  <li>Point at a name to see which migration added it. A renamed or dropped name is underlined, with the migration that did it.</li>
+  <li>A variable you don't declare, such as <code>@org</code>, gets a box, filled from the column it's compared with.</li>
+  <li><kbd>Ctrl</kbd>+<kbd>Enter</kbd> or <kbd>F5</kbd> runs the query, or the part you selected.</li>
+</ul>
+
+<h2>How it ran</h2>
+<p>In words: "Read all 1,000,000 rows of Cipher to find 12". When an index might help, <strong>Try it</strong> makes it, runs the query again, and says what it saved.</p>
+
+<figure class="shot"><img src="../assets/shots/playground-plan.jpg" alt="How it ran, in words" loading="lazy"><figcaption>How it ran, in words, with the pages each step read.</figcaption></figure>
+
+<h2>Try it with a change</h2>
+<p>Run with a pull request or branch's new migrations, or a script of your own. It runs before each query and is undone after, so you see what your query does once it's merged. <strong>Keep this change</strong> adds the statement you just ran.</p>
+
+<h2>Compare</h2>
+<p>With and without the change, with how it last ran, or for two values of a variable, such as your biggest customer and your smallest. For two values, Crux also runs the second on the plan SQL Server made for the first, which is what goes wrong when one customer has most of the rows. Comparisons go by the pages SQL Server reads, which stay steady from run to run when times don't.</p>
+
+<div class="callout safe"><b>Private and contained.</b> The first 1,000 rows are shown and all counted; a query stops after a minute. Queries are kept on your computer as text; what they return is not kept, and no model sees it. It never touches a connected database.</div>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flyway and layouts · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-flyway">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Reference</div>
+<h1>Flyway and other layouts</h1>
+<p class="intro">Crux reads plain <code>.sql</code> migrations however your project keeps them. No Redgate product is needed: a Flyway project works as it is, including with the free Community edition.</p>
+
+<h2>Flyway</h2>
+<ul>
+  <li><strong>Versioned</strong> (<code>V1.2__name.sql</code>), <strong>baseline</strong> (<code>B1__name.sql</code>) and <strong>repeatable</strong> (<code>R__name.sql</code>) scripts, in Flyway's order, so <code>V1.1.10</code> comes after <code>V1.1.9</code>. Lower-case prefixes too.</li>
+  <li><strong>Undo</strong> scripts (<code>U1__</code>) are left out, as they never ran forward. So are <strong>callbacks</strong> such as <code>beforeMigrate.sql</code>, which run on every migrate.</li>
+  <li><strong>Placeholders</strong> such as <code>${flyway:defaultSchema}</code> are filled from the nearest <code>flyway.toml</code> or <code>flyway.conf</code>, as Flyway does. One with no value is read as a plain name.</li>
+  <li><code>flyway_schema_history</code> is read for <code>/drift</code> and <code>/deployed</code>, and <code>/drift</code> warns when pending versions are older than one already applied (unless <code>outOfOrder</code> is set).</li>
+</ul>
+<p>Tested on Redgate's Flyway-AutoPilot-FastTrack template and Phil Factor's FlywayTeamwork-Pubs.</p>
+
+<h2>Finding the migrations</h2>
+<p>Without <code>--migrations</code>, Crux takes Flyway names, or a folder of at least 10 scripts nearly all named with a number or date first, and adds a folder of <code>R__</code> scripts beside one of <code>V__</code> scripts. When nothing qualifies, the error names the folders with the most <code>.sql</code> files. <code>--migrations</code> takes several folders separated by semicolons.</p>
+<ul>
+  <li><strong>Order:</strong> numbers in names sort as numbers; zero-padded and dated names sort as before.</li>
+  <li><strong>Snapshots:</strong> in a folder with both <code>N.sql</code> and <code>N.diff.sql</code>, the oldest <code>N.sql</code> is the starting point and only later <code>.diff.sql</code> scripts are history.</li>
+  <li><strong>Descriptions</strong> a script records are part of history, so answers quote them.</li>
+</ul>
+
+<h2>Tested on real repositories</h2>
+<table>
+<tr><th>Repository</th><th>How it keeps migrations</th></tr>
+<tr><td>bitwarden/server</td><td>553 dated scripts run by DbUp</td></tr>
+<tr><td>StackExchange.DataExplorer</td><td>56 numbered scripts with spaces and dots in their names, its own runner and <code>dbo.Migrations</code></td></tr>
+<tr><td>microsoft/fhir-server</td><td>A generated <code>N.sql</code> and a hand-written <code>N.diff.sql</code> per version</td></tr>
+<tr><td>Reto_ShopCart</td><td>Versioned scripts plus 177 <code>R__</code> scripts in a second folder</td></tr>
+<tr><td>verizonconnect/database-development</td><td>About 650 lower-case <code>r__</code> scripts with descriptions on almost every column</td></tr>
+</table>
+<p>Each turned up something, now fixed, and each is now an eval suite. A database built from StackExchange's scripts compares with no differences, and <code>/deployed</code> reads all 56 runs.</p>
+
+<h2>Other tools</h2>
+<p>DbUp (its journal), Liquibase formatted SQL, <a href="ef-core.html">EF Core migrations</a>, and on PostgreSQL Prisma, golang-migrate and dbmate. See <a href="postgres.html">PostgreSQL</a>.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

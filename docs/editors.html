@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editors · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-editors">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / AI and tools</div>
+<h1>Crux in your editor <span class="pill preview">preview</span></h1>
+<p class="intro">Crux runs as a language server (<code>crux lsp</code>, or <code>Crux.exe lsp</code> from the desktop app), so editors show its history where people work, without being asked.</p>
+
+<h2>What it shows</h2>
+<table>
+<tr><th>Where</th><th>What</th></tr>
+<tr><td>Any SQL file in a saved repository</td><td>Point at a table, column, view or procedure for a card: its type, who added it, when and in which commit or pull request, former names, what uses it, size when known, and links to <strong>Why?</strong>, <strong>What depends on it</strong> and <strong>Open Crux</strong>. Aliases and bracketed names are read.</td></tr>
+<tr><td>A merged migration</td><td>A note above the script with its commit or pull request, and above each statement what it changed and what became of it ("now Users.Email", "dropped later")</td></tr>
+<tr><td>A migration new on the branch</td><td>Checked as you write it, with the same checks as <code>/script</code>, plus notes on what uses what each statement touches</td></tr>
+</table>
+<p>It reads the migrations, git and GitHub only; it never connects to a database. On Bitwarden (554 migrations) a hover takes under a millisecond and a check about 50 ms.</p>
+
+<h2>Setting it up</h2>
+<div class="tabs left" data-tabs="ed">
+  <button class="tab" data-tab="e-vscode">VS Code</button>
+  <button class="tab" data-tab="e-nvim">Neovim</button>
+  <button class="tab" data-tab="e-helix">Helix</button>
+  <button class="tab" data-tab="e-other">Any LSP editor</button>
+</div>
+<div class="tab-panel" data-group="ed" data-panel="e-vscode">
+<p><strong>Crux for VS Code</strong> carries its own Crux for each platform, so it needs nothing else installed, and offers Crux's MCP tools to Copilot agent mode. It is built from the repository (<code>scripts/publish-vscode.ps1</code>); the Marketplace and Open VSX listings (for Cursor, Windsurf and VSCodium) are not published yet.</p>
+<table>
+<tr><th>Setting</th><th>Default</th><th></th></tr>
+<tr><td><code>crux.hovers</code></td><td><code>true</code></td><td>Cards when pointing at names</td></tr>
+<tr><td><code>crux.codeLens</code></td><td><code>true</code></td><td>Notes above migration statements</td></tr>
+<tr><td><code>crux.diagnostics</code></td><td><code>onType</code></td><td><code>onType</code>, <code>onSave</code> or <code>off</code></td></tr>
+<tr><td><code>crux.mcp</code></td><td><code>true</code></td><td>Offer Crux's MCP tools to AI tools in VS Code</td></tr>
+<tr><td><code>crux.path</code></td><td></td><td>Another Crux program to use</td></tr>
+</table></div>
+<div class="tab-panel" data-group="ed" data-panel="e-nvim"><p>Neovim 0.11 or later:</p>
+<pre>vim.lsp.config('crux', { cmd = { 'crux', 'lsp' }, filetypes = { 'sql' }, root_markers = { '.git' } })
+vim.lsp.enable('crux')</pre>
+<p>On Windows with the desktop app, use <code>cmd = { vim.fn.expand('$LOCALAPPDATA/Programs/Crux/Crux.exe'), 'lsp' }</code>. <kbd>K</kbd> shows the card.</p></div>
+<div class="tab-panel" data-group="ed" data-panel="e-helix"><p>In <code>languages.toml</code>:</p>
+<pre>[language-server.crux]
+command = "crux"
+args = ["lsp"]
+
+[[language]]
+name = "sql"
+language-servers = ["crux"]</pre></div>
+<div class="tab-panel" data-group="ed" data-panel="e-other"><p>Start <code>crux lsp</code> over standard input and output. Send <code>hovers</code>, <code>codeLens</code> and <code>diagnostics</code> as <code>initializationOptions</code>. The server sends <code>crux/status</code> notifications for a status bar, and offers the commands <code>crux.open</code>, <code>crux.openUrl</code>, <code>crux.check</code>, <code>crux.addRepository</code> and <code>crux.refresh</code>. Zed needs a small extension, not written yet.</p></div>
+
+<h2>The repository</h2>
+<p>The server works out which saved Crux database each workspace folder belongs to. For a folder with <code>.sql</code> files that no saved database covers, it asks <em>Add this repository to Crux?</em> The store is shared with the app and <code>crux serve</code>, so a repository added in one is there in the others. Saving a migration reads the history again.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

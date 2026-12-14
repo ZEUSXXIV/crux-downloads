@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits and troubleshooting · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-limits">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Reference</div>
+<h1>Limits and troubleshooting</h1>
+<p class="intro">What Crux does not do yet, and what to try when something goes wrong.</p>
+
+<h2>What it does not do yet</h2>
+<ul>
+  <li>Databases other than SQL Server and PostgreSQL, or migrations written in application frameworks other than <a href="ef-core.html">EF Core</a>.</li>
+  <li>GitLab, Bitbucket or Azure DevOps as a repository host (<code>crux check</code> still runs in their CI).</li>
+  <li>Reading the contents of external tickets such as Jira; ticket keys and links in a pull request are listed.</li>
+  <li>Comparing check constraints, permissions or data with a connected database.</li>
+  <li>Deadlocks, blocking and wait statistics, so for a slower query whose plan didn't change, Crux can't say what it waited on.</li>
+  <li>Following <code>/impact</code> into application code, or more than one step through other views and procedures (a sandbox binds all of it).</li>
+  <li>A sandbox for PostgreSQL.</li>
+  <li>Saving a connection on macOS or Linux (<code>--connection</code> and <code>CRUX_CONNECTION</code> work everywhere).</li>
+  <li>Searching across saved chats, or a different model per database.</li>
+  <li>SQL built at run time from variables in dynamic SQL. Literal dynamic SQL strings are parsed.</li>
+  <li>In the schema designer: PostgreSQL, moving a table to another schema, reordering columns, editing computed columns or check constraints.</li>
+  <li>Code signing of the installer.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<table>
+<tr><th>Symptom</th><th>What to do</th></tr>
+<tr><td>SmartScreen warns about Setup</td><td><strong>More info → Run anyway</strong></td></tr>
+<tr><td>"Crux needs the Microsoft Edge WebView2 Runtime"</td><td>Install it from Microsoft (free), then open Crux again</td></tr>
+<tr><td>The migrations folder isn't found</td><td>Name it when adding the database, or pass <code>--migrations</code>; the error lists the folders with the most <code>.sql</code> files</td></tr>
+<tr><td>A script "could not be parsed"</td><td><code>crux stats</code> lists them. Answers still use the rest; differences involving such a script are flagged as possible reading gaps</td></tr>
+<tr><td>Private repository won't clone</td><td>Sign the GitHub CLI in (<code>gh auth login</code>) or sign in under Settings → GitHub</td></tr>
+<tr><td>GitHub rate limit</td><td>Set <code>GITHUB_TOKEN</code> or sign in; responses are cached under <code>.git/crux/</code></td></tr>
+<tr><td><code>/usage</code> shows sizes only</td><td>Grant <code>VIEW DATABASE STATE</code>; turn Query Store on for query detail</td></tr>
+<tr><td>LocalDB is slow to answer</td><td>LocalDB stops itself after idle minutes; the first request starts it again.</td></tr>
+<tr><td><code>/drift</code> in Git Bash becomes a path</td><td>Prefix the command with <code>MSYS_NO_PATHCONV=1</code></td></tr>
+<tr><td>The CI check can't find the base</td><td>Use <code>fetch-depth: 0</code> in <code>actions/checkout</code></td></tr>
+<tr><td>Anything else</td><td>Settings → About → <strong>Report a problem</strong>, then <a href="https://github.com/ZEUSXXIV/crux-downloads/issues">open an issue</a></td></tr>
+</table>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

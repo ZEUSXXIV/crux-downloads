@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Crux</title>
+<!-- The site's address from the server's root: "/" for python serve.py. scripts/publish-website.ps1 sets it to
+     "/crux-downloads/" in the published copy. -->
+<meta name="crux-site-root" content="/crux-downloads/">
+<script>
+  // Served for any missing path, at that path, so load everything relative to the site's root instead.
+  (function () {
+    var m = document.querySelector('meta[name="crux-site-root"]');
+    document.write('<base href="' + (m ? m.content : "/") + '">');
+  })();
+</script>
+<link rel="icon" href="assets/crux-logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=9">
+<style>
+  .nf { min-height: calc(100vh - var(--header-h) - 260px); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; padding: 64px 0 24px; }
+  .nf-inner { width: min(720px, 100% - 40px); }
+  .nf-code { font: 700 clamp(4.5rem, 14vw, 8rem)/1 var(--font-display); letter-spacing: -.05em; color: var(--text); margin: 0; }
+  .nf-code span { color: var(--amber); }
+  .nf h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 14px 0 10px; }
+  .nf .diff { margin: 26px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--code-bg); font: .86rem/1.7 var(--mono); }
+  .nf .diff .head { padding: 8px 14px; border-bottom: 1px solid #2c2b28; color: #9a978d; display: flex; justify-content: space-between; gap: 10px; }
+  .nf .diff .row { padding: 0 14px; white-space: pre; overflow-x: auto; color: #e8e5dc; }
+  .nf .diff .del { background: rgba(242, 106, 96, .14); color: #ffaba3; }
+  .nf .diff .add { background: rgba(63, 185, 107, .14); color: #8ee0ad; }
+  .nf .diff .ctx { color: #85827a; }
+  .nf-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+</style>
+</head>
+<body data-root="." data-page="404">
+<main class="nf">
+  <div class="nf-inner">
+    <p class="nf-code">4<span>0</span>4</p>
+    <h1>This page was dropped</h1>
+    <p class="muted">Crux looked through every migration and couldn't find it. It may have been renamed, or it never existed. Here's what <code>/drift</code> has to say:</p>
+    <div class="diff" aria-hidden="true">
+      <div class="head"><span id="nf-path">/missing-page.html</span><span>expected · actual</span></div>
+      <div class="row ctx">  site/</div>
+      <div class="row del" id="nf-del">- missing-page.html            -- no migration creates it</div>
+      <div class="row add">+ index.html                   -- still here</div>
+      <div class="row add">+ docs/                        -- 30 pages, all present</div>
+    </div>
+    <div class="nf-links">
+      <a class="btn btn-primary" href="index.html">Back to home</a>
+      <a class="btn" href="docs/index.html">Documentation</a>
+      <a class="btn" href="features.html">Features</a>
+      <a class="btn" href="download.html">Download</a>
+    </div>
+    <p class="small muted" style="margin-top:22px">Followed a broken link from this site? <a href="https://github.com/ZEUSXXIV/crux-downloads/issues">Tell us</a> and we'll fix it.</p>
+  </div>
+</main>
+<script>
+  (function () {
+    var name = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "missing-page.html").replace(/[<>&]/g, "");
+    if (name.length > 28) name = name.slice(0, 27) + "…";
+    document.getElementById("nf-path").textContent = location.pathname.replace(/[<>&]/g, "");
+    var pad = Array(Math.max(1, 30 - name.length)).join(" ");
+    document.getElementById("nf-del").textContent = "- " + name + pad + "-- no migration creates it";
+  })();
+</script>
+<script src="assets/site.js?v=9"></script>
+</body>
+</html>

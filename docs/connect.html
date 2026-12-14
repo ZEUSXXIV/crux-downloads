@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect and drift · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-connect">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Running database</div>
+<h1>Connect a running database</h1>
+<p class="intro">A database in Crux is its repository's migrations. Connecting it to a running copy adds what the migrations alone cannot tell: whether the database still matches them, and when each script reached it.</p>
+
+<h2>Connecting</h2>
+<p>In the app, open the database's menu and choose <strong>Connect to a running database…</strong>. On the command line, pass <code>--connection "&lt;connection string&gt;"</code> or set <code>CRUX_CONNECTION</code>.</p>
+<figure class="shot"><img src="../assets/shots/1-connect-dialog.png" alt="The connect dialog"></figure>
+<div class="callout safe"><b>Read-only, metadata only.</b> Crux runs SELECT statements against the catalog views (<code>sys.tables</code>, <code>sys.columns</code>, <code>sys.indexes</code>, <code>sys.sql_modules</code> and the like) and the migration history table, never against the data in your other tables. A login with <code>VIEW DEFINITION</code>, and SELECT on the history table, is enough.</div>
+<ul>
+  <li><strong>Kept secret.</strong> A saved connection string is encrypted with Windows' data protection for your account; only "server / database" is stored in plain text. It is never sent to a model.</li>
+  <li><strong>Not this database?</strong> If few of its tables are ones the migrations describe, the dialog warns before anything is saved.</li>
+</ul>
+<figure class="shot"><img src="../assets/shots/14-connect-warning.png" alt="Connect dialog warning that the database does not look like these migrations"></figure>
+
+<h3 id="signing-in">Signing in</h3>
+<ul>
+  <li><strong>Windows sign-in</strong> or a <strong>SQL Server login</strong>.</li>
+  <li><strong>Microsoft Entra (MFA)</strong>, as Azure SQL Database and Managed Instance use: press Connect and Windows' own account window opens, where you sign in with MFA. No password is saved.</li>
+  <li>On the command line or in CI: <code>Authentication=Active Directory Default</code> (signs in with <code>az login</code>, Visual Studio or a managed identity), or <code>Active Directory Device Code Flow</code> on a machine with no screen.</li>
+</ul>
+
+<h3>History tables</h3>
+<p>Flyway's <code>flyway_schema_history</code>, DbUp's journal (any table with <code>ScriptName</code> and <code>Applied</code>), or another runner's: a small table named like <code>migra</code>, <code>script</code>, <code>version</code>, <code>histor</code>, <code>journal</code> or <code>changelog</code>, with a text and a date column, most of whose rows name a <code>.sql</code> file. Scripts are matched to files by name.</p>
+
+<h2 id="drift">/drift: what was changed by hand</h2>
+<p><code>/drift</code> shows each table that differs as a before-and-after diff: red for what the migrations say, green for what the database has, unchanged columns folded away, each red line citing the migration that last defined it. <strong>Unified</strong> or <strong>Split</strong>.</p>
+<figure class="shot crop"><img src="../assets/shots/6-drift-unified.png" alt="/drift, unified view"></figure>
+<p>What it compares:</p>
+<ul>
+  <li><strong>Tables and columns:</strong> type, nullability and default (<code>DEFAULT 0</code> matches <code>((0))</code>).</li>
+  <li><strong>Foreign keys</strong>, by their tables and columns, whatever they're called.</li>
+  <li><strong>Indexes, primary keys and unique constraints:</strong> uniqueness, clustering, key columns in order with direction, included columns.</li>
+  <li><strong>Views, procedures, functions and triggers</strong>, by their code. Spacing, comments, case, brackets and <code>CREATE</code> vs <code>ALTER</code> don't count; a changed string or number does. A changed procedure is drawn line by line.</li>
+</ul>
+<figure class="shot crop"><img src="../assets/shots/9-drift-code.png" alt="/drift with a changed default, a hand-made index and procedures"></figure>
+
+<h3>Behind, ahead, or not this one</h3>
+<ul>
+  <li><strong>Behind its migrations:</strong> compared with the schema the scripts that <em>did</em> run produce. What the pending scripts will change is shown under "Waiting to be applied", not counted as drift.</li>
+  <li><strong>Scripts from elsewhere:</strong> a script the history records but the repository lacks is listed, and differences made within five minutes of it are marked "probably from" it.</li>
+  <li><strong>Flyway's ordering:</strong> pending versions older than one already applied are flagged (Flyway refuses them unless <code>outOfOrder</code> is set).</li>
+  <li><strong>Not this database:</strong> instead of hundreds of differences, <code>/drift</code> says the two don't look like they belong together, with the numbers.</li>
+</ul>
+<figure class="shot crop"><img src="../assets/shots/15-drift-behind.png" alt="/drift on a database 4 scripts behind"><figcaption>A database 4 scripts behind, with one script from elsewhere</figcaption></figure>
+<p>Check constraints, permissions, columnstore indexes and data are not compared.</p>
+
+<h2 id="deployed">/deployed: what reached the database</h2>
+<p>Which scripts reached the connected database and when, how long each took after its commit, and queries that got slower after one (see <a href="usage.html#slower-after-a-deployment">Usage</a>).</p>
+<figure class="shot"><img src="../assets/shots/5-deployed.png" alt="/deployed"></figure>
+
+<h2>In CI, every night</h2>
+<pre>crux drift --connection "…"     # exits with 2 when something was changed by hand</pre>
+<p>The GitHub Action's <code>drift</code> part runs it nightly and keeps one GitHub issue open until production matches again. See <a href="ci.html">CI</a>.</p>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

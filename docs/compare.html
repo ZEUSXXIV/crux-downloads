@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two points · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-compare">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Ask and explore</div>
+<h1>Compare two points in time</h1>
+<p class="intro"><code>/compare</code> reads the migrations at two points from git, without checking anything out, and compares the two schemas they describe.</p>
+<pre>/compare v2026.9.0..v2026.10.0      two release tags
+/compare 2026-07-01..2026-07-10     two dates: the last commit on the default branch by the end of each day
+/compare v2026.9.0                  one point, against what is checked out now</pre>
+
+<h2>What it shows</h2>
+<ul>
+  <li>How many tables, columns, views and procedures were added, dropped or changed, and their names.</li>
+  <li>Each column added, dropped, renamed or redefined on tables that exist at both points.</li>
+  <li>The migration scripts that came in between.</li>
+  <li>Each difference drawn before and after, with the two points as the labels, in unified or split view.</li>
+</ul>
+<p>It compares where each object ended up, not every step in between, as a diff of two files would. Renamed tables and columns are followed through their renames. With no argument it lists the repository's most recent tags.</p>
+<div class="callout info"><b>On Bitwarden,</b> <code>/compare v2026.9.0..v2026.10.0</code> finds 9 new scripts, 1 new table, 4 changed tables, 3 renamed columns and 37 changed views and procedures, in a few seconds.</div>
+<figure class="shot crop"><img src="../assets/shots/12-compare.png" alt="/compare between two dates in split view"><figcaption>/compare between two dates, split view</figcaption></figure>
+
+<h2>Unified and split</h2>
+<p>Like <code>/drift</code> and <code>/pr</code>, differences are drawn as a diff: <strong>Unified</strong> interleaves the two; <strong>Split</strong> puts them side by side. The page remembers your choice, in light or dark.</p>
+<div class="grid g2">
+<figure class="shot"><img src="../assets/shots/7-drift-split.png" alt="Split view, dark"></figure>
+<figure class="shot"><img src="../assets/shots/8-drift-split-light.png" alt="Split view, light"></figure>
+</div>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP for AI tools · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-mcp">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / AI and tools</div>
+<h1>MCP for AI tools</h1>
+<p class="intro"><code>crux mcp</code> runs Crux as an MCP server for Claude Code, Claude Desktop, VS Code and Cursor, so an agent can check what depends on a column, and why it exists, before writing a migration.</p>
+
+<h2>Setting it up</h2>
+<p>The quickest way: in the app, open the settings menu and choose <strong>Use Crux in AI tools</strong>. It shows the exact setup for each tool with your path filled in. By hand, the command is the Crux program with <code>mcp</code>:</p>
+<div class="tabs left" data-tabs="host">
+  <button class="tab" data-tab="h-code">Claude Code</button>
+  <button class="tab" data-tab="h-desktop">Claude Desktop</button>
+  <button class="tab" data-tab="h-vscode">VS Code</button>
+  <button class="tab" data-tab="h-cursor">Cursor</button>
+</div>
+<div class="tab-panel" data-group="host" data-panel="h-code"><p>The <a href="claude.html">plugin</a>, or only the tools:</p>
+<pre>claude mcp add crux --scope user -- "%LOCALAPPDATA%\Programs\Crux\Crux.exe" mcp</pre></div>
+<div class="tab-panel" data-group="host" data-panel="h-desktop"><p>The app's <strong>Add to Claude Desktop</strong> button, or in <code>claude_desktop_config.json</code>:</p>
+<pre>{ "mcpServers": { "crux": { "command": "C:\\Users\\you\\AppData\\Local\\Programs\\Crux\\Crux.exe", "args": ["mcp"] } } }</pre></div>
+<div class="tab-panel" data-group="host" data-panel="h-vscode"><p><code>.vscode/mcp.json</code> in a project, or <strong>MCP: Add Server</strong>:</p>
+<pre>{ "servers": { "crux": { "type": "stdio", "command": "C:\\Users\\you\\AppData\\Local\\Programs\\Crux\\Crux.exe", "args": ["mcp"] } } }</pre></div>
+<div class="tab-panel" data-group="host" data-panel="h-cursor"><p><code>~/.cursor/mcp.json</code>, or <code>.cursor/mcp.json</code> in a project, with the same <code>mcpServers</code> entry as Claude Desktop.</p></div>
+
+<figure class="shot"><img src="../assets/shots/settings-ai-tools.jpg" alt="Settings, AI tools" loading="lazy"><figcaption>Settings → AI tools gives the setup for each tool.</figcaption></figure>
+
+<h2>The tools</h2>
+<table>
+<tr><th>Tool</th><th>What it does</th></tr>
+<tr><td><code>search_objects</code></td><td>Finds tables, columns, views and procedures by part of a name, including former names</td></tr>
+<tr><td><code>describe_table</code></td><td>A table as it stands, and when each column was added</td></tr>
+<tr><td><code>get_timeline</code></td><td>The history of a table or column, with commits and pull requests</td></tr>
+<tr><td><code>list_changes</code></td><td>Schema changes in a period, by a person, or to a table</td></tr>
+<tr><td><code>get_commit</code>, <code>get_pull_request</code></td><td>One commit or pull request in full</td></tr>
+<tr><td><code>compare_schema</code></td><td>The schema at two tags, branches, commits or dates</td></tr>
+<tr><td><code>find_impact</code></td><td>What depends on a table, column, view or procedure</td></tr>
+<tr><td><code>plan_change</code>, <code>prepare_migration</code>, <code>try_migration</code></td><td>Changing the database safely; see <a href="claude.html">Crux for Claude</a></td></tr>
+<tr><td><code>check_branch</code>, <code>check_script</code></td><td>A branch's or one script's migrations checked</td></tr>
+<tr><td><code>check_drift</code>, <code>list_deployments</code>, <code>get_usage</code></td><td>With a running database (or, for usage, a snapshot): drift, deployments, sizes, usage, quiet hours</td></tr>
+<tr><td><code>get_readiness</code></td><td>The SQL Readiness score</td></tr>
+<tr><td><code>run_report</code></td><td>The fixed reports: explain, column, changes, who, dropped, renames, unexplained, stale, activity, undocumented, er</td></tr>
+<tr><td><code>list_databases</code></td><td>The saved databases</td></tr>
+</table>
+<p>Every result cites its sources by id, such as <code>[P3]</code> or <code>[M12]</code>, and ends with a link for each. <strong>Prompts</strong> (one per report, plus <code>explain</code>, <code>column</code>, <code>impact</code>, <code>check</code> and <code>before-migration</code>) appear as slash commands in Claude Code (<code>/mcp__crux__explain</code>). <strong>Resources</strong>: <code>crux://&lt;database&gt;/tables</code> and <code>crux://&lt;database&gt;/table/&lt;name&gt;</code>, for attaching with <code>@</code>.</p>
+
+<h2>Which database it answers about</h2>
+<ol>
+  <li>the one given with <code>--database &lt;name&gt;</code>;</li>
+  <li>the repository given with <code>--repo &lt;path&gt;</code>;</li>
+  <li>the saved database whose repository holds the folder the AI tool started in;</li>
+  <li>the only saved database;</li>
+  <li>the database last opened in the Crux app (so Claude Desktop follows what you're looking at).</li>
+</ol>
+
+<h2>What reaches the AI tool's model</h2>
+<p>Names, migration text, commit messages and pull request discussion, and with a running database, sizes, read and write counts and quiet hours. Query text and plans never leave Crux; connection strings are never shown. Turn a database's switch off in <strong>Use Crux in AI tools</strong>, or start with <code>--no-connection</code>, to keep it out.</p>
+<pre>crux mcp [--database &lt;name&gt;] [--repo &lt;path&gt; [--migrations &lt;dir&gt;] [--connection &lt;string&gt;]] [--sandbox &lt;string&gt;|off] [--no-connection] [--no-github]</pre>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

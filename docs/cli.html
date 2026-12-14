@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command line · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-cli">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Reference</div>
+<h1>Command line</h1>
+<p class="intro"><code>crux</code> on Windows (also <code>Crux.exe</code> from the installed app for <code>mcp</code>, <code>lsp</code> and <code>hook</code>), Linux and macOS.</p>
+
+<h2>Commands</h2>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>stats</code></td><td>Summary of what was found, including scripts that could not be parsed</td></tr>
+<tr><td><code>list</code></td><td>Tables and their columns</td></tr>
+<tr><td><code>timeline &lt;name&gt;</code></td><td>The recorded history of a table or column, with links to each source</td></tr>
+<tr><td><code>why &lt;name&gt;</code></td><td>The timeline plus a written, cited answer</td></tr>
+<tr><td><code>ask "&lt;question&gt;"</code></td><td>A question that names one table or column; one model call</td></tr>
+<tr><td><code>chat "&lt;question&gt;"</code></td><td>Any question, or a <code>/report</code>; the model looks things up step by step</td></tr>
+<tr><td><code>report /&lt;name&gt;</code></td><td>One report, no model, for a script or CI</td></tr>
+<tr><td><code>serve</code></td><td>The chat page at <code>http://127.0.0.1:5177</code></td></tr>
+<tr><td><code>check</code></td><td>Check a branch's or pull request's migrations; see <a href="ci.html">CI</a></td></tr>
+<tr><td><code>drift</code></td><td>Compare a running database with the migrations; exits with 2 on drift</td></tr>
+<tr><td><code>snapshot</code></td><td>Write <code>crux-production.json</code></td></tr>
+<tr><td><code>usage-snapshot</code></td><td>Save today's usage counts, for Task Scheduler or cron</td></tr>
+<tr><td><code>baseline</code></td><td>Write migrations from a running database; see <a href="start-migrations.html">Start from a database</a></td></tr>
+<tr><td><code>readiness</code></td><td>The SQL Readiness report, or a gate with <code>--min-score</code></td></tr>
+<tr><td><code>mcp</code></td><td>The MCP server; see <a href="mcp.html">MCP</a></td></tr>
+<tr><td><code>lsp</code></td><td>The language server; see <a href="editors.html">Editors</a></td></tr>
+<tr><td><code>eval</code></td><td>Ask a fixed set of questions and score each answer</td></tr>
+</table>
+<p><code>&lt;name&gt;</code> is a table, <code>schema.table</code>, <code>table.column</code> or <code>schema.table.column</code>.</p>
+
+<h2>Common options</h2>
+<table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td><code>--repo &lt;path&gt;</code></td><td>Repository to read (default: current folder)</td></tr>
+<tr><td><code>--migrations &lt;dir&gt;</code></td><td>Migrations folder(s), relative to the repository, separated by semicolons</td></tr>
+<tr><td><code>--connection &lt;string&gt;</code></td><td>A running database, read-only (or <code>CRUX_CONNECTION</code>)</td></tr>
+<tr><td><code>--sandbox &lt;string&gt;</code></td><td>A SQL Server that may create databases (or <code>CRUX_SANDBOX</code>)</td></tr>
+<tr><td><code>--github &lt;owner/repo&gt;</code>, <code>--no-github</code></td><td>The GitHub repository, or no GitHub calls</td></tr>
+<tr><td><code>--no-ai</code>, <code>--full</code></td><td>Evidence only; also print every source's text</td></tr>
+<tr><td><code>--provider</code>, <code>--model</code></td><td><code>anthropic</code> (default), <code>nvidia</code> or <code>ollama</code>, and a model id</td></tr>
+<tr><td><code>--port &lt;number&gt;</code></td><td>Port for the chat page (default 5177)</td></tr>
+<tr><td><code>--no-history</code></td><td>Keep no usage history, for CI runners</td></tr>
+</table>
+
+<h2>Environment variables</h2>
+<table>
+<tr><th>Variable</th><th>Meaning</th></tr>
+<tr><td><code>CRUX_CONNECTION</code>, <code>CRUX_SANDBOX</code></td><td>A running database, and the sandbox's server (<code>off</code> turns it off)</td></tr>
+<tr><td><code>CRUX_PROVIDER</code>, <code>CRUX_MODEL</code></td><td>Default provider and model</td></tr>
+<tr><td><code>ANTHROPIC_API_KEY</code>, <code>NVIDIA_API_KEY</code>, <code>NVIDIA_BASE_URL</code></td><td>Model keys and endpoint</td></tr>
+<tr><td><code>OLLAMA_HOST</code>, <code>OLLAMA_CONTEXT</code></td><td>Ollama's address and context window</td></tr>
+<tr><td><code>GITHUB_TOKEN</code></td><td>GitHub access, or an existing GitHub CLI login</td></tr>
+<tr><td><code>CRUX_HOME</code></td><td>Crux's data folder</td></tr>
+</table>
+
+<h2>Measuring answers</h2>
+<pre>crux eval evals/bitwarden.json --provider ollama --repeat 3
+crux eval evals/recipes.json --facts-only          # no model, about 30 seconds</pre>
+<p>Each case lists what a correct answer must say, must not say and must cite. <code>--repeat</code> reports PASS, FLAKY or FAIL per case, so models and prompts are compared on pass rates, not one run.</p>
+<div class="callout"><b>Git Bash:</b> write <code>MSYS_NO_PATHCONV=1</code> before a command with a report, or Git Bash turns <code>/drift</code> into a Windows path.</div>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

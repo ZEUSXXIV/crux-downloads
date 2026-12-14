@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat and answers · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-chat">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Ask and explore</div>
+<h1>Chat and answers</h1>
+<p class="intro">Ask any question about the database. The model looks things up through Crux's read-only tools, step by step, and every claim in the answer cites the source it came from.</p>
+
+<figure class="shot crop"><img src="../assets/shots/13-chat-runs-a-report.png" alt="A question answered by running a report, with sources"></figure>
+
+<h2>How an answer is made</h2>
+<p>The model is given read-only lookups and decides which to use, up to eight per question:</p>
+<table>
+<tr><th>Lookup</th><th>What it returns</th></tr>
+<tr><td><code>search_objects</code></td><td>Tables, columns, views and procedures matching part of a name, including former names</td></tr>
+<tr><td><code>describe_table</code></td><td>A table's columns, when each was added, and columns that were dropped</td></tr>
+<tr><td><code>get_timeline</code></td><td>Every change to one table or column, with its commit and a summary of its pull request</td></tr>
+<tr><td><code>list_changes</code></td><td>Changes across the database, filtered by date, author, table or kind</td></tr>
+<tr><td><code>get_commit</code></td><td>One commit's message, author, files and pull request number</td></tr>
+<tr><td><code>get_pull_request</code></td><td>One pull request in full: description, review discussion, linked issues</td></tr>
+</table>
+<p>It can also run the <a href="reports.html">reports</a>, so a question in plain words reaches them without a <code>/</code> command, and the whole report is shown under the answer:</p>
+<table>
+<tr><th>Report tool</th><th>Runs</th><th>For questions like</th></tr>
+<tr><td><code>compare_schema</code></td><td><code>/compare</code></td><td>"What changed between v2026.9.0 and v2026.10.0?"</td></tr>
+<tr><td><code>find_impact</code></td><td><code>/impact</code></td><td>"What would break if I dropped Device.PushToken?"</td></tr>
+<tr><td><code>check_drift</code></td><td><code>/drift</code></td><td>"Does the database still match the migrations?"</td></tr>
+<tr><td><code>list_deployments</code></td><td><code>/deployed</code></td><td>"What was deployed last month?"</td></tr>
+<tr><td><code>get_usage</code></td><td><code>/usage</code></td><td>"Is the Organization table still used?"</td></tr>
+<tr><td><code>check_branch</code></td><td><code>/pr</code></td><td>"Is pull request 8805 safe to merge?"</td></tr>
+</table>
+<div class="callout safe"><b>Checked citations.</b> Code runs the lookups, numbers every source they return, and checks that the answer cites only those sources. An answer given without any lookup is flagged. A source keeps its number for the whole chat.</div>
+
+<h3>Releases</h3>
+<p>When the repository tags its releases, each change carries the first release that shipped it ("first released in v2026.2.0", or "not in a release yet"), so "which version added X?" gets a direct answer.</p>
+
+<h3>Diagrams</h3>
+<p>Five drawing tools: relationships by foreign key, a timeline, an activity chart, and where something came from (migration → commit → pull request → tickets) are built by code from the history; the model only picks the subject. A fifth, a custom diagram, is the model's own sketch and is marked "Based on the model's assumptions, not checked". Every diagram has <strong>Expand</strong>, <strong>Download image</strong> (SVG) and Mermaid source for <strong>Copy source</strong>. See <a href="impact.html">Impact and diagrams</a>.</p>
+
+<h2>The chat page</h2>
+<ul>
+  <li><strong>Chats are saved</strong> per database after every answer, with sources, lookups and diagrams, and can be continued, renamed or deleted.</li>
+  <li><strong>Answers finish without the page.</strong> Switch chats or close the page and the answer is still saved.</li>
+  <li><strong>Stop</strong> (or <kbd>Esc</kbd>) abandons the model's request; the chat carries on as if it had not been asked.</li>
+  <li><strong>Copy</strong> puts an answer on the clipboard as Markdown, with its report as tables and its sources listed. <strong>Ask again</strong> re-asks the last question; <strong>Edit</strong> changes a question and replaces what came after.</li>
+  <li><strong>Suggestions</strong> for the next question appear in grey: <kbd>Tab</kbd> takes one. Some are worked out from the answer with no model; the model's guess is shown only when every name it uses exists.</li>
+  <li><strong>Attach a script</strong> to ask about it; with a sandbox it is run too.</li>
+  <li><strong>The migrations are read again by themselves</strong> when a script is added, edited or removed: one new Bitwarden script is re-read in about 0.1 s.</li>
+</ul>
+<figure class="shot"><img src="../assets/shots/attach-2-answer.jpg" alt="An answer about an attached script"></figure>
+
+<h3>The side panel</h3>
+<p><strong>Details</strong> has four foldable sections: <strong>In this chat</strong> (the objects the chat named, with size, growth, the scripts that made and last changed them, and buttons for <code>/explain</code>, <code>/impact</code>, <code>/usage</code>), <strong>Charts</strong>, <strong>Database</strong> (repository, branch, connection, what Crux has kept) and <strong>Reports</strong>. Beside it are <strong>Files</strong> and a tab for each script, commit or pull request opened from a citation. The panel is built from what Crux already holds, so opening it never queries the database.</p>
+<figure class="shot"><img src="../assets/shots/context-panel-small.jpg" alt="The Details side panel"></figure>
+<p><strong>Sync</strong>, beside the repository name, fetches from origin and reads the migrations again if the branch moved. A folder of your own is never pulled; a repository Crux cloned is.</p>
+
+<h2 id="other-branches">Reading another branch</h2>
+<p>The branch button at the top of the page chooses where a database's migrations are read from:</p>
+<ul>
+  <li><strong>Working folder</strong> (the default): the folder as it is, with uncommitted scripts.</li>
+  <li><strong>Any local or remote branch</strong>, such as <code>feature/billing</code> or <code>origin/main</code>, read straight from git. Nothing is checked out and no file changes. Every answer, report, <code>/drift</code>, <code>/pr</code> and <code>/compare</code> then uses that branch. The button turns amber.</li>
+</ul>
+<p><strong>Fetch</strong> runs <code>git fetch</code> and shows how far each local branch is behind. <strong>Save as a migration</strong> is refused while another branch is being read, so a script never lands on the wrong branch.</p>
+
+<h2 id="models">Models</h2>
+<p>Each chat has its own model, picked from the button beside <strong>Ask</strong>. Keys are kept encrypted for your Windows account and sent only to their provider. All keys, the default model and Ollama's address are in <strong>Settings → Models</strong> (<kbd>Ctrl</kbd>+<kbd>,</kbd>).</p>
+<div class="tabs left" data-tabs="models">
+  <button class="tab" data-tab="m-claude">Claude</button>
+  <button class="tab" data-tab="m-nvidia">NVIDIA (free)</button>
+  <button class="tab" data-tab="m-ollama">Ollama (local)</button>
+</div>
+<div class="tab-panel" data-group="models" data-panel="m-claude">
+  <p>The default for production answers (<code>claude-opus-5-5</code>). Add a key in Settings → Models, or set <code>ANTHROPIC_API_KEY</code>.</p>
+</div>
+<div class="tab-panel" data-group="models" data-panel="m-nvidia">
+  <p>NVIDIA's NIM service runs large open models for free, within about 40 requests a minute and the account's credits. Get a key at build.nvidia.com; Crux checks it with one short request.</p>
+  <table>
+  <tr><th>Model</th><th>Good for</th></tr>
+  <tr><td>Nemotron 3.5 Super</td><td>The default: fastest full answers, 5 to 10 seconds</td></tr>
+  <tr><td>Mistral Large 4</td><td>The most careful answers, 10 to 30 seconds</td></tr>
+  <tr><td>Nemotron 3 Ultra</td><td>Thorough answers for demos</td></tr>
+  <tr><td>Step 5</td><td>Clear and well cited</td></tr>
+  <tr><td>Gemma 4 31B</td><td>The quickest, with shorter answers</td></tr>
+  </table>
+  <p>A question takes 2 to 6 requests; a report takes 2. <code>NVIDIA_BASE_URL</code> points Crux at another OpenAI-style endpoint, such as your own NIM container.</p>
+</div>
+<div class="tab-panel" data-group="models" data-panel="m-ollama">
+  <p>A model on your own machine through Ollama: no key, nothing leaves the computer. It must support tool use; <code>qwen3:8b</code> does and fits in 8 GB of video memory (expect 40 seconds to 2 minutes per question on a laptop).</p>
+<pre>crux chat "What changed in October 2026?" --provider ollama</pre>
+  <p>Small local models are good for checking the pipeline; judge answer quality on Claude.</p>
+</div>
+
+<h3>Environment variables</h3>
+<table>
+<tr><th>Variable</th><th>Meaning</th></tr>
+<tr><td><code>CRUX_PROVIDER</code>, <code>CRUX_MODEL</code></td><td>Default provider (<code>anthropic</code>, <code>nvidia</code>, <code>ollama</code>) and model</td></tr>
+<tr><td><code>ANTHROPIC_API_KEY</code>, <code>NVIDIA_API_KEY</code></td><td>Model keys</td></tr>
+<tr><td><code>OLLAMA_HOST</code>, <code>OLLAMA_CONTEXT</code></td><td>Ollama's address, and its context window</td></tr>
+<tr><td><code>GITHUB_TOKEN</code></td><td>GitHub access (or an existing GitHub CLI login). Responses are cached under <code>.git/crux/</code></td></tr>
+<tr><td><code>CRUX_HOME</code></td><td>Where Crux keeps its data (default <code>%USERPROFILE%\.crux</code>)</td></tr>
+</table>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>

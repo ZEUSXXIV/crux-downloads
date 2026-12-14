@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schema designer · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=9"></head>
+<body data-root=".." data-page="docs-designer">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Change safely</div>
+<h1>Schema designer <span class="pill preview">preview</span></h1>
+<p class="intro">Change tables in a grid, or describe the change in words, and Crux writes the migration in your repository's own style. It works on SQL Server migrations; check the migration before you merge it.</p>
+
+<figure class="shot"><img src="../assets/shots/designer.jpg" alt="Schema designer on Bitwarden's Device table" loading="lazy"><figcaption>Device in the designer, with a new Nickname column and PushToken renamed. The diagram marks what changed; below, each change with what Crux knows about it.</figcaption></figure>
+
+<h2>Opening it</h2>
+<p><strong>Design…</strong> on a table in the details panel, <strong>Edit in designer</strong> under a relationships diagram, the <strong>Schema designer</strong> tile on a database's home page, or <code>/design Cipher</code> in the chat.</p>
+
+<h2>What you can change</h2>
+<ul>
+  <li><strong>Columns:</strong> type, NULL, default, identity, description.</li>
+  <li><strong>The primary key</strong>, <strong>indexes and unique constraints</strong> (key order, INCLUDE, filter), and <strong>foreign keys</strong> with ON DELETE and ON UPDATE.</li>
+  <li><strong>New tables</strong>, alongside changed ones.</li>
+</ul>
+<p>A diagram beside the grid shows the tables and their neighbours, with what the design adds, changes and drops tinted. Describe a change ("add a nullable LastViewedDate to Cipher and index it by UserId") and the model returns edits to the design, never SQL; each is checked before you see it, with <strong>Undo</strong>.</p>
+
+<h2>The migration it writes</h2>
+<ul>
+  <li><strong>In this repository's style:</strong> guarded so it's safe to run twice, bracketed or not, constraint and index names following the pattern the migrations use, named and placed as the next migration.</li>
+  <li><strong>Safely:</strong> renames with <code>sp_rename</code> instead of drop and add; a column made NOT NULL on a table that may have rows is added as NULL, filled in batches, then made NOT NULL; keys and indexes in the way are dropped and put back; <code>WITH (ONLINE = ON)</code> when the edition allows; views that select <code>*</code> are refreshed.</li>
+  <li><strong>Not when it would guess:</strong> tables using features it doesn't model (system-versioned, partitioned, memory-optimized, columnstore, compression, sparse, masked or encrypted columns) are read-only, and so are tables made outside the migrations.</li>
+</ul>
+
+<figure class="shot"><img src="../assets/shots/designer-script.jpg" alt="The migration the designer wrote" loading="lazy"><figcaption>The migration it wrote, named the way this repository names its scripts. The rename is guarded so it can run twice.</figcaption></figure>
+
+<h2>Below the grid</h2>
+<table>
+<tr><th>Tab</th><th>What it shows</th></tr>
+<tr><td>Changes</td><td>Each change with what Crux knows: code that uses a renamed, dropped or retyped column, rows in the connected database, why the column exists, any drift</td></tr>
+<tr><td>Script</td><td>The migration</td></tr>
+<tr><td>Checks</td><td>The same checks as <code>/script</code>, with <strong>Run in sandbox</strong></td></tr>
+</table>
+<p><strong>Save as migration</strong> writes the file into the repository; nothing is committed, pushed or applied. <strong>Plan this change</strong> hands it to <a href="plan-mode.html">Plan mode</a> to split into expand and contract steps. Designs are kept on this machine, per database, until saved or discarded.</p>
+<figure class="shot"><img src="../assets/shots/designer-checks.jpg" alt="Checks on the designer's migration" loading="lazy"><figcaption>Checks: the rename is an error while 3 procedures still use PushToken.</figcaption></figure>
+</article></div>
+<script src="../assets/site.js?v=9"></script>
+</body></html>
