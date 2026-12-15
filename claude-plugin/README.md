@@ -122,6 +122,17 @@ while the session is open, since LocalDB stops itself after a few idle minutes a
 
 Without a sandbox, Claude still gets everything else, and `try_migration` still reads the scripts against the history.
 
+## Serial key
+
+From 1 January 2027 Crux needs a serial key. On Windows, the plugin uses the key entered in the Crux app (Settings →
+About). On Linux and macOS, put it in Claude Code's settings:
+
+```json
+{ "env": { "CRUX_LICENSE": "CRUX-…" } }
+```
+
+Without one, from that day, Claude's calls to Crux answer that a key is needed, and the hooks do nothing.
+
 ## Production facts without production
 
 If the repository has a committed `crux-production.json` snapshot (made with `crux snapshot`), Crux uses
