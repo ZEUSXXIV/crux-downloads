@@ -56,7 +56,7 @@ The plugin brings four things:
   |---|---|
   | `plan_change` | Before writing anything. For each table, column, view or procedure the change touches, it shows what it is, what depends on it, how production uses it and when it's quiet, why it exists (with sources), and the risks of the change. |
   | `prepare_migration` | Before creating the file. It gives the exact path and name the next migration needs, the repository's habits (guards, brackets, batches, naming), and a short recent script to copy the shape of. It writes nothing. |
-  | `try_migration` | After writing. It reads every new or changed migration (uncommitted ones too) against the history, runs the new ones in the sandbox and rolls them back. With `rehearse`, it also times them on made-up rows shaped like production's. It says what CI will say about the branch. |
+  | `try_migration` | After writing. It reads every new or changed migration (uncommitted ones too) against the history, runs the new ones in the sandbox and rolls them back. It also says where a view or procedure the change does not edit gives different results after it (preview). With `rehearse`, it also times them on made-up rows shaped like production's. It says what CI will say about the branch. |
 
 - **A skill** that teaches Claude the loop: plan, prepare, write, try, fix, try again. It also tells Claude never to drop
   or rename anything without `plan_change` first.
@@ -75,6 +75,11 @@ Turn on **Check application code (preview)** in the plugin's settings (`claude p
 read the repository's C# too. It is off by default, Claude cannot turn it on, and it needs Crux 0.15.0 and SQL Server
 migrations. `plan_change` then lists the C# that calls the procedures a change touches, and `try_migration` and the
 hooks report each call the script breaks at its C# line, such as a dropped procedure, or a parameter removed or added.
+
+**What a change does to results (preview).** `try_migration` runs the views and read-only procedures a change reaches on
+the same rows, before it and after it, and Claude tells you which ones differ. It uses the rows your sandbox has, or rows
+Crux makes up when Claude asks for them, never a real database's. It is for SQL Server and needs Crux 0.16.0. On Windows
+the plugin uses the Crux app, so update the app to get it.
 
 Only want the tools, without the hooks?
 
