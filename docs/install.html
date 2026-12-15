@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=11"></head>
+<title>Install · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=12"></head>
 <body data-root=".." data-page="docs-install">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Get started</div>
@@ -12,10 +12,12 @@
 <ol class="steps">
   <li>Run <code>CruxSetup.exe</code>. It installs Crux for the signed-in user, with <strong>no administrator rights</strong> and no .NET to install first.</li>
   <li>If Windows SmartScreen warns about a new download, choose <strong>More info → Run anyway</strong>.</li>
-  <li>Under <strong>Add Crux to</strong>, tick what you want: the desktop, <strong>SSMS 22</strong>, <strong>Claude Desktop</strong> and <strong>Claude Code</strong> (as a plugin). Each is shown only when it is on the computer.</li>
+  <li>Under <strong>Add Crux to</strong>, tick what you want: the desktop, <strong>Terminal</strong> (the <code>crux</code> command in PowerShell, Command Prompt and Git Bash), and <strong>SSMS 22</strong>, <strong>Claude Desktop</strong> and <strong>Claude Code</strong> (as a plugin) when they are on the computer.</li>
   <li>Open Crux. A one-minute tour shows each part of the window.</li>
 </ol>
 <p><strong>Requirements:</strong> Windows 10 or 11, <strong>git</strong>, and the <strong>WebView2</strong> runtime (part of Windows 11). The SSMS extension asks Windows for permission once, because SSMS loads extensions only from its own folder under Program Files.</p>
+<p><strong>The command line:</strong> open a new terminal after installing and run <code>crux --version</code>. Crux 0.15.0 and older have no command line on Windows. After updating from one, run Setup once and leave <strong>Terminal</strong> ticked.</p>
+<p><strong>For many computers:</strong> <code>CruxSetup.exe --quiet</code> installs without a window, for the signed-in user, with the <code>crux</code> command.</p>
 <p><strong>Updates:</strong> the app checks GitHub Releases when it starts and every few hours (no identifier is sent), and offers the update. Turn it off in <strong>Settings → Updates</strong>.</p>
 <p><strong>Uninstall</strong> from Windows Settings, Apps. It also takes Crux out of SSMS, Claude Desktop and Claude Code.</p>
 
@@ -48,5 +50,5 @@ claude plugin install crux@crux</pre>
 dotnet run --project src/Crux.Desktop        # the desktop app
 .\scripts\publish-desktop.ps1                 # builds CruxSetup-&lt;version&gt;-win-x64.exe</pre>
 </article></div>
-<script src="../assets/site.js?v=11"></script>
+<script src="../assets/site.js?v=12"></script>
 </body></html>

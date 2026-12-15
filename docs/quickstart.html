@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quick start · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=11"></head>
+<title>Quick start · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=12"></head>
 <body data-root=".." data-page="docs-quickstart">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Get started</div>
@@ -13,7 +13,7 @@
   <li><strong>From a link</strong> to GitHub or Azure Repos: Crux clones it (blobless, so only the latest files come down at first). Private GitHub repositories work when the GitHub CLI is signed in (<code>gh auth login</code>); for a private Azure DevOps project, click <strong>Sign in to Azure DevOps</strong> under the link (see <a href="azure-devops.html#signing-in">Signing in</a>). Nothing ever asks for a password.</li>
   <li><strong>From a folder</strong> of a repository on this computer. Nothing in it is changed.</li>
 </ul>
-<p>The migrations folder is found automatically (Flyway names, numbered or dated scripts, Prisma, golang-migrate, EF Core), or you can name it. No migrations yet? Choose <strong>No migrations yet</strong> to <a href="start-migrations.html">start from a running database</a>.</p>
+<p>The migrations folder is found automatically (Flyway names, numbered or dated scripts, DbUp's <code>Script0001_Name.sql</code>, Prisma, golang-migrate, EF Core), or you can name it. No migrations yet? Choose <strong>No migrations yet</strong> to <a href="start-migrations.html">start from a running database</a>.</p>
 
 <figure class="shot small"><img src="../assets/shots/add-database.jpg" alt="Add a database dialog" loading="lazy"><figcaption>Add a database: from a link, from a folder on this machine, or from a running database with no migrations yet.</figcaption></figure>
 
@@ -55,5 +55,5 @@ crux serve                                    # the chat page at http://127.0.0.
   <li>Use it inside SSMS: <a href="ssms.html">SSMS 22</a>.</li>
 </ul>
 </article></div>
-<script src="../assets/site.js?v=11"></script>
+<script src="../assets/site.js?v=12"></script>
 </body></html>

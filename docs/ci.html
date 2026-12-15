@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CI and the GitHub Action · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=11"></head>
+<title>CI and the GitHub Action · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=12"></head>
 <body data-root=".." data-page="docs-ci">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Change safely</div>
@@ -36,6 +36,7 @@ jobs:
           license: ${{ secrets.CRUX_LICENSE }}   # needed from 1 January 2027</pre></li>
 <li>Add your <a href="serial-key.html#ci">serial key</a> as a secret named <code>CRUX_LICENSE</code>.</li>
 <li>If Crux picks the wrong migrations folder, name it: <code>with: { migrations: db/migrations }</code> (several: <code>db/core;db/reporting</code>).</li>
+<li>The pull request that adds this file changes no migrations, so its comment says there is nothing to check, and which folder Crux reads.</li>
 <li>Open a pull request that adds a migration. Within a couple of minutes the <strong>Crux / migrations</strong> check appears, with a comment.</li>
 <li>Optional: require <strong>Crux / migrations</strong> in <strong>Settings → Branches</strong> (or Rulesets) so a breaking migration can't be merged.</li>
 </ol>
@@ -61,6 +62,15 @@ jobs:
   <li><strong>sizes what each statement costs</strong> against the table's rows, edition, busyness and quiet hours;</li>
   <li><strong>rehearses</strong> each new script on made-up rows shaped like production's (up to 200,000 a table), timing it, watching what it blocks, and scaling the time to production's size.</li>
 </ul>
+
+<h2 id="results">What a change does to results <span class="pill">Preview</span></h2>
+<p>A migration can run cleanly and still make a view or procedure give wrong answers: a join that now leaves rows out, or an <code>UPDATE</code> that empties a list. With the sandbox on, Crux runs the views and read-only procedures a change reaches on the same rows, before it and after it. You write no tests for this.</p>
+<ul>
+  <li><strong>A warning</strong> when one the change doesn't edit gives different rows, naming the columns and showing a few of the rows.</li>
+  <li><strong>Listed, with no warning</strong>, when the change edits it: that difference was probably meant.</li>
+  <li><strong>Never an error.</strong> It fails the check only with <code>fail-on: warning</code>.</li>
+</ul>
+<p>It uses your seed data, or rows Crux makes up in a copy of the sandbox, and never reads a real database. Made-up rows may not be like production's, so a difference that only shows on an unusual row can be missed. SQL Server only. Turn it off with <code>compare: off</code>.</p>
 
 <h2>A nightly drift check</h2>
 <pre># .github/workflows/crux-drift.yml
@@ -102,6 +112,7 @@ jobs:
 <tr><td><code>tests-fail-on</code></td><td><code>new</code></td><td><code>new</code>, <code>any</code> or <code>never</code></td></tr>
 <tr><td><code>production</code></td><td><code>crux-production.json</code></td><td>A production snapshot, or <code>none</code></td></tr>
 <tr><td><code>production-connection</code></td><td></td><td>Production's connection from a secret, instead of a snapshot</td></tr>
+<tr><td><code>compare</code></td><td><code>auto</code></td><td>Preview. Run the views and read-only procedures the change reaches before it and after it, and <a href="#results">warn where results differ</a>. <code>off</code> turns it off. Needs Crux 0.16.0.</td></tr>
 <tr><td><code>rehearse</code>, <code>rehearse-rows</code></td><td><code>auto</code>, 200000</td><td>Rehearse new scripts on production-shaped rows</td></tr>
 <tr><td><code>app-code</code></td><td><code>false</code></td><td>Preview. Also read the repository's C#, as syntax only, for calls the change breaks; each is an error at its C# line. SQL Server only; needs Crux 0.15.0.</td></tr>
 </table>
@@ -117,5 +128,5 @@ export CRUX_SANDBOX="Server=localhost,1433;User Id=sa;Password=...;TrustServerCe
 crux check --base origin/main --out report.md                   # also run the new scripts</pre>
 <p>Options include <code>--head</code>, <code>--migrations</code>, <code>--sandbox</code>, <code>--fail-on</code>, <code>--out</code>, <code>--summary</code>, <code>--label</code>, <code>--annotations</code> (<code>github</code>, <code>azure</code> or <code>none</code>), <code>--comment</code> (Azure Repos), <code>--connection</code> and <code>--production</code>.</p>
 </article></div>
-<script src="../assets/site.js?v=11"></script>
+<script src="../assets/site.js?v=12"></script>
 </body></html>

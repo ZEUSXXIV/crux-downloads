@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first 30 minutes · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=12"></head>
+<body data-root=".." data-page="docs-first-30-minutes">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Get started</div>
+<h1>Your first 30 minutes</h1>
+<p class="intro">For a team trying Crux for the first time: from the download to a pull request that Crux stops because it would break something. One person can do all of it.</p>
+
+<h2>Before you start</h2>
+<ul>
+  <li><strong>Windows 10 or 11, with git.</strong> No administrator rights are needed.</li>
+  <li><strong>A repository with your migration scripts</strong>, on this computer, GitHub or Azure Repos. Crux never changes it unless you ask it to write a migration.</li>
+  <li><strong>For the sandbox: LocalDB or Docker.</strong> LocalDB comes with Visual Studio.</li>
+  <li><strong>Your <a href="serial-key.html">serial key</a></strong>, if you have been given one. Crux works without one until 1 January 2027.</li>
+  <li><strong>No AI key and no database login.</strong> Nothing on this page needs either.</li>
+</ul>
+
+<h2>1. Install Crux <span class="muted small">(5 minutes)</span></h2>
+<ol class="steps">
+  <li><a href="../download.html">Download</a> and run <code>CruxSetup.exe</code>. If Windows SmartScreen warns about a new download, choose <strong>More info → Run anyway</strong>. If your company blocks it, ask IT to install it for you (<code>CruxSetup.exe --quiet</code> installs without a window).</li>
+  <li>Open Crux. The tour takes about a minute; <strong>Not now</strong> skips it.</li>
+  <li>If you have a key, choose <strong>Enter a key</strong> in the note at the bottom left and paste all of it.</li>
+</ol>
+
+<h2>2. Add your repository <span class="muted small">(2 minutes)</span></h2>
+<p>Press <strong>+</strong> beside Databases, then give a link or a folder. Crux finds the migrations and shows how many scripts and tables it read. Check that number: if it is far from what you expect, Crux found the wrong folder, so add the repository again and name the folder under <strong>More options</strong>.</p>
+<div class="callout"><b>A private GitHub repository?</b> Run <code>gh auth login</code> once first, or add the folder you already have on disk.</div>
+
+<h2>3. Look up a table you know <span class="muted small">(5 minutes)</span></h2>
+<p>Type these in the question box, with a table of your own. They need no AI model:</p>
+<pre>/explain Orders      who made it, when, in which pull request, and how it changed
+/impact Orders       what uses it, and so what a change would break
+/changes 2026        everything that changed in the schema this year</pre>
+<p>Pick a table whose history you remember, so you can tell whether Crux has it right. To ask in your own words, set up a model later: see <a href="chat.html#models">Models</a>.</p>
+
+<h2>4. Build the sandbox <span class="muted small">(3 minutes; longer the first time with Docker)</span></h2>
+<p>In the side panel choose <strong>Sandbox → Set up a sandbox…</strong>. LocalDB is filled in when it is installed. Crux builds an empty copy of your database from the migrations, and from then on runs the scripts you check in it and rolls them back. It never touches another database.</p>
+<p>If a migration fails while it builds, it would fail on a new environment too. The report names the script and the line.</p>
+
+<h2>5. Check pull requests <span class="muted small">(10 minutes)</span></h2>
+<ol class="steps">
+  <li>On a branch, add <code>.github/workflows/crux.yml</code>. (On Azure DevOps, use the <a href="azure-devops.html#azure-pipelines">Azure Pipelines template</a> instead.)
+<pre>name: Crux
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
+jobs:
+  migrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: ZEUSXXIV/crux-action@v1
+        with:
+          migrations: src/Database/Scripts       # your migrations folder
+          license: ${{ secrets.CRUX_LICENSE }}   # needed from 1 January 2027</pre></li>
+  <li>If you have a key, add it as a secret named <code>CRUX_LICENSE</code> (<strong>Settings → Secrets and variables → Actions</strong>).</li>
+  <li>Open the pull request. In about a minute Crux comments that no migration scripts changed. That is right: this one only adds the workflow. Merge it.</li>
+</ol>
+
+<h2>6. Watch it stop something <span class="muted small">(5 minutes)</span></h2>
+<p>On a new branch, add a migration that renames a column a view or procedure still uses, named as your other scripts are, and open a pull request:</p>
+<pre>EXEC sp_rename 'dbo.Patients.Phone', 'MobileNumber', 'COLUMN';</pre>
+<p>The check fails, and the comment names the view that still reads the old name, with SQL Server's own error from running it. Close the pull request without merging.</p>
+
+<h2>If something goes wrong</h2>
+<table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>“Could not find a folder of migration scripts”</td><td>Name the folder: <strong>More options</strong> in the app, or <code>migrations:</code> in the workflow</td></tr>
+<tr><td>The check passes, but says no migration scripts changed</td><td>The comment says which folder Crux reads. If your script is somewhere else, set <code>migrations:</code></td></tr>
+<tr><td>No comment on the pull request</td><td>The workflow needs <code>pull-requests: write</code>. The report is also in the run's summary</td></tr>
+<tr><td>“no Claude API key is set”</td><td>Questions in your own words need a model. Anything that starts with <code>/</code> does not</td></tr>
+<tr><td>Anything else</td><td><strong>Settings → About → Report a problem</strong> gathers the details for you to look through before you send them</td></tr>
+</table>
+
+<h2>What to tell us</h2>
+<p>Where you stopped or guessed, anything Crux got wrong about a table you know, and whether the pull request comment would have changed what you did.</p>
+
+<h2>Next</h2>
+<ul>
+  <li>Show production's use of a column on pull requests, without giving CI a login: <a href="ci.html#production-snapshot">Production snapshot</a>.</li>
+  <li>Compare a running database with its migrations: <a href="connect.html">Connect and drift</a>.</li>
+  <li>Let Claude write migrations with Crux: <a href="claude.html">Crux for Claude</a>.</li>
+</ul>
+</article></div>
+<script src="../assets/site.js?v=12"></script>
+</body></html>

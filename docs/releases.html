@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=11"></head>
+<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=12"></head>
 <body data-root=".." data-page="docs-releases">
 <div class="docs"><article class="doc" data-toc="h2">
 <div class="crumbs">Docs / Get started</div>
@@ -8,8 +8,16 @@
 <p class="intro">What changed in each version of Crux, newest first. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs the latest; every installer is also on <a href="https://github.com/ZEUSXXIV/crux-downloads/releases">GitHub</a>.</p>
 <!-- Written by tools/release_notes.py from the release notes on GitHub; edit the notes there, not here. -->
 
+<section class="release" data-tag="v0.16.0" data-published="2026-12-15T14:51:48Z">
+<h2 id="v0-16-0">0.16.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-15">15 Dec 2026</time></span></h2>
+<p class="rel-lede"><strong>Crux now says when a change gives different results</strong>, shows each step while it works, and is easier to start with. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
+<ul><li><strong>Results check (preview).</strong> A migration can run cleanly and still make a view or procedure give wrong answers. Crux now runs the views and read-only procedures a change reaches on the same rows, before the change and after it, and warns when one the change doesn't edit gives different results. It needs no tests written. It runs wherever your pull request checks already use a sandbox, for SQL Server, and is only ever a warning. Turn it off with <code>crux check --compare off</code>.</li><li><strong>See what Crux is doing.</strong> Chat and reports tick off each step, with its time and a live count on long ones. Building a sandbox, making sample data, rehearsals and simulations list every stage from the start. Claude sees the count too while its sandbox is first built.</li><li><strong>The <code>crux</code> command on Windows.</strong> Setup adds it to your terminal, unless you untick <strong>Terminal</strong>. If you update from the title bar, your terminal is left as it is: run Setup again, with <strong>Terminal</strong> ticked, to add it.</li><li><strong>Reports work without a model again.</strong> Asking for a report such as <code>/explain</code> from the app was refused until you had set up a model.</li><li><strong>More migration folders are found</strong>, such as DbUp's <code>Script0001_Name.sql</code>. When a pull request changes no migrations, the check now says which folder it reads.</li><li><strong>Fixed:</strong> the count of database tests stayed at the first one during <code>/tests</code>, and a question asked while a repository was still loading disappeared from the screen.</li></ul>
+<p>From 1 January 2027 Crux needs a serial key. You can enter yours now under <strong>Settings → About</strong>.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.16.0">0.16.0 on GitHub, with its downloads</a></p>
+</section>
+
 <section class="release" data-tag="v0.15.0" data-published="2026-12-15T09:39:05Z">
-<h2 id="v0-15-0">0.15.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-15">15 Dec 2026</time></span></h2>
+<h2 id="v0-15-0">0.15.0<span class="pill rel-date"><time datetime="2026-12-15">15 Dec 2026</time></span></h2>
 <p class="rel-lede"><strong>Crux now connects to a LocalDB that the Claude app started</strong>, and can check your C# for calls a migration breaks. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
 <ul><li><strong>LocalDB with the Claude app.</strong> When Claude had started LocalDB, Crux's own window saw it as stopped, tried to start it again, and failed after more than a minute with "did not start because its last SQL Server process is still running". Crux now connects to the LocalDB that is already running. If LocalDB really does not answer, the message is shorter and says what to do.</li><li><strong>Set up a sandbox</strong> is wider and about half as tall, so it fits without scrolling on most screens.</li><li><strong>Application code check (preview, off by default).</strong> A migration can be fine for the database and still break the application, for example C# that still sends <code>@PushToken</code> to a procedure that no longer takes it. With the check on, Crux names the C# file and line of each call a change breaks. It reads your repository's C# on your computer, for SQL Server databases, and nothing is built or run. Turn it on under <strong>Settings → Databases</strong>, for each database, or with <code>crux check --app-code</code>.</li><li><strong>Third-party notices</strong> now list the C# parser and the Microsoft sign-in libraries that come with Crux.</li></ul>
 <p>From 1 January 2027 Crux needs a serial key. You can enter yours now under <strong>Settings → About</strong>.</p>
@@ -383,5 +391,5 @@
 <p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.1.0">0.1.0 on GitHub, with its downloads</a></p>
 </section>
 </article></div>
-<script src="../assets/site.js?v=11"></script>
+<script src="../assets/site.js?v=12"></script>
 </body></html>
