@@ -52,6 +52,7 @@ claude plugin install crux@crux</pre>
   <li><strong>When a session starts</strong> in a repository with migrations, Crux tells Claude where they are, the next file name, the style, and whether a sandbox and production facts are there. Elsewhere it says nothing.</li>
   <li><strong>When Claude edits a migration</strong>, Crux reads it against the history within seconds; problems go straight back to Claude.</li>
   <li><strong>Before Claude finishes</strong>, if migrations were written and a sandbox is set up, Crux runs them. If they fail, Claude keeps working. It asks only once per version of the files, so it never loops. <strong>Rehearse before finishing</strong> adds timing on production-shaped rows.</li>
+  <li><strong>Check application code</strong> (preview) is an option of the plugin, off until you turn it on. Crux then also reads the repository's C# for calls a script breaks, such as one to a dropped procedure, and reports each at its C# line. Claude cannot turn it on.</li>
 </ul>
 
 <h2>Views in Claude Desktop and VS Code</h2>
