@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Azure DevOps · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
+<title>Azure DevOps · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=11"></head>
 <body data-root=".." data-page="docs-azure-devops">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Reference</div>
@@ -62,6 +62,7 @@ steps:
       migrations: db/migrations</pre></li>
   <li><strong>Let it comment.</strong> In Project settings, Repositories, your repository, Security, give the project's build service (<em>Project name</em> Build Service) <strong>Contribute to pull requests</strong>. Without that permission the check still passes or fails, but warns that it couldn't comment.</li>
   <li><strong>Run it on pull requests.</strong> In the target branch's policies (such as <code>main</code>'s), add a <strong>Build validation</strong> policy with this pipeline. To make merging wait for it, set the policy to Required, or add a <strong>Status check</strong> policy for <code>crux/migrations</code>.</li>
+  <li><strong>Add your <a href="serial-key.html#ci">serial key</a></strong> as a secret pipeline variable named <code>CRUX_LICENSE</code>. Crux needs it from 1 January 2027.</li>
 </ol>
 <p>The template takes the same settings as the GitHub Action, such as <code>failOn</code>, <code>sandbox</code>, <code>readiness</code>, <code>tests</code>, <code>production</code> and <code>rehearse</code>. The <a href="https://github.com/ZEUSXXIV/crux-action/tree/main/azure-pipelines">template's README</a> lists them all. Everything runs on your agent: no code or scripts are sent anywhere else, and no model is used.</p>
 <p>When a pipeline runs <code>crux check</code> itself instead, Crux reads the pull request from the run. That gives it the target branch (<code>--base</code>), the pull request's name in the report, and the run's page for the statuses to link to. Findings show as the run's warnings and errors at their file and line, and <code>--summary</code> adds the report as a tab of the run's summary. The step needs the job's token and a checkout with history (<code>fetchDepth: 0</code>):</p>
@@ -69,7 +70,8 @@ steps:
   fetchDepth: 0
 - script: crux check --repo . --comment --summary $(Agent.TempDirectory)/Crux.md
   env:
-    SYSTEM_ACCESSTOKEN: $(System.AccessToken)</pre>
+    SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+    CRUX_LICENSE: $(CRUX_LICENSE)</pre>
 <p>If Azure DevOps refuses the comment, Crux warns, and the run still passes or fails on the check.</p>
 
 <h2>Claude</h2>
@@ -87,5 +89,5 @@ steps:
   <li>The sandbox is SQL Server only, in the pipeline template as everywhere else (see <a href="limits.html">Limits</a>).</li>
 </ul>
 </article></div>
-<script src="../assets/site.js?v=10"></script>
+<script src="../assets/site.js?v=11"></script>
 </body></html>

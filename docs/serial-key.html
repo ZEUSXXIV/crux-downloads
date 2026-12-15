@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serial key · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=11"></head>
+<body data-root=".." data-page="docs-serial-key">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Get started</div>
+<h1>Serial key</h1>
+<p class="intro">Crux is free until the end of 2026. <strong>From 1 January 2027 it needs a serial key.</strong> Until then everything works without one, and Crux says in a corner from when a key is needed. You can enter yours before that.</p>
+<div class="callout safe"><b>Checked on your computer.</b> Crux sends the key nowhere and needs no internet connection to check it. There is no account and no password.</div>
+<p><strong>No key yet?</strong> Ask whoever set Crux up for your team, or write to the address Crux shows where it asks for the key.</p>
+
+<h2>Enter your key</h2>
+<ul>
+  <li><strong>In the app:</strong> <strong>Settings → About → Enter a key</strong>. From 1 January 2027, Crux opens on a page that asks for it.</li>
+  <li><strong>On the command line:</strong> <code>crux license set CRUX-XXXXX-…</code>, or <code>crux license set -</code> to read it from the input.</li>
+  <li><strong>On many computers, or in CI:</strong> set the <code>CRUX_LICENSE</code> environment variable.</li>
+</ul>
+<p>A key is about 150 characters and starts with <code>CRUX-</code>. Paste all of it: spaces, line breaks and capitals don't matter. Crux keeps it on the computer, in <code>license.key</code> in its data folder. <code>crux license</code> shows who it is for and until when, and <code>crux license remove</code> forgets it.</p>
+
+<h2 id="ci">In CI</h2>
+<p>Until 1 January 2027 a check without a key runs as before and shows a warning. From that day it stops with exit code 3.</p>
+<h3>GitHub Actions</h3>
+<p>Add the key as a repository or organization secret named <code>CRUX_LICENSE</code> (Settings, Secrets and variables, Actions), then pass it to the action or the drift check:</p>
+<pre>- uses: ZEUSXXIV/crux-action@v1
+  with:
+    license: ${{ secrets.CRUX_LICENSE }}</pre>
+<p>The reusable workflow takes it as a secret:</p>
+<pre>jobs:
+  crux:
+    uses: ZEUSXXIV/crux-action/.github/workflows/check.yml@v1
+    secrets:
+      CRUX_LICENSE: ${{ secrets.CRUX_LICENSE }}</pre>
+<p>GitHub gives no secrets to pull requests from forks, so from 1 January 2027 their checks stop. Dependabot has secrets of its own: add the key there too.</p>
+<h3>Azure Pipelines</h3>
+<ol class="steps">
+  <li>Open the pipeline and choose <strong>Edit</strong>, <strong>Variables</strong>, <strong>New variable</strong>. If there is no Variables button, pick a branch that has the pipeline's file.</li>
+  <li>Name it <code>CRUX_LICENSE</code>, paste the key, tick <strong>Keep this value secret</strong>, then choose <strong>OK</strong> and <strong>Save</strong>.</li>
+  <li>The <a href="azure-devops.html#azure-pipelines">template</a> reads it by itself. If you copied <code>crux-check.yml</code> before 15 December 2026, copy it again.</li>
+</ol>
+<p>In a step of your own, map the variable, since Azure doesn't pass secret ones to scripts:</p>
+<pre>- script: crux check --repo . --comment
+  env:
+    SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+    CRUX_LICENSE: $(CRUX_LICENSE)</pre>
+
+<h2>With Claude</h2>
+<p>On Windows, <a href="claude.html">Crux for Claude</a> uses the key entered in the app. On Linux and macOS, put it in Claude Code's settings:</p>
+<pre>{ "env": { "CRUX_LICENSE": "CRUX-…" } }</pre>
+
+<h2>When a key runs out</h2>
+<p>Crux says so from 30 days before. After the last day it keeps working for 14 more days and says on which day it stops. Then it needs a new key.</p>
+
+<h2>Without a key, from 1 January 2027</h2>
+<table>
+<tr><th>Where</th><th>What happens</th></tr>
+<tr><td>The app, <code>crux serve</code>, SSMS</td><td>Crux asks for a key; nothing else works until there is one</td></tr>
+<tr><td>Commands</td><td>Stop with exit code 3 and say how to add a key</td></tr>
+<tr><td>AI tools (MCP)</td><td>Each call answers that Crux needs a key</td></tr>
+<tr><td>Claude Code hooks</td><td>Do nothing, so they never get in the way</td></tr>
+<tr><td>Editors</td><td>One message, and no checks</td></tr>
+<tr><td>Updates</td><td>Still offered</td></tr>
+</table>
+</article></div>
+<script src="../assets/site.js?v=11"></script>
+</body></html>

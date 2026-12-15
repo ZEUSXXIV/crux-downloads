@@ -9,7 +9,7 @@
 <meta property="og:description" content="Cited answers about your schema, and every migration tried in a sandbox before it ships.">
 <meta property="og:image" content="assets/shots/10-impact.png">
 <link rel="icon" href="assets/crux-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=10">
+<link rel="stylesheet" href="assets/site.css?v=11">
 </head>
 <body data-root="." data-page="home">
 
@@ -23,7 +23,7 @@
     <div class="hero-ctas">
       <a class="btn btn-primary btn-lg" href="https://github.com/ZEUSXXIV/crux-downloads/releases/latest/download/CruxSetup.exe">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>
-        <span>Download for Windows<span class="btn-sub">Free · <span data-version>v0.11.2</span> · no admin needed</span></span></a>
+        <span>Download for Windows<span class="btn-sub">Free until 2027 · <span data-version>v0.14.0</span> · no admin needed</span></span></a>
       <a class="btn btn-lg" href="docs/quickstart.html">Read the quick start →</a>
     </div>
     <div class="hero-meta">
@@ -343,7 +343,7 @@ claude plugin install crux@crux</pre>
       <details><summary>Does it need an AI model?</summary><div>No. Reports, diagrams, checks, the sandbox and CI need no model. A model (Claude, NVIDIA's free models or a local Ollama model) adds the chat and short summaries. In Claude Code, Claude's own model does the writing and Crux supplies the facts.</div></details>
       <details><summary>What does it send, and to whom?</summary><div>Only what you ask the model you chose, plus requests to GitHub or Azure DevOps to read the repository and its pull requests. Never rows, connection strings, passwords or keys, and nothing at all to the maker of Crux. See <a href="docs/security.html">Security and privacy</a>.</div></details>
       <details><summary>No migrations yet?</summary><div><code>crux baseline</code> writes migration scripts from a running database (plain, Flyway, DbUp or Liquibase), checks in a sandbox that they build an identical database, and commits them on a branch. See <a href="docs/start-migrations.html">Start from a database</a>.</div></details>
-      <details><summary>What does it cost?</summary><div>Crux is free to download. The GitHub Action and the Azure Pipelines template run on your own runner (usually a minute or two). Models are whatever you choose: a local one costs nothing.</div></details>
+      <details><summary>What does it cost?</summary><div>Crux is free until the end of 2026. From 1 January 2027 it needs a <a href="docs/serial-key.html">serial key</a>. The GitHub Action and the Azure Pipelines template run on your own runner (usually a minute or two). Models are whatever you choose: a local one costs nothing.</div></details>
     </div>
   </div>
 </section>
@@ -364,6 +364,6 @@ claude plugin install crux@crux</pre>
 </section>
 </main>
 
-<script src="assets/site.js?v=10"></script>
+<script src="assets/site.js?v=11"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
+<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=11"></head>
 <body data-root=".." data-page="docs-releases">
 <div class="docs"><article class="doc" data-toc="h2">
 <div class="crumbs">Docs / Get started</div>
@@ -8,8 +8,15 @@
 <p class="intro">What changed in each version of Crux, newest first. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs the latest; every installer is also on <a href="https://github.com/ZEUSXXIV/crux-downloads/releases">GitHub</a>.</p>
 <!-- Written by tools/release_notes.py from the release notes on GitHub; edit the notes there, not here. -->
 
+<section class="release" data-tag="v0.14.0" data-published="2026-12-15T06:17:36Z">
+<h2 id="v0-14-0">0.14.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-15">15 Dec 2026</time></span></h2>
+<p class="rel-lede"><strong>From 1 January 2027 Crux needs a serial key.</strong> Until then it works without one. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
+<ul><li><strong>Entering your key.</strong> Crux says in a corner from when a key is needed, and you can enter yours now under <strong>Settings → About</strong>. From 1 January 2027, Crux opens on a page that asks for it. The key is checked on your computer: Crux sends it nowhere and needs no internet connection for it.</li><li><strong>No key yet?</strong> Ask whoever set Crux up for your team, or write to the address on that page.</li><li><strong>In CI.</strong> Add the key as a secret named <code>CRUX_LICENSE</code> and pass it to Crux. Until 1 January 2027, checks without a key show a warning on the run; from that day they stop with exit code 3. Pull requests from forks get no secrets from GitHub, so their checks stop too.</li><li><strong>On the command line.</strong> <code>crux license</code> shows the key's state, <code>crux license set &lt;key&gt;</code> saves one, and <code>crux license remove</code> removes it.</li><li><strong>When a key runs out.</strong> Crux says so from 30 days before, and keeps working for 14 days after.</li></ul>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.14.0">0.14.0 on GitHub, with its downloads</a></p>
+</section>
+
 <section class="release" data-tag="v0.13.0" data-published="2026-12-14T19:10:55Z">
-<h2 id="v0-13-0">0.13.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-14">14 Dec 2026</time></span></h2>
+<h2 id="v0-13-0">0.13.0<span class="pill rel-date"><time datetime="2026-12-14">14 Dec 2026</time></span></h2>
 <p class="rel-lede">Crux now works with Azure DevOps: it reads Azure Repos pull requests, their discussion and linked work items, checks pull requests before they are merged, and comments on them from Azure Pipelines.</p>
 <ul><li><strong>Azure Repos (preview).</strong> Crux recognises a repository in Azure Repos and reads it as it reads GitHub ones: the pull request behind each change, its description and discussion, review comments, and the <strong>work items</strong> linked to it, cited like GitHub's linked issues. Paste an Azure Repos link in <strong>Add a database</strong> to clone one; <strong>Sign in to Azure DevOps</strong> uses your Microsoft account through Git Credential Manager, and later sign-ins need no window.</li><li><strong>Check Azure DevOps pull requests.</strong> <code>crux check --pr 42</code> checks a pull request as Azure DevOps would merge it. With <code>--comment</code>, Crux posts the report on the pull request as one thread, updated on each run and closed when the check passes, and sets <code>crux/migrations</code>, <code>crux/readiness</code> and <code>crux/tests</code> statuses that a branch policy can require.</li><li><strong>Azure Pipelines.</strong> In a pipeline run, Crux finds the pull request and its target branch by itself, shows findings as the run's warnings and errors at their file and line, and adds the report as a tab of the run. A ready-made template that also runs the scripts in a throwaway SQL Server is in <a href="https://github.com/ZEUSXXIV/crux-action/tree/main/azure-pipelines">ZEUSXXIV/crux-action</a>.</li><li><strong>Claude on Azure DevOps.</strong> The Claude Code plugin's tools read Azure pull requests and work items, and <code>check_branch</code> checks one by its number.</li><li><strong>Fixes:</strong> opening a commit or pull request in the app's side panel showed an empty panel; it shows them again. The warning for an edited EF Core migration no longer mentions Flyway.</li></ul>
 <p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.13.0">0.13.0 on GitHub, with its downloads</a></p>
@@ -368,5 +375,5 @@
 <p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.1.0">0.1.0 on GitHub, with its downloads</a></p>
 </section>
 </article></div>
-<script src="../assets/site.js?v=10"></script>
+<script src="../assets/site.js?v=11"></script>
 </body></html>

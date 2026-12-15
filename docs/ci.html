@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CI and the GitHub Action · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=10"></head>
+<title>CI and the GitHub Action · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=11"></head>
 <body data-root=".." data-page="docs-ci">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Change safely</div>
@@ -11,7 +11,7 @@
 <tr><td><strong>Reading</strong></td><td>Drops and renames still in use, edits to migrations that already exist, duplicate or out-of-order versions, NOT NULL without a default, narrowed columns, <code>SELECT *</code> views</td></tr>
 <tr><td><strong>Running</strong></td><td>SQL Server's own errors on the script's line, and every view, procedure, function and trigger that no longer compiles</td></tr>
 </table>
-<div class="callout safe"><b>Runs on your runner.</b> No Crux server, nothing to host. Code and scripts never leave the runner; no model or AI service is used. Free apart from runner minutes (usually one to two).</div>
+<div class="callout safe"><b>Runs on your runner.</b> No Crux server, nothing to host. Code and scripts never leave the runner; no model or AI service is used. It costs only runner minutes (usually one to two). From 1 January 2027 Crux needs a <a href="serial-key.html#ci">serial key</a>, in CI too.</div>
 
 <h2>Set it up</h2>
 <ol class="steps">
@@ -31,7 +31,10 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0     # the check reads both sides from git
-      - uses: ZEUSXXIV/crux-action@v1</pre></li>
+      - uses: ZEUSXXIV/crux-action@v1
+        with:
+          license: ${{ secrets.CRUX_LICENSE }}   # needed from 1 January 2027</pre></li>
+<li>Add your <a href="serial-key.html#ci">serial key</a> as a secret named <code>CRUX_LICENSE</code>.</li>
 <li>If Crux picks the wrong migrations folder, name it: <code>with: { migrations: db/migrations }</code> (several: <code>db/core;db/reporting</code>).</li>
 <li>Open a pull request that adds a migration. Within a couple of minutes the <strong>Crux / migrations</strong> check appears, with a comment.</li>
 <li>Optional: require <strong>Crux / migrations</strong> in <strong>Settings → Branches</strong> (or Rulesets) so a breaking migration can't be merged.</li>
@@ -78,7 +81,8 @@ jobs:
       - uses: ZEUSXXIV/crux-action/drift@v1
         with:
           connection: ${{ secrets.CRUX_PRODUCTION }}
-          snapshot: true</pre>
+          snapshot: true
+          license: ${{ secrets.CRUX_LICENSE }}</pre>
 <p>It keeps <strong>one GitHub issue</strong> open while production has drifted, updates it each night, and closes it once production matches again.</p>
 
 <h2>Inputs</h2>
@@ -90,6 +94,7 @@ jobs:
 <tr><td><code>comment</code></td><td><code>true</code></td><td>Comment on the pull request</td></tr>
 <tr><td><code>sandbox</code></td><td><code>true</code></td><td>Run the new scripts in a throwaway SQL Server</td></tr>
 <tr><td><code>separate-checks</code></td><td><code>true</code></td><td>One check per part (needs <code>checks: write</code>)</td></tr>
+<tr><td><code>license</code></td><td>the <code>CRUX_LICENSE</code> variable</td><td>Crux's <a href="serial-key.html#ci">serial key</a>, from a secret</td></tr>
 <tr><td><code>version</code></td><td><code>latest</code></td><td>The Crux version to download</td></tr>
 <tr><td><code>sql-server-image</code></td><td>2022-latest</td><td>The SQL Server container, e.g. to match production</td></tr>
 <tr><td><code>readiness</code>, <code>readiness-*</code></td><td>on</td><td>Measure and gate <a href="readiness.html">SQL Readiness</a></td></tr>
@@ -111,5 +116,5 @@ export CRUX_SANDBOX="Server=localhost,1433;User Id=sa;Password=...;TrustServerCe
 crux check --base origin/main --out report.md                   # also run the new scripts</pre>
 <p>Options include <code>--head</code>, <code>--migrations</code>, <code>--sandbox</code>, <code>--fail-on</code>, <code>--out</code>, <code>--summary</code>, <code>--label</code>, <code>--annotations</code> (<code>github</code>, <code>azure</code> or <code>none</code>), <code>--comment</code> (Azure Repos), <code>--connection</code> and <code>--production</code>.</p>
 </article></div>
-<script src="../assets/site.js?v=10"></script>
+<script src="../assets/site.js?v=11"></script>
 </body></html>
