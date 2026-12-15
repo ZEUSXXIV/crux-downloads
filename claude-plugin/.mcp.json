@@ -6,7 +6,10 @@
         "--crux",
         "${user_config.crux_path}",
         "mcp"
-      ]
+      ],
+      "env": {
+        "CLAUDE_PLUGIN_OPTION_APP_CODE": "${user_config.app_code}"
+      }
     }
   }
 }

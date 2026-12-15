@@ -1,6 +1,6 @@
 {
   "name": "crux",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "The database half of Claude's coding loop: before changing a database Claude asks Crux what depends on it and how production uses it, writes the migration in the repository's style, and Crux checks every script Claude edits and runs it in a sandbox before Claude finishes. Crux reads metadata only and writes nothing to the repository or a real database.",
   "author": {
     "name": "Crux"
@@ -19,6 +19,12 @@
       "title": "Crux program",
       "description": "Leave empty: Crux is found on its own (the Crux app on Windows, crux on the PATH), and on Linux and macOS its command line is downloaded the first time. Set it to use another Crux program.",
       "required": false
+    },
+    "app_code": {
+      "type": "boolean",
+      "title": "Check application code (preview)",
+      "description": "Off unless you turn it on. When on, Crux also reads this repository's C# (nothing is built or run) for calls a migration breaks: procedures it drops or renames, parameters it removes or now needs, and SQL naming tables or columns it drops. SQL Server only.",
+      "default": false
     },
     "rehearse": {
       "type": "boolean",

@@ -71,6 +71,11 @@ The plugin brings four things:
     Turn on **Rehearse before finishing** in the plugin's settings to time them on rows like production's too. That
     adds a minute or more.
 
+Turn on **Check application code (preview)** in the plugin's settings (`claude plugin configure crux@crux`) for Crux to
+read the repository's C# too. It is off by default, Claude cannot turn it on, and it needs Crux 0.15.0 and SQL Server
+migrations. `plan_change` then lists the C# that calls the procedures a change touches, and `try_migration` and the
+hooks report each call the script breaks at its C# line, such as a dropped procedure, or a parameter removed or added.
+
 Only want the tools, without the hooks?
 
 ```
