@@ -6,7 +6,7 @@
 <title>Features · Crux</title>
 <meta name="description" content="Every Crux feature: cited answers, reports, impact, pull request checks, drift, usage, the sandbox, sample data, rehearsals, simulations, the schema designer, SSMS, editors, CI and Claude.">
 <link rel="icon" href="assets/crux-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=14">
+<link rel="stylesheet" href="assets/site.css?v=15">
 </head>
 <body data-root="." data-page="features">
 <main>
@@ -58,6 +58,7 @@
     </div>
     <div class="grid g3">
       <a class="card" href="docs/pull-requests.html"><h3>Check a pull request</h3><p><code>/pr 8805</code> or <code>crux check</code>: drops and renames still in use, edited migrations, version clashes, NOT NULL without a default, narrowed columns, <code>SELECT *</code> views.</p><span class="more">Pull requests →</span></a>
+      <a class="card" href="docs/pull-requests.html#open"><h3>Open a pull request</h3><p>When a script passes its checks, Crux offers to put it on a branch and open the pull request, described from what it checked. You see it all first and press the button.</p><span class="more">Open one →</span></a>
       <a class="card" href="docs/pull-requests.html#how-long-a-change-would-hold-its-table"><h3>Lock and rewrite warnings</h3><p>How long a statement would hold a big table, how often it's queried, the quietest time to run it, and a safer way to write it.</p><span class="more">Lock warnings →</span></a>
       <a class="card" href="docs/ci.html"><h3>GitHub Action and Azure Pipelines</h3><p>Runs the check and the new scripts in a throwaway SQL Server on every pull request. One comment, annotations, separate checks; on GitHub, a nightly drift issue.</p><span class="more">CI →</span></a>
       <a class="card" href="docs/designer.html"><h3>Schema designer <span class="pill preview">preview</span></h3><p>Edit tables in a grid or in words. Crux writes the migration in your repository's style, safely: renames, batched NOT NULL, online indexes.</p><span class="more">Designer →</span></a>
@@ -161,6 +162,6 @@
   </div>
 </section>
 </main>
-<script src="assets/site.js?v=14"></script>
+<script src="assets/site.js?v=15"></script>
 </body>
 </html>

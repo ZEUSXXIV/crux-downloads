@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=14"></head>
+<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=15"></head>
 <body data-root=".." data-page="docs-releases">
 <div class="docs"><article class="doc" data-toc="h2">
 <div class="crumbs">Docs / Get started</div>
@@ -8,8 +8,17 @@
 <p class="intro">What changed in each version of Crux, newest first. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs the latest; every installer is also on <a href="https://github.com/ZEUSXXIV/crux-downloads/releases">GitHub</a>.</p>
 <!-- Written by tools/release_notes.py from the release notes on GitHub; edit the notes there, not here. -->
 
+<section class="release" data-tag="v0.18.0" data-published="2026-12-16T21:04:00Z">
+<h2 id="v0-18-0">0.18.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-16">16 Dec 2026</time></span></h2>
+<p class="rel-lede"><strong>Crux can now open the pull request too.</strong> It writes the migration, checks it, and then puts it on a branch with a description of what it found. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
+<ul><li><strong>Ready for a pull request.</strong> When a script in the chat passes Crux's checks, an offer appears under the answer. After a plan it appears once, for all the scripts. You can also ask: "open a pull request for this". Every save dialog has <strong>Open a pull request…</strong> too: the chat, Plan mode, the schema designer, the playground and <code>/describe</code>. It works with GitHub and Azure DevOps.</li><li><strong>You always press the button.</strong> First you see the branch, the files, any other commits that would go along, and the title and description, which you can change. Nothing is committed or pushed before that, and the model can't do it. Crux never merges or force-pushes.</li><li><strong>It fits how you work.</strong> On main it starts a new branch. On your own branch it commits beside your code. If the branch already has an open pull request, the script is added to it and described there, below what the description says now. Other work in your folder stays as it was.</li><li><strong>The description is written from what Crux checked</strong>, without a model: what changes, the problems found, whether it ran in the sandbox, and what uses the tables. Row counts and other facts from a connected database are left out unless you tick them.</li><li><strong>Crux is named as co-author</strong> of the commits it makes. To leave it out, say so when you ask.</li><li><strong>Fixed: signing in to GitHub from Crux gives read access only</strong>, so "Start using migrations" and new databases could not open their pull request with it. Crux now pushes with the GitHub CLI's login or git's own sign-in, and shows GitHub's page for the last step when it can't open the pull request itself.</li></ul>
+<p>For now it takes new scripts only, and sets no reviewers, labels or drafts.</p>
+<p>From 1 January 2027 Crux needs a serial key. You can enter yours now under <strong>Settings → About</strong>.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.18.0">0.18.0 on GitHub, with its downloads</a></p>
+</section>
+
 <section class="release" data-tag="v0.17.0" data-published="2026-12-16T16:27:14Z">
-<h2 id="v0-17-0">0.17.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-16">16 Dec 2026</time></span></h2>
+<h2 id="v0-17-0">0.17.0<span class="pill rel-date"><time datetime="2026-12-16">16 Dec 2026</time></span></h2>
 <p class="rel-lede"><strong>Crux can now design a whole new database from a description</strong>, and it asks you when it isn't sure instead of guessing. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
 <ul><li><strong>Start a new database (preview).</strong> Press <strong>+</strong> beside Databases, choose <strong>Start a new one</strong> and say what it is for, paste a DBML or Mermaid diagram, or both. Crux designs the tables, builds them in a sandbox from real scripts and compares the result with the design. It then saves the scripts as plain SQL, Flyway, DbUp or Liquibase. Every table and column says whether it came from you or from Crux, and <code>DESIGN.md</code> keeps the reasons. SQL Server only.</li><li><strong>Big designs can stop and carry on.</strong> Crux designs a few tables at a time and saves each step. It waits when the model is busy, pauses when your allowance runs out, and continues from there, also after Crux is closed or with another model. It never changes model by itself.</li><li><strong>Read the design before you use it.</strong> A design that builds can still be wrong, and small local models make more mistakes.</li><li><strong>Crux asks when it isn't sure.</strong> When something only you can decide would change what it writes, you get up to three questions with answers to pick from, one at a time. <strong>Use your best guess</strong> leaves them to Crux, which then says what it assumed. It works in chat, Plan mode, reports, the schema designer, sample data and simulations, and in the terminal. Crux never asks in CI.</li><li><strong>Schema designer:</strong> you can now add check rules to a table, and change or remove the ones you added.</li><li><strong>Local models:</strong> when the copy Ollama has loaded goes bad and repeats itself, Crux loads it again and asks once more.</li></ul>
 <p>From 1 January 2027 Crux needs a serial key. You can enter yours now under <strong>Settings → About</strong>.</p>
@@ -399,5 +408,5 @@
 <p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.1.0">0.1.0 on GitHub, with its downloads</a></p>
 </section>
 </article></div>
-<script src="../assets/site.js?v=14"></script>
+<script src="../assets/site.js?v=15"></script>
 </body></html>

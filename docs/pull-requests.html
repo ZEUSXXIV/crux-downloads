@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check a pull request · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=14"></head>
+<title>Check a pull request · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=15"></head>
 <body data-root=".." data-page="docs-pull-requests">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Change safely</div>
@@ -41,9 +41,27 @@
 </table>
 <p>Each warning gives the size, a rough time (seconds to a minute under 1 GB, minutes up to 10 GB, tens of minutes beyond), how often queries ran on the table, its quietest time of the week, how big it will be in 90 days if growing fast, and a safer way to write it: <code>WITH (ONLINE = ON)</code>, <code>WITH NOCHECK</code> and checking later, batches, or a new column filled in batches and swapped in.</p>
 
+<h2 id="open">Open a pull request</h2>
+<p>Crux can open the pull request too, on GitHub and Azure DevOps. Everywhere it saves a migration (the <a href="chat.html">chat</a>, <a href="plan-mode.html">Plan mode</a>, the <a href="designer.html">schema designer</a>, the <a href="playground.html">playground</a> and <a href="describe.html"><code>/describe</code></a>), the dialog also has <strong>Open a pull request…</strong></p>
+<p>In the chat, <strong>Ready for a pull request</strong> appears by itself under an answer whose script has no errors and, when you have a sandbox, ran in it. Crux decides that, not the model. After a plan it appears once, for all the scripts. <strong>Not now</strong> removes it. You can also ask: "open a pull request for this".</p>
+<div class="callout safe"><b>You always press the button.</b> First you see the branch, the files, any other commits that would go along, and the title and description, which you can change. Nothing is committed or pushed before you press it, and the model can't. Crux never merges, force-pushes or deletes a pushed branch.</div>
+<table>
+<tr><th>Where you are</th><th>What Crux does</th></tr>
+<tr><td>On main, or another shared branch such as <code>develop</code></td><td>Starts a branch, such as <code>crux/add-phone-to-users</code>, and stays on it</td></tr>
+<tr><td>On a branch of your own</td><td>Commits there, beside your application code</td></tr>
+<tr><td>On a branch with an open pull request</td><td>Adds the scripts to it, and a part about them to its description. What the description says now is kept</td></tr>
+<tr><td>In a repository Crux cloned for you</td><td>Works in a temporary copy, so syncing keeps working</td></tr>
+<tr><td>In the middle of a merge or rebase</td><td>Refuses, and says why</td></tr>
+</table>
+<p>Only the listed scripts are committed. Other work in your folder, staged or not, stays as it was. If a step fails, the page says why, and trying again carries on from there: nothing is committed or opened twice. If somebody else's script took the number meanwhile, yours gets the next free one.</p>
+<p>Crux writes the description without a model: what changes, what it checked, whether the scripts ran in the sandbox, and what uses the tables. "Why" starts with what you asked in the chat, so put your reason there. Your repository's pull request template comes first. What a connected database showed, such as how many rows a table has, is left out unless you tick it.</p>
+<p>If you signed in to GitHub from Crux, that sign-in can only read. Git then pushes the branch with its own sign-in, as when you push yourself, and Crux shows GitHub's page for the last step, with the description to paste. With the GitHub CLI signed in, or a token that can write, Crux opens it for you.</p>
+<p>Crux is named as co-author of the commits it makes; you stay the author. To leave it out, say so when you ask: "open a pull request without Crux as co-author".</p>
+<p>For now it takes new scripts only, and sets no reviewers, labels or drafts.</p>
+
 <h2>Trying it</h2>
 <p><code>samples/make-demo-branch.ps1</code> adds a branch <code>crux-demo</code> to the Bitwarden sample with a deliberately risky script and an edit to a script that already ran. <code>/pr crux-demo</code> finds 3 errors and 7 warnings, all planted. Four real merged Bitwarden changes that drop or rename columns come back clean, because Bitwarden updates its procedures in the same script.</p>
 <p>To run the check on every pull request, see <a href="ci.html">CI and the GitHub Action</a>, or the <a href="azure-devops.html#azure-pipelines">Azure Pipelines template</a> for Azure Repos.</p>
 </article></div>
-<script src="../assets/site.js?v=14"></script>
+<script src="../assets/site.js?v=15"></script>
 </body></html>
