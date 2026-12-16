@@ -70,7 +70,7 @@
   const header = document.createElement("header");
   header.className = "site-header";
   header.innerHTML = `<div class="wrap">
-    <a class="brand" href="${R("index.html")}"><span class="brand-mark"><img src="${R("assets/crux-logo.svg")}" alt=""></span><span class="brand-name">Crux</span><span class="brand-ver" data-version>v0.16.0</span></a>
+    <a class="brand" href="${R("index.html")}"><span class="brand-mark"><img src="${R("assets/crux-logo.svg")}" alt=""></span><span class="brand-name">Crux</span><span class="brand-ver" data-version>v0.17.0</span></a>
     <nav class="nav" id="nav" aria-label="Main">${nav.map(([k, t, h, ic]) => `<a href="${R(h)}" class="${navActive(k) ? "active" : ""}">${icon[ic]}<span>${t}</span></a>`).join("")}
       <a class="nav-dl-mobile" href="${R("download.html")}">${icon.dl}<span>Download</span></a></nav>
     <div class="header-actions">
@@ -96,7 +96,7 @@
     ["Ask and explore", "chat", [["chat", "Chat and answers"], ["reports", "Reports"], ["impact", "Impact and diagrams"], ["compare", "Compare two points"], ["desktop", "The desktop app"]]],
     ["Running database", "db", [["connect", "Connect and drift"], ["usage", "Usage and growth"]]],
     ["Sandbox", "box", [["sandbox", "The sandbox"], ["sample-data", "Sample data", "preview"], ["rehearse", "Rehearse and simulate", "preview"], ["playground", "Query playground", "preview"]]],
-    ["Change safely", "branch", [["pull-requests", "Check a pull request"], ["ci", "CI and the GitHub Action"], ["designer", "Schema designer", "preview"], ["plan-mode", "Plan mode and checked fixes"], ["start-migrations", "Start from a database"]]],
+    ["Change safely", "branch", [["pull-requests", "Check a pull request"], ["ci", "CI and the GitHub Action"], ["designer", "Schema designer", "preview"], ["plan-mode", "Plan mode and checked fixes"], ["start-migrations", "Start from a database"], ["new-database", "Design a new database", "preview"]]],
     ["Document and score", "file", [["describe", "Document the database"], ["readiness", "SQL Readiness"]]],
     ["AI and tools", "plug", [["claude", "Crux for Claude", "new"], ["mcp", "MCP for AI tools"], ["ssms", "SSMS 22"], ["editors", "Editors", "preview"]]],
     ["Reference", "list", [["postgres", "PostgreSQL"], ["flyway", "Flyway and layouts"], ["ef-core", "EF Core"], ["azure-devops", "Azure DevOps", "preview"], ["cli", "Command line"], ["security", "Security and privacy"], ["limits", "Limits and troubleshooting"]]],
@@ -120,7 +120,7 @@
           <button class="group-title" type="button" aria-expanded="${!shut}"><span class="g-ic">${icon[ic]}</span><span class="g-name">${g}</span><span class="g-count">${items.length}</span><span class="g-chev">${icon.chev}</span></button>
           <div class="group-items">${items.map(([k, t, tag]) => `<a href="${k}.html" class="${k === me ? "active" : ""}"${k === me ? ' aria-current="page"' : ""}><span>${t}</span>${tag ? `<span class="tag ${tag}">${tag}</span>` : ""}</a>`).join("")}</div></div>`;
       }).join("")}</nav>
-      <div class="side-card"><span class="sc-title">Crux <span data-version>v0.16.0</span></span><span class="sc-text">Free until 2027, then with a serial key. Windows app; the command line runs on Linux and macOS.</span><a class="btn btn-primary btn-sm" href="../download.html">${icon.dl} Download</a></div>`;
+      <div class="side-card"><span class="sc-title">Crux <span data-version>v0.17.0</span></span><span class="sc-text">Free until 2027, then with a serial key. Windows app; the command line runs on Linux and macOS.</span><a class="btn btn-primary btn-sm" href="../download.html">${icon.dl} Download</a></div>`;
     doc.parentElement.prepend(side);
     side.querySelectorAll(".group-title").forEach((b) => b.addEventListener("click", () => {
       const g = b.parentElement, shut = g.classList.toggle("shut");

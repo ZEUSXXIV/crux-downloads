@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chat and answers · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=12"></head>
+<title>Chat and answers · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=14"></head>
 <body data-root=".." data-page="docs-chat">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Ask and explore</div>
@@ -31,6 +31,17 @@
 <tr><td><code>check_branch</code></td><td><code>/pr</code></td><td>"Is pull request 8805 safe to merge?"</td></tr>
 </table>
 <div class="callout safe"><b>Checked citations.</b> Code runs the lookups, numbers every source they return, and checks that the answer cites only those sources. An answer given without any lookup is flagged. A source keeps its number for the whole chat.</div>
+
+<h3 id="asks">When Crux asks you</h3>
+<p>When something only you can decide would change what Crux writes, it asks instead of guessing. You see one to three questions with answers to pick from, the one it would choose first, and room to type your own. Once you answer, it carries on from where it was, with everything it had already looked up.</p>
+<ul>
+  <li>Several questions come one at a time. Picking an answer goes on to the next, <strong>Back</strong> returns to the one before, and <strong>Skip</strong> leaves one to Crux.</li>
+  <li><strong>Use your best guess</strong> leaves the choice to Crux. The answer then starts with what it assumed.</li>
+  <li>It looks things up before it asks, and asks at most once for each request.</li>
+  <li>The question is saved with the chat, so you can answer it later. You can also just type a reply in the question box.</li>
+  <li>A <a href="reports.html">report</a> asks when a name fits several things, such as a <code>Users</code> table in two schemas, or is close to one that exists. It needs no model for that.</li>
+  <li>The <a href="designer.html">schema designer</a>, <a href="sample-data.html">sample data</a> and simulations ask in the same way. In a terminal, <code>crux chat</code> numbers the choices.</li>
+</ul>
 
 <h3>Releases</h3>
 <p>When the repository tags its releases, each change carries the first release that shipped it ("first released in v2026.2.0", or "not in a release yet"), so "which version added X?" gets a direct answer.</p>
@@ -102,5 +113,5 @@
 <tr><td><code>CRUX_HOME</code></td><td>Where Crux keeps its data (default <code>%USERPROFILE%\.crux</code>)</td></tr>
 </table>
 </article></div>
-<script src="../assets/site.js?v=12"></script>
+<script src="../assets/site.js?v=14"></script>
 </body></html>

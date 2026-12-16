@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design a new database · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=14"></head>
+<body data-root=".." data-page="docs-new-database">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Change safely</div>
+<h1>No database yet? Describe it</h1>
+<p class="intro">Say what a database is for, paste a diagram, or both. Crux designs its tables, builds them in a sandbox from real scripts, and saves those scripts as the first migrations of a repository, with the reason for every column kept beside them.</p>
+<div class="callout"><b>Preview, SQL Server only.</b> Read the design and the scripts before you use them.</div>
+<p>In the app, press <strong>+</strong> beside Databases and choose <strong>Start a new one</strong>.</p>
+
+<h2>How it works</h2>
+<ol class="steps">
+  <li><strong>Describe it.</strong> What it must remember, who uses it, and any rules you know. A diagram can be DBML (from dbdiagram.io) or a Mermaid <code>erDiagram</code>.</li>
+  <li><strong>Answer up to three questions</strong>, only when something important is open. Or let Crux use its best guess, and it says what it chose.</li>
+  <li><strong>Review the design.</strong> Every table and column says where it came from: your words, your diagram, your answer, or <em>Crux suggests</em>. Anything you mentioned that no table keeps is listed. Change anything in the <a href="designer.html">schema designer</a>.</li>
+  <li><strong>Build it in the sandbox.</strong> Crux runs the real scripts on an empty database, reads it back and compares it with the design. Fill it with made-up rows and try queries.</li>
+  <li><strong>Save it</strong> as plain scripts, Flyway, DbUp or Liquibase, committed on a new branch or in a new repository. Nothing is pushed unless you ask for a pull request.</li>
+</ol>
+<p>After that it is a database like any other in Crux: its next change is its next migration. Crux never creates the real database. <code>migrations/README.md</code> says how to run the scripts with your own tool.</p>
+
+<h2>Diagrams as text</h2>
+<p>Crux's own code reads them, with no model, and an error names its line. Tables, columns, types, keys, references, enums and indexes are kept as written. With a diagram and no words, Crux adds no tables of its own.</p>
+<pre>erDiagram
+  CUSTOMER ||--o{ ORDER : places
+  ORDER {
+    int order_id PK
+    string status "new, paid or shipped"
+  }</pre>
+
+<h2>Big designs and model limits</h2>
+<p>A large design can reach a model's limits, most of all on a free tier. It is designed a few tables at a time, and every finished step is saved.</p>
+<table>
+<tr><th>What happens</th><th>What Crux does</th></tr>
+<tr><td>The service is busy</td><td>Waits as long as it asks, then carries on</td></tr>
+<tr><td>The allowance or credit is used up</td><td>Pauses, and says when the limit resets if the service tells it</td></tr>
+<tr><td>A reply is cut off, or a request is too big</td><td>Asks again for fewer tables</td></tr>
+<tr><td>Crux is closed, or the connection drops</td><td>Shows <strong>Continue</strong>, after the last finished step</td></tr>
+</table>
+<p>While it is paused you can continue later, continue with another model, or use only the finished tables. Crux never changes model by itself.</p>
+
+<h2>Read the design</h2>
+<p>Building it proves that the scripts run and make what was designed, not that the design is right. Small local models still make mistakes that build without an error, such as a recipe collection that can hold only one recipe. Check what each table can hold, and how tables are linked, before you save.</p>
+
+<h2>Not yet</h2>
+<p>PostgreSQL, pictures of diagrams, views, procedures and starting rows. A design of more than 150 tables is untested.</p>
+</article></div>
+<script src="../assets/site.js?v=14"></script>
+</body></html>

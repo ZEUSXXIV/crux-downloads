@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=12"></head>
+<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=14"></head>
 <body data-root=".." data-page="docs-releases">
 <div class="docs"><article class="doc" data-toc="h2">
 <div class="crumbs">Docs / Get started</div>
@@ -8,8 +8,16 @@
 <p class="intro">What changed in each version of Crux, newest first. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs the latest; every installer is also on <a href="https://github.com/ZEUSXXIV/crux-downloads/releases">GitHub</a>.</p>
 <!-- Written by tools/release_notes.py from the release notes on GitHub; edit the notes there, not here. -->
 
+<section class="release" data-tag="v0.17.0" data-published="2026-12-16T16:27:14Z">
+<h2 id="v0-17-0">0.17.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-16">16 Dec 2026</time></span></h2>
+<p class="rel-lede"><strong>Crux can now design a whole new database from a description</strong>, and it asks you when it isn't sure instead of guessing. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
+<ul><li><strong>Start a new database (preview).</strong> Press <strong>+</strong> beside Databases, choose <strong>Start a new one</strong> and say what it is for, paste a DBML or Mermaid diagram, or both. Crux designs the tables, builds them in a sandbox from real scripts and compares the result with the design. It then saves the scripts as plain SQL, Flyway, DbUp or Liquibase. Every table and column says whether it came from you or from Crux, and <code>DESIGN.md</code> keeps the reasons. SQL Server only.</li><li><strong>Big designs can stop and carry on.</strong> Crux designs a few tables at a time and saves each step. It waits when the model is busy, pauses when your allowance runs out, and continues from there, also after Crux is closed or with another model. It never changes model by itself.</li><li><strong>Read the design before you use it.</strong> A design that builds can still be wrong, and small local models make more mistakes.</li><li><strong>Crux asks when it isn't sure.</strong> When something only you can decide would change what it writes, you get up to three questions with answers to pick from, one at a time. <strong>Use your best guess</strong> leaves them to Crux, which then says what it assumed. It works in chat, Plan mode, reports, the schema designer, sample data and simulations, and in the terminal. Crux never asks in CI.</li><li><strong>Schema designer:</strong> you can now add check rules to a table, and change or remove the ones you added.</li><li><strong>Local models:</strong> when the copy Ollama has loaded goes bad and repeats itself, Crux loads it again and asks once more.</li></ul>
+<p>From 1 January 2027 Crux needs a serial key. You can enter yours now under <strong>Settings → About</strong>.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.17.0">0.17.0 on GitHub, with its downloads</a></p>
+</section>
+
 <section class="release" data-tag="v0.16.0" data-published="2026-12-15T14:51:48Z">
-<h2 id="v0-16-0">0.16.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-15">15 Dec 2026</time></span></h2>
+<h2 id="v0-16-0">0.16.0<span class="pill rel-date"><time datetime="2026-12-15">15 Dec 2026</time></span></h2>
 <p class="rel-lede"><strong>Crux now says when a change gives different results</strong>, shows each step while it works, and is easier to start with. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
 <ul><li><strong>Results check (preview).</strong> A migration can run cleanly and still make a view or procedure give wrong answers. Crux now runs the views and read-only procedures a change reaches on the same rows, before the change and after it, and warns when one the change doesn't edit gives different results. It needs no tests written. It runs wherever your pull request checks already use a sandbox, for SQL Server, and is only ever a warning. Turn it off with <code>crux check --compare off</code>.</li><li><strong>See what Crux is doing.</strong> Chat and reports tick off each step, with its time and a live count on long ones. Building a sandbox, making sample data, rehearsals and simulations list every stage from the start. Claude sees the count too while its sandbox is first built.</li><li><strong>The <code>crux</code> command on Windows.</strong> Setup adds it to your terminal, unless you untick <strong>Terminal</strong>. If you update from the title bar, your terminal is left as it is: run Setup again, with <strong>Terminal</strong> ticked, to add it.</li><li><strong>Reports work without a model again.</strong> Asking for a report such as <code>/explain</code> from the app was refused until you had set up a model.</li><li><strong>More migration folders are found</strong>, such as DbUp's <code>Script0001_Name.sql</code>. When a pull request changes no migrations, the check now says which folder it reads.</li><li><strong>Fixed:</strong> the count of database tests stayed at the first one during <code>/tests</code>, and a question asked while a repository was still loading disappeared from the screen.</li></ul>
 <p>From 1 January 2027 Crux needs a serial key. You can enter yours now under <strong>Settings → About</strong>.</p>
@@ -391,5 +399,5 @@
 <p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.1.0">0.1.0 on GitHub, with its downloads</a></p>
 </section>
 </article></div>
-<script src="../assets/site.js?v=12"></script>
+<script src="../assets/site.js?v=14"></script>
 </body></html>

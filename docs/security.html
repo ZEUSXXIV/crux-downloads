@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security and privacy · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=12"></head>
+<title>Security and privacy · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=14"></head>
 <body data-root=".." data-page="docs-security">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Reference</div>
@@ -11,7 +11,7 @@
 <h2>What leaves the computer</h2>
 <table>
 <tr><th>To</th><th>What</th><th>Can it be off?</th></tr>
-<tr><td>The model you pick (Anthropic, NVIDIA, or Ollama on your machine)</td><td>The question, the chat so far, what Crux looked up (names, migration excerpts, commit messages, pull request discussion), attached files, and with a database connected, sizes, counts and quiet hours</td><td>Yes: use a local model, or no model</td></tr>
+<tr><td>The model you pick (Anthropic, NVIDIA, or Ollama on your machine)</td><td>The question, the chat so far, what Crux looked up (names, migration excerpts, commit messages, pull request discussion), attached files, what you write or paste about <a href="new-database.html">a new database</a> and its design so far, and with a database connected, sizes, counts and quiet hours</td><td>Yes: use a local model, or no model</td></tr>
 <tr><td>GitHub</td><td>Requests to clone, fetch and read the repository and its pull requests</td><td>Yes: a folder on disk needs no GitHub</td></tr>
 <tr><td>Azure DevOps</td><td>For a repository in Azure Repos: requests to clone and fetch it and read its pull requests and work items; with <code>--comment</code>, one comment thread and statuses on the pull request</td><td>Yes: a folder on disk needs no Azure DevOps</td></tr>
 <tr><td>GitHub Releases</td><td>A request for the newest release, with no identifier</td><td>Yes: Settings → Updates</td></tr>
@@ -49,5 +49,5 @@
 <h2>Contact</h2>
 <p>Security questions and reports: <a href="https://github.com/ZEUSXXIV/crux-downloads/issues">open an issue</a>.</p>
 </article></div>
-<script src="../assets/site.js?v=12"></script>
+<script src="../assets/site.js?v=14"></script>
 </body></html>
