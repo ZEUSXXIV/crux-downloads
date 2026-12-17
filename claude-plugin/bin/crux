@@ -10,7 +10,7 @@
 # Everything this script says goes to standard error, since standard output is the MCP server's or the hook's answer.
 set -eu
 
-VERSION=0.17.0
+VERSION=0.18.0
 RELEASES=${CRUX_RELEASES:-https://github.com/ZEUSXXIV/crux-downloads/releases/download}
 
 say() { printf 'crux plugin: %s\n' "$*" >&2; }
