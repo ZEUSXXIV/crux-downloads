@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The sandbox · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=15"></head>
+<title>The sandbox · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=17"></head>
 <body data-root=".." data-page="docs-sandbox">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Sandbox</div>
@@ -51,11 +51,14 @@
 </ul>
 <p>The sandbox starts with the schema only. What depends on data (duplicates, NULLs in a column made NOT NULL, how long a statement holds a big table) comes from Crux's reading, unless you fill it with <a href="sample-data.html">sample data</a> or <a href="rehearse.html">rehearse</a>. <strong>Remove…</strong> drops it, after checking the mark.</p>
 
+<h2 id="my-copy">A database to change: My copy</h2>
+<p>Want to try things and keep them? <strong>My copy</strong>, under the sandbox, is a second database with the same scripts and rows, where your changes stay until you reset it. Open it in SSMS or from your own program. Removing the sandbox leaves it alone. See <a href="teams.html#my-copy">My copy</a>.</p>
+
 <h2 id="database-tests">Database tests</h2>
 <p>Under the sandbox, <strong>Database tests</strong> lists the repository's tests: <code>.sql</code> files in a <code>tests</code> folder beside the migrations, which pass when they return no rows, and tSQLt test classes. Run all, the failing ones, one test, or one tSQLt class, each in a rolled-back transaction, and see the rows it returned or the error with its line. CI runs the same tests on every pull request. See <a href="desktop.html">The desktop app</a>.</p>
 
 <h2>Plans at production size</h2>
 <p>With a database connected, Crux gives each sandbox table the real one's row and page counts (<code>UPDATE STATISTICS … WITH ROWCOUNT, PAGECOUNT</code>, inside the rolled-back run) and asks SQL Server for each statement's estimated plan (<code>SET SHOWPLAN_XML</code>, so nothing runs). <strong>Plan at production size</strong> then says what each statement reads and how ("Clustered Index Scan of PK_Cipher on dbo.Cipher, about 41,200,000 rows"), calls out scans of more than 100,000 rows, and says when a plan uses an index the script itself made, which answers "will my new index be used?".</p>
 </article></div>
-<script src="../assets/site.js?v=15"></script>
+<script src="../assets/site.js?v=17"></script>
 </body></html>

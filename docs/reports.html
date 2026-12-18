@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reports · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=15"></head>
+<title>Reports · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=17"></head>
 <body data-root=".." data-page="docs-reports">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Ask and explore</div>
@@ -19,6 +19,7 @@
 <table>
 <tr><th>Report</th><th>What you get</th></tr>
 <tr><td><code>/explain &lt;table&gt;</code></td><td>At a glance (created when, by whom, in which PR; last change), every column with when it was added, keys in both directions, the history, and the relationships diagram</td></tr>
+<tr><td><code>/story &lt;table&gt; [period|#pull request|tag..tag]</code></td><td>Every change to a table, a column or a few tables over a range, step by step, with the table drawn as it stood after each step (see <a href="impact.html#story">Change stories</a>)</td></tr>
 <tr><td><code>/column &lt;table.column&gt;</code></td><td>One column's story: its definition, when and by whom it was added, former names, every change since with its pull request</td></tr>
 <tr><td><code>/changes [period]</code></td><td>Every schema change in a period, one row per migration with its pull request, plus a timeline</td></tr>
 <tr><td><code>/who &lt;name&gt; [period]</code></td><td>One person's schema changes, with their pull requests</td></tr>
@@ -74,5 +75,5 @@ crux report /drift --connection "Server=…;Database=…"    # one report, no mo
 <h2>Examples</h2>
 <figure class="shot crop"><img src="../assets/shots/5-deployed.png" alt="/deployed"><figcaption>/deployed on a connected database</figcaption></figure>
 </article></div>
-<script src="../assets/site.js?v=15"></script>
+<script src="../assets/site.js?v=17"></script>
 </body></html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security and privacy · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=15"></head>
+<title>Security and privacy · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=17"></head>
 <body data-root=".." data-page="docs-security">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Reference</div>
@@ -22,11 +22,15 @@
 
 <h2>Running databases</h2>
 <ul>
-  <li><strong>Read-only, metadata only.</strong> Catalog and statistics queries, and the migration tool's history table. Never user tables. A login with <code>VIEW DEFINITION</code> (and <code>VIEW DATABASE STATE</code> for usage) is enough; it should have no write permissions at all.</li>
-  <li><strong>The sandbox is the one place Crux writes</strong>, and it's fenced: a database Crux creates on a server you pick (never production), marked as its own and checked before every write; scripts run as a user without a login; every run is rolled back. Azure SQL Database is refused as a host.</li>
+  <li><strong>Read-only, metadata only.</strong> Catalog and statistics queries, and the migration tool's history table. Never user tables. A login with <code>VIEW DEFINITION</code> is enough. SELECT on the history table adds which scripts ran, and <code>VIEW DATABASE STATE</code> adds usage (it also lets that login see query text in other programs). It should have no write permissions at all.</li>
+  <li><strong>Each person signs in as themselves.</strong> Crux can <a href="teams.html#access">write the script</a> that gives a group exactly these rights. Your DBA runs it; Crux can't. A login the server turns down is not used again until you ask.</li>
+  <li><strong>The sandbox is the one place Crux writes</strong>, and it's fenced: a database Crux creates on a server you pick (never production), marked as its own and checked before every write; scripts run as a user without a login; every run is rolled back. Azure SQL Database is refused as a host. <a href="teams.html#my-copy">My copy</a>, made only if you ask, is the same kind of database, and Crux writes to it only when you press a button.</li>
   <li>Rows in the sandbox are made up from the schema, never copied.</li>
   <li><strong>Production snapshots</strong> hold structure, sizes, use counts and quiet hours: no rows, no query text, not who ran each migration.</li>
 </ul>
+
+<h2>A team's shared setup</h2>
+<p><a href="teams.html">A team's setup</a> is a file in its own Git repository: database names, where the scripts are, server names (which can be left out) and the rules for made-up rows. It has no field for a password, a key or SQL. Crux treats it as text anyone may have changed, and never connects because of it. A changed server waits for a click, and a login saved for the old one is deleted.</p>
 
 <h2>On the computer</h2>
 <ul>
@@ -49,5 +53,5 @@
 <h2>Contact</h2>
 <p>Security questions and reports: <a href="https://github.com/ZEUSXXIV/crux-downloads/issues">open an issue</a>.</p>
 </article></div>
-<script src="../assets/site.js?v=15"></script>
+<script src="../assets/site.js?v=17"></script>
 </body></html>

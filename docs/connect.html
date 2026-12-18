@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connect and drift · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=15"></head>
+<title>Connect and drift · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=17"></head>
 <body data-root=".." data-page="docs-connect">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Running database</div>
@@ -10,7 +10,7 @@
 <h2>Connecting</h2>
 <p>In the app, open the database's menu and choose <strong>Connect to a running database…</strong>. On the command line, pass <code>--connection "&lt;connection string&gt;"</code> or set <code>CRUX_CONNECTION</code>.</p>
 <figure class="shot"><img src="../assets/shots/1-connect-dialog.png" alt="The connect dialog"></figure>
-<div class="callout safe"><b>Read-only, metadata only.</b> Crux runs SELECT statements against the catalog views (<code>sys.tables</code>, <code>sys.columns</code>, <code>sys.indexes</code>, <code>sys.sql_modules</code> and the like) and the migration history table, never against the data in your other tables. A login with <code>VIEW DEFINITION</code>, and SELECT on the history table, is enough.</div>
+<div class="callout safe"><b>Read-only, metadata only.</b> Crux runs SELECT statements against the catalog views (<code>sys.tables</code>, <code>sys.columns</code>, <code>sys.indexes</code>, <code>sys.sql_modules</code> and the like) and the migration history table, never against the data in your other tables. A login with <code>VIEW DEFINITION</code> is enough. SELECT on the history table adds which scripts have run; without it Crux says that is not known. For a whole team, <a href="teams.html#access">Crux writes the script</a>.</div>
 <ul>
   <li><strong>Kept secret.</strong> A saved connection string is encrypted with Windows' data protection for your account; only "server / database" is stored in plain text. It is never sent to a model.</li>
   <li><strong>Not this database?</strong> If few of its tables are ones the migrations describe, the dialog warns before anything is saved.</li>
@@ -23,6 +23,9 @@
   <li><strong>Microsoft Entra (MFA)</strong>, as Azure SQL Database and Managed Instance use: press Connect and Windows' own account window opens, where you sign in with MFA. No password is saved.</li>
   <li>On the command line or in CI: <code>Authentication=Active Directory Default</code> (signs in with <code>az login</code>, Visual Studio or a managed identity), or <code>Active Directory Device Code Flow</code> on a machine with no screen.</li>
 </ul>
+
+<h3 id="turned-down">When a login is turned down</h3>
+<p>If the server no longer accepts your login, Crux stops using it until you press <strong>Try again</strong>, so a wrong password is never repeated until the account locks. You can also <a href="teams.html#access-ended">delete what Crux kept</a> about the database.</p>
 
 <h3>History tables</h3>
 <p>Flyway's <code>flyway_schema_history</code>, DbUp's journal (any table with <code>ScriptName</code> and <code>Applied</code>), or another runner's: a small table named like <code>migra</code>, <code>script</code>, <code>version</code>, <code>histor</code>, <code>journal</code> or <code>changelog</code>, with a text and a date column, most of whose rows name a <code>.sql</code> file. Scripts are matched to files by name.</p>
@@ -57,5 +60,5 @@
 <pre>crux drift --connection "…"     # exits with 2 when something was changed by hand</pre>
 <p>The GitHub Action's <code>drift</code> part runs it nightly and keeps one GitHub issue open until production matches again. See <a href="ci.html">CI</a>.</p>
 </article></div>
-<script src="../assets/site.js?v=15"></script>
+<script src="../assets/site.js?v=17"></script>
 </body></html>

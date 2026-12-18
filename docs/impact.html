@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impact and diagrams · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=15"></head>
+<title>Impact and diagrams · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=17"></head>
 <body data-root=".." data-page="docs-impact">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Ask and explore</div>
@@ -43,7 +43,32 @@
 <figure class="shot"><img src="../assets/shots/timeline.jpg" alt="Timeline diagram of October 2026" loading="lazy"><figcaption>The timeline in /changes 2026-10: a card per day, each change coloured by kind.</figcaption></figure>
 <figure class="shot"><img src="../assets/shots/activity.jpg" alt="Activity chart of changes by month in 2026" loading="lazy"><figcaption>/activity 2026: changes by month.</figcaption></figure>
 </div>
-<p><strong>Expand</strong> redraws a diagram for the whole window; <strong>Download image</strong> saves an SVG in the page's light or dark colours; <strong>Copy source</strong> gives Mermaid, which GitHub draws natively. The Mermaid library is bundled, so nothing is loaded from the internet.</p>
+<p><strong>Expand</strong> redraws a diagram for the whole window; <strong>Save as a file</strong> saves an SVG in the page's light or dark colours; <strong>Copy</strong> gives Mermaid, which GitHub draws natively (a story copies its steps as Markdown). <strong>Ask about this</strong>, <strong>Open the table</strong> and, for a story, <strong>Open in Visual history</strong> follow, the same buttons as under every result. The Mermaid library is bundled, so nothing is loaded from the internet.</p>
+
+<h2 id="table-page">Table pages</h2>
+<p>Every table, view and procedure has a page of its own. Open it from <strong>Tables</strong> on a database's home page, from <strong>Open</strong> on an object in the side panel, or by clicking a table's name in any answer or report. A table's page shows:</p>
+<ul>
+  <li><strong>The facts:</strong> size and growth (with a database connected), when it was created and last changed, by whom and in which pull request, and its former names.</li>
+  <li><strong>Its columns:</strong> type, null, default, primary key, what each one points to, and the script that added it. A column's name, such as <code>Organization.Plan</code>, opens the table with that column marked.</li>
+  <li><strong>Keys, indexes, checks and links</strong>, in and out, each with the script that added it.</li>
+  <li><strong>Its story</strong>, the same card as a <a href="#story">change story</a>, for its whole history.</li>
+  <li><strong>What uses it:</strong> views, procedures, functions and triggers, directly or through another one.</li>
+  <li><strong>Waiting to change it:</strong> branches not merged yet whose scripts name it, each with <strong>Check</strong>, which runs <code>/pr</code> on the branch.</li>
+  <li><strong>In the connected database:</strong> whether it matches the migrations there, and which of its scripts have not run yet. Only the structure is read, never rows.</li>
+</ul>
+<p>A view's or procedure's page shows its code and what it names. <strong>Explain</strong>, <strong>Design</strong>, <strong>Sample data</strong> and <strong>Visual history</strong> open the same table elsewhere; <strong>Copy</strong> gives the page as Markdown for a pull request or ticket.</p>
+
+<h2 id="story">Change stories</h2>
+<p>Ask in words, such as <em>“explain visually what changed in Organization from January to July”</em>, or type <code>/story Organization 2026-01..2026-07</code>. Crux shows <strong>every</strong> change in that range, one step at a time:</p>
+<ul>
+  <li><strong>The steps</strong> along the top, one per migration, with Play and the arrow keys to move through them.</li>
+  <li><strong>The table</strong> as that step left it: new columns in green, renamed and changed ones marked with what they were, removed ones crossed out, and new or removed indexes, checks, defaults and links. A long table shows only what changed until you ask for everything.</li>
+  <li><strong>The step itself:</strong> its date, author, pull request, release and migration file, each one click away.</li>
+  <li><strong>All at once:</strong> the table before the range and after it, with every step listed.</li>
+  <li><strong>Open in Visual history</strong> marks the same steps on the map's timeline, and its arrows and Play move through only those. <strong>Copy as Markdown</strong> gives the steps for a pull request or a ticket.</li>
+</ul>
+<p>A range can be dates, a pull request (<code>#412</code>), two releases (<code>v2.3..v2.5</code>) or a range of commits. In the chat you can also ask about one column, a few tables together, the whole database, what was removed or renamed (and what still names it), the links between tables, a branch or open pull request that is not merged yet, a ticket named in commit messages, or, with a database connected, what reached production and what has not.</p>
+<p>Only the structure is shown. Crux never reads rows, so it cannot show changes to the data in a table. Steps follow the order the migrations run; dates are when each script was first committed unless you ask about production.</p>
 
 <h2 id="history">Visual history <span class="pill preview">preview</span></h2>
 <p><strong>Visual history</strong> on a database's page watches the tables grow, migration by migration, with the commit and pull request behind each change.</p>
@@ -55,5 +80,5 @@
 </ul>
 <figure class="shot"><img src="../assets/shots/history.jpg" alt="Visual history following Bitwarden's Device table" loading="lazy"><figcaption>Following Device through 554 migrations: its neighbours on the map, and every change to it from 2017 to 2026.</figcaption></figure>
 </article></div>
-<script src="../assets/site.js?v=15"></script>
+<script src="../assets/site.js?v=17"></script>
 </body></html>

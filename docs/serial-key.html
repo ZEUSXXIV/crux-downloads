@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Serial key · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=15"></head>
+<title>Serial key · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=17"></head>
 <body data-root=".." data-page="docs-serial-key">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Get started</div>
@@ -13,6 +13,7 @@
 <ul>
   <li><strong>In the app:</strong> <strong>Settings → About → Enter a key</strong>. From 1 January 2027, Crux opens on a page that asks for it.</li>
   <li><strong>On the command line:</strong> <code>crux license set CRUX-XXXXX-…</code>, or <code>crux license set -</code> to read it from the input.</li>
+  <li><strong>For a team:</strong> everyone enters the same key, once. It is never in <a href="teams.html">the team's shared setup</a>, which is a file in a repository.</li>
   <li><strong>On many computers, or in CI:</strong> set the <code>CRUX_LICENSE</code> environment variable.</li>
 </ul>
 <p>A key is about 150 characters and starts with <code>CRUX-</code>. Paste all of it: spaces, line breaks and capitals don't matter. Crux keeps it on the computer, in <code>license.key</code> in its data folder. <code>crux license</code> shows who it is for and until when, and <code>crux license remove</code> forgets it.</p>
@@ -61,5 +62,5 @@
 <tr><td>Updates</td><td>Still offered</td></tr>
 </table>
 </article></div>
-<script src="../assets/site.js?v=15"></script>
+<script src="../assets/site.js?v=17"></script>
 </body></html>

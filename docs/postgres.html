@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PostgreSQL · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=15"></head>
+<title>PostgreSQL · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=17"></head>
 <body data-root=".." data-page="docs-postgres">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Reference</div>
@@ -33,7 +33,8 @@
 <pre>CREATE ROLE crux_reader LOGIN PASSWORD '...';
 GRANT CONNECT ON DATABASE shop TO crux_reader;
 GRANT SELECT ON public._prisma_migrations TO crux_reader;   -- or flyway_schema_history, or schema_migrations
-GRANT pg_read_all_stats TO crux_reader;                     -- to see every user's queries in /usage</pre>
+GRANT pg_read_all_stats TO crux_reader;                     -- only for /usage: it shows every user's query text</pre>
+<p>For a team, <a href="teams.html#access">Crux writes this script</a> and the one that undoes it.</p>
 <p>Queries in <code>/usage</code> come from <code>pg_stat_statements</code>; most hosts (Amazon RDS, Azure, Google Cloud SQL, Supabase, Neon) can switch it on. Without it, <code>/usage</code> still shows sizes and table and index reads and writes.</p>
 
 <h2>What /drift compares</h2>
@@ -47,5 +48,5 @@ GRANT pg_read_all_stats TO crux_reader;                     -- to see every user
   <li>No sandbox for PostgreSQL yet, and the schema designer is SQL Server only.</li>
 </ul>
 </article></div>
-<script src="../assets/site.js?v=15"></script>
+<script src="../assets/site.js?v=17"></script>
 </body></html>

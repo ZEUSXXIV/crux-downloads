@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chat and answers · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=15"></head>
+<title>Chat and answers · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=17"></head>
 <body data-root=".." data-page="docs-chat">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Ask and explore</div>
@@ -29,6 +29,7 @@
 <tr><td><code>list_deployments</code></td><td><code>/deployed</code></td><td>"What was deployed last month?"</td></tr>
 <tr><td><code>get_usage</code></td><td><code>/usage</code></td><td>"Is the Organization table still used?"</td></tr>
 <tr><td><code>check_branch</code></td><td><code>/pr</code></td><td>"Is pull request 8805 safe to merge?"</td></tr>
+<tr><td><code>show_changes</code></td><td><code>/story</code></td><td>"Explain visually what changed in Organization from January to July" (see <a href="impact.html#story">Change stories</a>)</td></tr>
 </table>
 <div class="callout safe"><b>Checked citations.</b> Code runs the lookups, numbers every source they return, and checks that the answer cites only those sources. An answer given without any lookup is flagged. A source keeps its number for the whole chat.</div>
 
@@ -50,7 +51,7 @@
 <p>When the repository tags its releases, each change carries the first release that shipped it ("first released in v2026.2.0", or "not in a release yet"), so "which version added X?" gets a direct answer.</p>
 
 <h3>Diagrams</h3>
-<p>Five drawing tools: relationships by foreign key, a timeline, an activity chart, and where something came from (migration → commit → pull request → tickets) are built by code from the history; the model only picks the subject. A fifth, a custom diagram, is the model's own sketch and is marked "Based on the model's assumptions, not checked". Every diagram has <strong>Expand</strong>, <strong>Download image</strong> (SVG) and Mermaid source for <strong>Copy source</strong>. See <a href="impact.html">Impact and diagrams</a>.</p>
+<p>Five drawing tools: relationships by foreign key, a timeline, an activity chart, and where something came from (migration → commit → pull request → tickets) are built by code from the history; the model only picks the subject. A fifth, a custom diagram, is the model's own sketch and is marked "Based on the model's assumptions, not checked". Every diagram has <strong>Expand</strong>, then the same buttons as every other result: <strong>Copy</strong> (Mermaid source), <strong>Save as a file</strong> (SVG), <strong>Ask about this</strong>, and <strong>Open the table</strong> when it is about one. See <a href="impact.html">Impact and diagrams</a>.</p>
 
 <h2>The chat page</h2>
 <ul>
@@ -58,6 +59,8 @@
   <li><strong>Answers finish without the page.</strong> Switch chats or close the page and the answer is still saved.</li>
   <li><strong>Stop</strong> (or <kbd>Esc</kbd>) abandons the model's request; the chat carries on as if it had not been asked.</li>
   <li><strong>Copy</strong> puts an answer on the clipboard as Markdown, with its report as tables and its sources listed. <strong>Ask again</strong> re-asks the last question; <strong>Edit</strong> changes a question and replaces what came after.</li>
+  <li><strong>Working on.</strong> A sandbox build or fill, a rehearsal, a simulation, database tests and other long jobs go on when you leave their page. While one runs, a line at the bottom of the sidebar shows it, with <strong>Stop</strong>; click it to go back. When it ends elsewhere, a note says so, with <strong>Open</strong>.</li>
+  <li><strong>Search</strong> (<kbd>Ctrl</kbd>+<kbd>K</kbd>, or the button at the top of the sidebar) finds tables, views, procedures and columns by name or by a name they had before, and also the ready-made reports, pages, chats and settings. A table or column opens its page. A report that takes a table, such as <code>/story</code>, asks which one in the same box and then runs. Only names are searched; nothing is read from any database.</li>
   <li><strong>Suggestions</strong> for the next question appear in grey: <kbd>Tab</kbd> takes one. Some are worked out from the answer with no model; the model's guess is shown only when every name it uses exists.</li>
   <li><strong>Attach a script</strong> to ask about it; with a sandbox it is run too.</li>
   <li><strong>The migrations are read again by themselves</strong> when a script is added, edited or removed: one new Bitwarden script is re-read in about 0.1 s.</li>
@@ -116,5 +119,5 @@
 <tr><td><code>CRUX_HOME</code></td><td>Where Crux keeps its data (default <code>%USERPROFILE%\.crux</code>)</td></tr>
 </table>
 </article></div>
-<script src="../assets/site.js?v=15"></script>
+<script src="../assets/site.js?v=17"></script>
 </body></html>

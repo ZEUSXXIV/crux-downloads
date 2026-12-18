@@ -6,7 +6,7 @@
 <title>Features · Crux</title>
 <meta name="description" content="Every Crux feature: cited answers, reports, impact, pull request checks, drift, usage, the sandbox, sample data, rehearsals, simulations, the schema designer, SSMS, editors, CI and Claude.">
 <link rel="icon" href="assets/crux-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=15">
+<link rel="stylesheet" href="assets/site.css?v=17">
 </head>
 <body data-root="." data-page="features">
 <main>
@@ -42,6 +42,9 @@
       <a class="card" href="docs/reports.html"><h3>Reports, no model needed</h3><p><code>/explain</code>, <code>/column</code>, <code>/changes</code>, <code>/who</code>, <code>/dropped</code>, <code>/renames</code>, <code>/stale</code>, <code>/activity</code> and more: facts straight from the history.</p><span class="more">All reports →</span></a>
       <a class="card" href="docs/impact.html"><h3>Impact and diagrams</h3><p><code>/impact</code> lists what uses a table or column; <code>/er</code> draws a table with its foreign keys, indexes, triggers and the code that reads or writes it.</p><span class="more">Impact and diagrams →</span></a>
       <a class="card" href="docs/compare.html"><h3>Compare two points</h3><p>Two tags, dates or commits, read straight from git. What was added, dropped, renamed or redefined in between, drawn before and after.</p><span class="more">Compare →</span></a>
+      <a class="card" href="docs/impact.html#table-page"><h3>A page for each table <span class="pill new">new</span></h3><p>Columns with the script that added each, keys, indexes, links, its change story, what uses it, and branches not merged yet that change it.</p><span class="more">Table pages →</span></a>
+      <a class="card" href="docs/impact.html#story"><h3>Change stories <span class="pill new">new</span></h3><p><code>/story Organization 2026-01..2026-07</code>: every migration in a range, with the table drawn as each one left it. Dates, pull requests, releases or a branch.</p><span class="more">Change stories →</span></a>
+      <a class="card" href="docs/chat.html"><h3>Search with Ctrl+K <span class="pill new">new</span></h3><p>One box for tables, columns (under their old names too), reports, pages, chats and settings. Only names are searched.</p><span class="more">Search →</span></a>
       <a class="card" href="docs/chat.html#other-branches"><h3>Any branch</h3><p>Read another branch or a pull request's migrations without checking anything out.</p><span class="more">Branches →</span></a>
       <a class="card" href="docs/chat.html#models"><h3>Your choice of model</h3><p>Claude, NVIDIA's free models or a local Ollama model. Or none: reports, checks and CI never need one.</p><span class="more">Models →</span></a>
     </div>
@@ -110,6 +113,8 @@
       <a class="card" href="docs/rehearse.html"><h3>Rehearse <span class="pill preview">preview</span></h3><p>Run a migration on production-sized tables: how long, what it blocked, how that grows. Change it and compare.</p><span class="more">Rehearse →</span></a>
       <a class="card" href="docs/rehearse.html#simulate"><h3>Simulate <span class="pill preview">preview</span></h3><p>"What if one customer had 90% of the orders?" Crux makes the rows, runs your procedures, and says which get slower and why.</p><span class="more">Simulate →</span></a>
       <a class="card" href="docs/playground.html"><h3>Query playground <span class="pill preview">preview</span></h3><p>Write and run queries with completion from the migrations. Everything is undone, so a wrong <code>UPDATE</code> costs nothing.</p><span class="more">Playground →</span></a>
+      <a class="card" href="docs/teams.html"><h3>For your whole team <span class="pill new">new</span></h3><p>One link gives everyone the same databases and a sandbox with the same made-up rows, on their own computer. No server, no shared passwords.</p><span class="more">Crux for a team →</span></a>
+      <a class="card" href="docs/teams.html#my-copy"><h3>My copy <span class="pill new">new</span></h3><p>A database beside the sandbox to change as you like, from SSMS or your own program. Reset it when you want fresh rows.</p><span class="more">My copy →</span></a>
       <a class="card" href="docs/sandbox.html#database-tests"><h3>Database tests</h3><p>tSQLt tests and queries that must return no rows, run in the sandbox and in CI.</p><span class="more">Tests →</span></a>
     </div>
   </div>
@@ -162,6 +167,6 @@
   </div>
 </section>
 </main>
-<script src="assets/site.js?v=15"></script>
+<script src="assets/site.js?v=17"></script>
 </body>
 </html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crux for a team · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=17"></head>
+<body data-root=".." data-page="docs-teams">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Get started</div>
+<h1>Crux for a team</h1>
+<p class="intro">One person sets Crux up and shares it. Everyone else pastes one link and gets the same databases, and a sandbox on their own computer with the same made-up rows.</p>
+<div class="callout safe"><b>No Crux server.</b> The setup is a file in your own repository. It holds no passwords and no keys, and the maker of Crux receives nothing.</div>
+
+<h2 id="share">Share a setup</h2>
+<ol class="steps">
+  <li>Add your databases to Crux as usual. Choose their <a href="sample-data.html">sample data</a> if you want something other than the plain rows.</li>
+  <li>In a database's ⋯ menu, choose <strong>Share with your team…</strong>, tick the databases, and look at the file. You see every line before anything is written.</li>
+  <li><strong>Commit it on a branch.</strong> Your own folder does not move, and nothing is pushed.</li>
+  <li>Open a pull request. People get the setup once <code>crux-team.json</code> is merged.</li>
+</ol>
+<p>Server and database names are in the file, so everyone who can read the repository sees them. Untick them to leave them out.</p>
+
+<h2 id="join">Join a team</h2>
+<ol class="steps">
+  <li>Press <strong>+</strong>, then <strong>Join a team</strong>, and paste the repository's link.</li>
+  <li>Crux shows what is in the setup: the databases, where their scripts are, and which server each runs on. Nothing is added yet.</li>
+  <li><strong>Join</strong>, then <strong>Make my sandbox</strong>. Crux builds it in SQL Server LocalDB, or in Docker when LocalDB is not there.</li>
+</ol>
+<p>Joining connects to no server. Without LocalDB and Docker, everything except the sandbox works. PostgreSQL databases have no sandbox yet. Each person needs their own access to the repository, and from 1 January 2027 <a href="serial-key.html">the team's serial key</a>.</p>
+
+<h2 id="rows">The same rows for everyone</h2>
+<p>Two people with the same scripts and the same setup have the same rows, down to which id each customer has. The sandbox shows a short <strong>data code</strong>, such as <code>A92A-5C67</code>. The same code on two computers means the same made-up rows. The rows are dated from a day in the setup, so they do not change from week to week.</p>
+
+<h2 id="my-copy">My copy: a database to change</h2>
+<p>The <a href="sandbox.html">sandbox</a> is where Crux checks scripts, and it undoes everything. <strong>My copy</strong> is a second database beside it, with the same scripts and rows, where your changes stay.</p>
+<ul>
+  <li><strong>Open in SSMS</strong>, or <strong>Copy connection string</strong> for your own program.</li>
+  <li><strong>Run the new migrations</strong> on your rows as they are. Each runs whole or not at all, and the first that fails stops with SQL Server's message.</li>
+  <li><strong>Reset…</strong> gives it the scripts as they are now and fresh rows. What you changed in it is lost.</li>
+</ul>
+<p>Crux touches it only when you press one of these. No check, test or AI tool runs in it. In Docker it has a login of its own that opens nothing else.</p>
+
+<h2 id="access">Your own login to the real database</h2>
+<p>Nobody shares a login. The setup says which server a database runs on, and you sign in as yourself. Crux needs the <strong>structure</strong> only: names, types, keys, indexes and code. Never rows.</p>
+<p><strong>For whoever looks after the database:</strong> connect to it in Crux, and choose <strong>Give your team access…</strong> in its ⋯ menu. Crux writes a script for a Microsoft Entra group, a Windows group, a SQL login each, or PostgreSQL roles. You read it and run it. Crux has no button that does.</p>
+<table>
+<tr><th>Right</th><th>What it shows</th><th>In the script</th></tr>
+<tr><td><code>VIEW DEFINITION</code></td><td>The structure and the code</td><td>Always. It is all Crux needs</td></tr>
+<tr><td><code>SELECT</code> on the history table</td><td>Which scripts ran, when, and who ran them</td><td>Ticked. Without it Crux says it does not know what is deployed</td></tr>
+<tr><td><code>VIEW DATABASE STATE</code></td><td>How the database is used, and the text of real queries, which can have customers' data in them</td><td>Not ticked. You decide</td></tr>
+</table>
+<p>With a group, people are added and removed in your directory, and the script never changes. Another script undoes it all. After someone signs in, Crux asks the server what the login may do, and says so when it could read or change rows.</p>
+
+<h2 id="access-ended">When someone's access ends</h2>
+<p>Take the person out of the group, and the database stops them in every program. Crux says <strong>the database no longer accepts your login</strong> and stops using it at once, since repeating a refused login could lock the account. The scripts' history, the sandbox and My copy keep working. <strong>Delete what Crux kept…</strong> removes the saved login, sizes, usage, scores and, if ticked, the chats.</p>
+<p>A connection that is open lasts until it closes, and a Microsoft Entra sign-in can last about an hour. Crux cannot delete anything on a computer where nobody opens it.</p>
+
+<h2 id="changes">When the setup changes</h2>
+<p>Crux looks when it starts and on <strong>Sync</strong>. Only merged changes count.</p>
+<table>
+<tr><th>What changed</th><th>What happens</th></tr>
+<tr><td>A name, the sample data rules, the database's version</td><td>Applies by itself, and Crux says so</td></tr>
+<tr><td>A server, database name, way to sign in, repository, folder or branch</td><td>Waits for you, with the old and the new side by side. A login saved for the old server is deleted, never sent to the new one</td></tr>
+<tr><td>A new database</td><td>Offered: <strong>Add it</strong> or <strong>Not now</strong></td></tr>
+<tr><td>A database taken out</td><td>Said. It stays in your Crux</td></tr>
+</table>
+
+<h2 id="safety">If someone tampers with the file</h2>
+<p>Crux treats the setup as text anyone may have changed. It never connects because of it, takes only GitHub and Azure DevOps repositories and folders inside them, refuses servers that are pipes or file shares, and has no place in it for SQL, passwords or keys. More than 5 million rows, or about 2 GB, is made only after you say yes. AI tools cannot open, accept or change a setup.</p>
+</article></div>
+<script src="../assets/site.js?v=17"></script>
+</body></html>
