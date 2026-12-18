@@ -1,5 +1,123 @@
 # What's new in Crux
 
+## 0.19.0 — 18 December 2026
+
+**Crux for a team, and a page for every table.** One person shares a setup, and everyone gets the same databases and the same made-up rows. A database is also easier to find your way around: each table has a page, Ctrl+K finds anything, and the home page is grouped by what you came to do. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.19.0)
+
+#### Crux for a team
+- **Share a setup.** In a database's â‹¯ menu, **Share with your teamâ€¦** writes `crux-team.json` on a branch of its own. You see every line before anything is written, and nothing is pushed. It holds no logins, passwords or keys.
+- **Join a team.** **+ â†’ Join a team**, paste the repository's link, and Crux shows what's in the setup before it adds anything. It never connects to a server because of the file. A changed server or repository waits for your click, with the old and new side by side.
+- **The same made-up rows for everyone.** The same scripts and setup now give the same rows on every computer, down to which id each customer has. The sandbox shows a short **data code**: the same code means the same rows.
+- **My copy.** This is a database beside the sandbox where your changes stay. New migrations run on your rows as they are, and **Reset** puts it back. Open it in SSMS or copy its connection string for your app.
+- **Your own login.** **Give your team access** writes the script a DBA runs. It lets a group or a person see the structure and no rows. A login that can't read the migration history table now works, and Crux says what it can't know.
+- **When access ends.** When the server turns a login down, Crux stops using that login until you ask it to try again, so it can't lock an account. **Delete what Crux kept** removes what it kept for that database.
+
+The guide is [Crux for a team](https://zeusxxiv.github.io/crux-downloads/docs/teams.html). PostgreSQL databases can be shared, but they have no sandbox or My copy yet. The access scripts haven't been tried on a real Entra or Windows group yet.
+
+#### Change stories
+- Ask "explain visually what changed in Organization from January to July", or type `/story Organization 2026-01..2026-07`. Crux shows every migration in that range that changed the table. After each step the table is drawn as it was, with each change marked.
+- **Ranges:** the range can be dates, a pull request, two releases, a range of commits, a ticket named in commit messages, or a branch or pull request not merged yet. With a database connected, it can also be what reached production or what hasn't.
+- **What it follows:** one column, up to 8 tables, or the whole database. It can also show only removals, renames or links.
+- **Step through it** with Play or the arrow keys, or see it all at once. **Open in Visual history** marks the same steps on the timeline, and **Copy** gives Markdown for a pull request. AI tools can ask for it too (`show_changes`).
+
+#### Finding your way around
+- **A page for each table, view and procedure.** It shows size and growth, and each column with the script that added it. It also has keys, indexes, links, the table's change story and what uses it. Branches not merged yet that change the table are listed. With a database connected, it says whether that database matches the migrations. Table names in answers open these pages.
+- **Ctrl+K (âŒ˜K) searches everything.** That covers tables, views, procedures and columns, under their current or former names, or by the first letters of their words (`orgapi` finds `OrganizationApiKey`). Reports, pages, chats and settings are in it too. Only names are searched.
+- **The home page is grouped by goal:** Understand a table, Check a change, and Get ready for a release. A closed **More** group holds the rest. Features still in preview carry their own Preview label.
+- **The same buttons on every result.** Answers, diagrams, change stories, Playground rows and table pages end with Copy, Save as a file, Ask about this, Open the table and Open in Visual history, where each applies. Playground rows save as CSV.
+- **Working on.** Sandbox builds, rehearsals, simulations, database tests and other long jobs keep going when you leave their page. A line at the bottom of the sidebar shows each one, with progress and **Stop**. A note tells you when one ends.
+- **Playground:** a query that returns more than one result shows each one on its own tab.
+
+#### Fixed
+- **Open in SSMS** uses the switches SSMS 21 and later accept.
+
+From 1 January 2027 Crux needs a serial key. One team key covers the team. Each person enters it under **Settings â†’ About**, or IT sets `CRUX_LICENSE`.
+
+## 0.18.0 — 16 December 2026
+
+**Crux can now open the pull request too.** It writes the migration, checks it, and then puts it on a branch with a description of what it found. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.18.0)
+
+- **Ready for a pull request.** When a script in the chat passes Crux's checks, an offer appears under the answer. After a plan it appears once, for all the scripts. You can also ask: "open a pull request for this". Every save dialog has **Open a pull requestâ€¦** too: the chat, Plan mode, the schema designer, the playground and `/describe`. It works with GitHub and Azure DevOps.
+- **You always press the button.** First you see the branch, the files, any other commits that would go along, and the title and description, which you can change. Nothing is committed or pushed before that, and the model can't do it. Crux never merges or force-pushes.
+- **It fits how you work.** On main it starts a new branch. On your own branch it commits beside your code. If the branch already has an open pull request, the script is added to it and described there, below what the description says now. Other work in your folder stays as it was.
+- **The description is written from what Crux checked**, without a model: what changes, the problems found, whether it ran in the sandbox, and what uses the tables. Row counts and other facts from a connected database are left out unless you tick them.
+- **Crux is named as co-author** of the commits it makes. To leave it out, say so when you ask.
+- **Fixed: signing in to GitHub from Crux gives read access only**, so "Start using migrations" and new databases could not open their pull request with it. Crux now pushes with the GitHub CLI's login or git's own sign-in, and shows GitHub's page for the last step when it can't open the pull request itself.
+
+For now it takes new scripts only, and sets no reviewers, labels or drafts.
+
+From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings â†’ About**.
+
+## 0.17.0 — 16 December 2026
+
+**Crux can now design a whole new database from a description**, and it asks you when it isn't sure instead of guessing. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.17.0)
+
+- **Start a new database (preview).** Press **+** beside Databases, choose **Start a new one** and say what it is for, paste a DBML or Mermaid diagram, or both. Crux designs the tables, builds them in a sandbox from real scripts and compares the result with the design. It then saves the scripts as plain SQL, Flyway, DbUp or Liquibase. Every table and column says whether it came from you or from Crux, and `DESIGN.md` keeps the reasons. SQL Server only.
+- **Big designs can stop and carry on.** Crux designs a few tables at a time and saves each step. It waits when the model is busy, pauses when your allowance runs out, and continues from there, also after Crux is closed or with another model. It never changes model by itself.
+- **Read the design before you use it.** A design that builds can still be wrong, and small local models make more mistakes.
+- **Crux asks when it isn't sure.** When something only you can decide would change what it writes, you get up to three questions with answers to pick from, one at a time. **Use your best guess** leaves them to Crux, which then says what it assumed. It works in chat, Plan mode, reports, the schema designer, sample data and simulations, and in the terminal. Crux never asks in CI.
+- **Schema designer:** you can now add check rules to a table, and change or remove the ones you added.
+- **Local models:** when the copy Ollama has loaded goes bad and repeats itself, Crux loads it again and asks once more.
+
+From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings â†’ About**.
+
+## 0.16.0 — 15 December 2026
+
+**Crux now says when a change gives different results**, shows each step while it works, and is easier to start with. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.16.0)
+
+- **Results check (preview).** A migration can run cleanly and still make a view or procedure give wrong answers. Crux now runs the views and read-only procedures a change reaches on the same rows, before the change and after it, and warns when one the change doesn't edit gives different results. It needs no tests written. It runs wherever your pull request checks already use a sandbox, for SQL Server, and is only ever a warning. Turn it off with `crux check --compare off`.
+- **See what Crux is doing.** Chat and reports tick off each step, with its time and a live count on long ones. Building a sandbox, making sample data, rehearsals and simulations list every stage from the start. Claude sees the count too while its sandbox is first built.
+- **The `crux` command on Windows.** Setup adds it to your terminal, unless you untick **Terminal**. If you update from the title bar, your terminal is left as it is: run Setup again, with **Terminal** ticked, to add it.
+- **Reports work without a model again.** Asking for a report such as `/explain` from the app was refused until you had set up a model.
+- **More migration folders are found**, such as DbUp's `Script0001_Name.sql`. When a pull request changes no migrations, the check now says which folder it reads.
+- **Fixed:** the count of database tests stayed at the first one during `/tests`, and a question asked while a repository was still loading disappeared from the screen.
+
+From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings â†’ About**.
+
+## 0.15.0 — 15 December 2026
+
+**Crux now connects to a LocalDB that the Claude app started**, and can check your C# for calls a migration breaks. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.15.0)
+
+- **LocalDB with the Claude app.** When Claude had started LocalDB, Crux's own window saw it as stopped, tried to start it again, and failed after more than a minute with "did not start because its last SQL Server process is still running". Crux now connects to the LocalDB that is already running. If LocalDB really does not answer, the message is shorter and says what to do.
+- **Set up a sandbox** is wider and about half as tall, so it fits without scrolling on most screens.
+- **Application code check (preview, off by default).** A migration can be fine for the database and still break the application, for example C# that still sends `@PushToken` to a procedure that no longer takes it. With the check on, Crux names the C# file and line of each call a change breaks. It reads your repository's C# on your computer, for SQL Server databases, and nothing is built or run. Turn it on under **Settings â†’ Databases**, for each database, or with `crux check --app-code`.
+- **Third-party notices** now list the C# parser and the Microsoft sign-in libraries that come with Crux.
+
+From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings â†’ About**.
+
+## 0.14.0 — 15 December 2026
+
+**From 1 January 2027 Crux needs a serial key.** Until then it works without one. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.14.0)
+
+- **Entering your key.** Crux says in a corner from when a key is needed, and you can enter yours now under **Settings â†’ About**. From 1 January 2027, Crux opens on a page that asks for it. The key is checked on your computer: Crux sends it nowhere and needs no internet connection for it.
+- **No key yet?** Ask whoever set Crux up for your team, or write to the address on that page.
+- **In CI.** Add the key as a secret named `CRUX_LICENSE` and pass it to Crux. Until 1 January 2027, checks without a key show a warning on the run; from that day they stop with exit code 3. Pull requests from forks get no secrets from GitHub, so their checks stop too.
+- **On the command line.** `crux license` shows the key's state, `crux license set <key>` saves one, and `crux license remove` removes it.
+- **When a key runs out.** Crux says so from 30 days before, and keeps working for 14 days after.
+
+## 0.13.0 — 14 December 2026
+
+Crux now works with Azure DevOps: it reads Azure Repos pull requests, their discussion and linked work items, checks pull requests before they are merged, and comments on them from Azure Pipelines. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.13.0)
+
+- **Azure Repos (preview).** Crux recognises a repository in Azure Repos and reads it as it reads GitHub ones: the pull request behind each change, its description and discussion, review comments, and the **work items** linked to it, cited like GitHub's linked issues. Paste an Azure Repos link in **Add a database** to clone one; **Sign in to Azure DevOps** uses your Microsoft account through Git Credential Manager, and later sign-ins need no window.
+- **Check Azure DevOps pull requests.** `crux check --pr 42` checks a pull request as Azure DevOps would merge it. With `--comment`, Crux posts the report on the pull request as one thread, updated on each run and closed when the check passes, and sets `crux/migrations`, `crux/readiness` and `crux/tests` statuses that a branch policy can require.
+- **Azure Pipelines.** In a pipeline run, Crux finds the pull request and its target branch by itself, shows findings as the run's warnings and errors at their file and line, and adds the report as a tab of the run. A ready-made template that also runs the scripts in a throwaway SQL Server is in [ZEUSXXIV/crux-action](https://github.com/ZEUSXXIV/crux-action/tree/main/azure-pipelines).
+- **Claude on Azure DevOps.** The Claude Code plugin's tools read Azure pull requests and work items, and `check_branch` checks one by its number.
+- **Fixes:** opening a commit or pull request in the app's side panel showed an empty panel; it shows them again. The warning for an edited EF Core migration no longer mentions Flyway.
+
+## 0.12.0 — 14 December 2026
+
+Crux now reads EF Core migrations, and stops Claude before it drops a column that something outside the repository still uses. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.12.0)
+
+- **EF Core migrations, read as the SQL they run.** Point Crux at a folder of EF Core migrations (`<timestamp>_<Name>.cs`) and it reads each `Up()` as the SQL EF Core would run, on SQL Server or PostgreSQL. `__EFMigrationsHistory` is read as the history table. Everything works on EF Core projects: the reports, drift, `/deployed`, sandboxes, the pull-request check and the Claude Code plugin.
+  - Checked against EF Core itself: Crux writes the same SQL as EF Core 8's migrator on SQL Server and as Npgsql 8's on PostgreSQL. On Bitwarden's 172 PostgreSQL migrations, all 744 statements match.
+  - Line numbers point at the C# that makes each change, so findings and the commit behind a column are the migration's own.
+  - Embedded `.sql` and `.psql` scripts that a migration runs are found in the repository and read.
+  - Anything Crux can't read is reported as not read, never guessed. See [EF Core](https://zeusxxiv.github.io/crux-downloads/docs/ef-core.html).
+- **Stop before dropping what production uses and no code here sends.** When production's Query Store shows a query using a column, and no code in the repository names it, `plan_change` now starts with "Stop:", names the queries, and asks Claude to check with you who runs them. `try_migration` and the CI check name the query ids that would fail.
+- **`get_usage` keeps dropped columns,** marked "(dropped by the migrations)".
+- **Fixes:** drift no longer reports `CAST(1 AS bit)` and `CONVERT([bit],(1))` as different defaults, and no longer counts the history table among the tables compared. The missing-permission hint names the permission SQL Server refused.
+
 ## 0.11.2 — 13 December 2026
 
 Before Claude changes a table, Crux now hands it the code it will have to change, as that code is today. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.11.2)
