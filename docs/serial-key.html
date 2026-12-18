@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Serial key · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=17"></head>
+<title>Serial key · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=18"></head>
 <body data-root=".." data-page="docs-serial-key">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Get started</div>
 <h1>Serial key</h1>
-<p class="intro">Crux is free until the end of 2026. <strong>From 1 January 2027 it needs a serial key.</strong> Until then everything works without one, and Crux says in a corner from when a key is needed. You can enter yours before that.</p>
+<p class="intro">Crux is free until the end of March 2027. <strong>From 1 April 2027 it needs a serial key.</strong> Until then everything works without one, and Crux says in a corner from when a key is needed. You can enter yours before that.</p>
 <div class="callout safe"><b>Checked on your computer.</b> Crux sends the key nowhere and needs no internet connection to check it. There is no account and no password.</div>
 <p><strong>No key yet?</strong> Ask whoever set Crux up for your team, or write to the address Crux shows where it asks for the key.</p>
 
 <h2>Enter your key</h2>
 <ul>
-  <li><strong>In the app:</strong> <strong>Settings → About → Enter a key</strong>. From 1 January 2027, Crux opens on a page that asks for it.</li>
+  <li><strong>In the app:</strong> <strong>Settings → About → Enter a key</strong>. From 1 April 2027, Crux opens on a page that asks for it.</li>
   <li><strong>On the command line:</strong> <code>crux license set CRUX-XXXXX-…</code>, or <code>crux license set -</code> to read it from the input.</li>
   <li><strong>For a team:</strong> everyone enters the same key, once. It is never in <a href="teams.html">the team's shared setup</a>, which is a file in a repository.</li>
   <li><strong>On many computers, or in CI:</strong> set the <code>CRUX_LICENSE</code> environment variable.</li>
@@ -19,7 +19,7 @@
 <p>A key is about 150 characters and starts with <code>CRUX-</code>. Paste all of it: spaces, line breaks and capitals don't matter. Crux keeps it on the computer, in <code>license.key</code> in its data folder. <code>crux license</code> shows who it is for and until when, and <code>crux license remove</code> forgets it.</p>
 
 <h2 id="ci">In CI</h2>
-<p>Until 1 January 2027 a check without a key runs as before and shows a warning. From that day it stops with exit code 3.</p>
+<p>Until 1 April 2027 a check without a key runs as before and shows a warning. From that day it stops with exit code 3.</p>
 <h3>GitHub Actions</h3>
 <p>Add the key as a repository or organization secret named <code>CRUX_LICENSE</code> (Settings, Secrets and variables, Actions), then pass it to the action or the drift check:</p>
 <pre>- uses: ZEUSXXIV/crux-action@v1
@@ -31,7 +31,7 @@
     uses: ZEUSXXIV/crux-action/.github/workflows/check.yml@v1
     secrets:
       CRUX_LICENSE: ${{ secrets.CRUX_LICENSE }}</pre>
-<p>GitHub gives no secrets to pull requests from forks, so from 1 January 2027 their checks stop. Dependabot has secrets of its own: add the key there too.</p>
+<p>GitHub gives no secrets to pull requests from forks, so from 1 April 2027 their checks stop. Dependabot has secrets of its own: add the key there too.</p>
 <h3>Azure Pipelines</h3>
 <ol class="steps">
   <li>Open the pipeline and choose <strong>Edit</strong>, <strong>Variables</strong>, <strong>New variable</strong>. If there is no Variables button, pick a branch that has the pipeline's file.</li>
@@ -51,7 +51,7 @@
 <h2>When a key runs out</h2>
 <p>Crux says so from 30 days before. After the last day it keeps working for 14 more days and says on which day it stops. Then it needs a new key.</p>
 
-<h2>Without a key, from 1 January 2027</h2>
+<h2>Without a key, from 1 April 2027</h2>
 <table>
 <tr><th>Where</th><th>What happens</th></tr>
 <tr><td>The app, <code>crux serve</code>, SSMS</td><td>Crux asks for a key; nothing else works until there is one</td></tr>
@@ -62,5 +62,5 @@
 <tr><td>Updates</td><td>Still offered</td></tr>
 </table>
 </article></div>
-<script src="../assets/site.js?v=17"></script>
+<script src="../assets/site.js?v=18"></script>
 </body></html>

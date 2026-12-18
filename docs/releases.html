@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=17"></head>
+<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=18"></head>
 <body data-root=".." data-page="docs-releases">
 <div class="docs"><article class="doc" data-toc="h2">
 <div class="crumbs">Docs / Get started</div>
@@ -8,8 +8,16 @@
 <p class="intro">What changed in each version of Crux, newest first. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs the latest; every installer is also on <a href="https://github.com/ZEUSXXIV/crux-downloads/releases">GitHub</a>.</p>
 <!-- Written by tools/release_notes.py from the release notes on GitHub; edit the notes there, not here. -->
 
+<section class="release" data-tag="v0.19.1" data-published="2026-12-18T18:09:50Z">
+<h2 id="v0-19-1">0.19.1<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-18">18 Dec 2026</time></span></h2>
+<p class="rel-lede"><strong>Crux stays free until the end of March 2027.</strong> It now needs a serial key from <strong>1 April 2027</strong>, not 1 January. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
+<ul><li><strong>Please update before 1 January.</strong> The date is built into each version, so 0.19.0 and earlier still ask for a key from 1 January 2027. This version and later ask from 1 April.</li><li><strong>CI:</strong> the GitHub Action and the Azure Pipelines template use the latest Crux unless you set <code>version:</code>, so they follow on their own. If you pinned a version, move it to 0.19.1.</li><li><strong>Claude Code plugin:</strong> on Windows it uses the Crux app, so update the app. On Linux and macOS, update the plugin to 0.19.1.</li><li><strong>Warnings without a key</strong> in CI checks and on the command line now start 30 days before, on 2 March 2027. The app still shows the date in a corner, as before.</li><li>A key you already have keeps working as before.</li></ul>
+<p>Nothing else has changed since <a href="#v0-19-0">0.19.0</a>.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.19.1">0.19.1 on GitHub, with its downloads</a></p>
+</section>
+
 <section class="release" data-tag="v0.19.0" data-published="2026-12-18T15:04:31Z">
-<h2 id="v0-19-0">0.19.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-18">18 Dec 2026</time></span></h2>
+<h2 id="v0-19-0">0.19.0<span class="pill rel-date"><time datetime="2026-12-18">18 Dec 2026</time></span></h2>
 <p class="rel-lede"><strong>Crux for a team, and a page for every table.</strong> One person shares a setup, and everyone gets the same databases and the same made-up rows. A database is also easier to find your way around: each table has a page, Ctrl+K finds anything, and the home page is grouped by what you came to do. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
 <h3 id="v0-19-0-crux-for-a-team">Crux for a team</h3>
 <ul><li><strong>Share a setup.</strong> In a database's ⋯ menu, <strong>Share with your team…</strong> writes <code>crux-team.json</code> on a branch of its own. You see every line before anything is written, and nothing is pushed. It holds no logins, passwords or keys.</li><li><strong>Join a team.</strong> <strong>+ → Join a team</strong>, paste the repository's link, and Crux shows what's in the setup before it adds anything. It never connects to a server because of the file. A changed server or repository waits for your click, with the old and new side by side.</li><li><strong>The same made-up rows for everyone.</strong> The same scripts and setup now give the same rows on every computer, down to which id each customer has. The sandbox shows a short <strong>data code</strong>: the same code means the same rows.</li><li><strong>My copy.</strong> This is a database beside the sandbox where your changes stay. New migrations run on your rows as they are, and <strong>Reset</strong> puts it back. Open it in SSMS or copy its connection string for your app.</li><li><strong>Your own login.</strong> <strong>Give your team access</strong> writes the script a DBA runs. It lets a group or a person see the structure and no rows. A login that can't read the migration history table now works, and Crux says what it can't know.</li><li><strong>When access ends.</strong> When the server turns a login down, Crux stops using that login until you ask it to try again, so it can't lock an account. <strong>Delete what Crux kept</strong> removes what it kept for that database.</li></ul>
@@ -424,5 +432,5 @@
 <p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.1.0">0.1.0 on GitHub, with its downloads</a></p>
 </section>
 </article></div>
-<script src="../assets/site.js?v=17"></script>
+<script src="../assets/site.js?v=18"></script>
 </body></html>
