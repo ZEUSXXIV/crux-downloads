@@ -1,5 +1,17 @@
 # What's new in Crux
 
+## 0.19.1 — 18 December 2026
+
+**Crux stays free until the end of March 2027.** It now needs a serial key from **1 April 2027**, not 1 January. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.19.1)
+
+- **Please update before 1 January.** The date is built into each version, so 0.19.0 and earlier still ask for a key from 1 January 2027. This version and later ask from 1 April.
+- **CI:** the GitHub Action and the Azure Pipelines template use the latest Crux unless you set `version:`, so they follow on their own. If you pinned a version, move it to 0.19.1.
+- **Claude Code plugin:** on Windows it uses the Crux app, so update the app. On Linux and macOS, update the plugin to 0.19.1.
+- **Warnings without a key** in CI checks and on the command line now start 30 days before, on 2 March 2027. The app still shows the date in a corner, as before.
+- A key you already have keeps working as before.
+
+Nothing else has changed since [0.19.0](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.19.0).
+
 ## 0.19.0 — 18 December 2026
 
 **Crux for a team, and a page for every table.** One person shares a setup, and everyone gets the same databases and the same made-up rows. A database is also easier to find your way around: each table has a page, Ctrl+K finds anything, and the home page is grouped by what you came to do. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.19.0)

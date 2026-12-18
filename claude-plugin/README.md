@@ -134,7 +134,7 @@ Without a sandbox, Claude still gets everything else, and `try_migration` still 
 
 ## Serial key
 
-From 1 January 2027 Crux needs a serial key. On Windows, the plugin uses the key entered in the Crux app (Settings →
+From 1 April 2027 Crux needs a serial key. On Windows, the plugin uses the key entered in the Crux app (Settings →
 About). On Linux and macOS, put it in Claude Code's settings:
 
 ```json
