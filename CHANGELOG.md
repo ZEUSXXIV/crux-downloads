@@ -1,5 +1,37 @@
 # What's new in Crux
 
+## 0.20.0 — 19 December 2026
+
+**Crux in Claude: diagrams, new databases and sample data.** Claude can now draw Crux's diagrams, design a whole new database through Crux, and fill a sandbox with made-up rows that agree across tables. It does this with your Claude plan, with no other AI involved. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.20.0)
+
+#### Diagrams in Claude
+- Claude can draw the app's diagrams: relationships, a table's timeline, activity, where a column came from, and change stories.
+- In Claude Desktop and VS Code they open in a view drawn by the app's own code. Clicking in the view asks Claude the next question, such as "draw that table" or "what would changing this affect". Elsewhere Claude gets the diagram as Mermaid to show.
+
+#### A new database from Claude
+- Ask "using Crux, create me a database for a small dental clinic". Claude designs every table, and Crux builds the design in the sandbox and says what to fix until nothing is left.
+- Crux then saves it as migration scripts, but only into a folder you name, and never into Crux's own data folder. `save_database` is the one Crux tool for Claude that writes files.
+
+#### Sample data from Claude
+- Ask Claude for sample, test or demo data ("about 2,000 patients, half the invoices paid"). Claude changes the rules Crux makes the rows by, never the rows themselves, so it uses little of your plan.
+- Crux checks every change before applying any of them, fills the sandbox, and shows a few rows of each changed table so Claude can judge them. Any rule can be put back.
+
+#### Rows that agree across tables
+- Four new rules reach the table a column points at:
+  - **after**: a payment comes 0 to 30 days after its invoice;
+  - **only**: invoices only for completed appointments;
+  - **total**: an invoice's total is the sum of its lines;
+  - **split**: payments add up to the invoice, or to part of it for part-paid ones.
+- After filling, Crux checks each one and says whether it held, in Claude's reply and on the Sample data page. The page can keep or put back each rule. The app's **In words** box understands them too.
+- In a trial, a 30,000-row dental clinic filled in about 2 seconds with no contradictions.
+- Sample rows made without these rules are the same as before, so a team's shared setup still makes the same rows.
+
+#### Fixed
+- A date that must be different in every row, such as an appointment's start time in a unique (dentist, start) index, is now spread over the last two years up to today. Before, every row was one second apart on 1 January 2015.
+- A DATE column that comes after another DATE column now goes by days.
+
+From 1 April 2027 Crux needs a serial key. One team key covers the team. Each person enters it under **Settings → About**, or IT sets `CRUX_LICENSE`.
+
 ## 0.19.1 — 18 December 2026
 
 **Crux stays free until the end of March 2027.** It now needs a serial key from **1 April 2027**, not 1 January. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.19.1)
@@ -17,8 +49,8 @@ Nothing else has changed since [0.19.0](https://github.com/ZEUSXXIV/crux-downloa
 **Crux for a team, and a page for every table.** One person shares a setup, and everyone gets the same databases and the same made-up rows. A database is also easier to find your way around: each table has a page, Ctrl+K finds anything, and the home page is grouped by what you came to do. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.19.0)
 
 #### Crux for a team
-- **Share a setup.** In a database's â‹¯ menu, **Share with your teamâ€¦** writes `crux-team.json` on a branch of its own. You see every line before anything is written, and nothing is pushed. It holds no logins, passwords or keys.
-- **Join a team.** **+ â†’ Join a team**, paste the repository's link, and Crux shows what's in the setup before it adds anything. It never connects to a server because of the file. A changed server or repository waits for your click, with the old and new side by side.
+- **Share a setup.** In a database's ⋯ menu, **Share with your team…** writes `crux-team.json` on a branch of its own. You see every line before anything is written, and nothing is pushed. It holds no logins, passwords or keys.
+- **Join a team.** **+ → Join a team**, paste the repository's link, and Crux shows what's in the setup before it adds anything. It never connects to a server because of the file. A changed server or repository waits for your click, with the old and new side by side.
 - **The same made-up rows for everyone.** The same scripts and setup now give the same rows on every computer, down to which id each customer has. The sandbox shows a short **data code**: the same code means the same rows.
 - **My copy.** This is a database beside the sandbox where your changes stay. New migrations run on your rows as they are, and **Reset** puts it back. Open it in SSMS or copy its connection string for your app.
 - **Your own login.** **Give your team access** writes the script a DBA runs. It lets a group or a person see the structure and no rows. A login that can't read the migration history table now works, and Crux says what it can't know.
@@ -34,7 +66,7 @@ The guide is [Crux for a team](https://zeusxxiv.github.io/crux-downloads/docs/te
 
 #### Finding your way around
 - **A page for each table, view and procedure.** It shows size and growth, and each column with the script that added it. It also has keys, indexes, links, the table's change story and what uses it. Branches not merged yet that change the table are listed. With a database connected, it says whether that database matches the migrations. Table names in answers open these pages.
-- **Ctrl+K (âŒ˜K) searches everything.** That covers tables, views, procedures and columns, under their current or former names, or by the first letters of their words (`orgapi` finds `OrganizationApiKey`). Reports, pages, chats and settings are in it too. Only names are searched.
+- **Ctrl+K (⌘K) searches everything.** That covers tables, views, procedures and columns, under their current or former names, or by the first letters of their words (`orgapi` finds `OrganizationApiKey`). Reports, pages, chats and settings are in it too. Only names are searched.
 - **The home page is grouped by goal:** Understand a table, Check a change, and Get ready for a release. A closed **More** group holds the rest. Features still in preview carry their own Preview label.
 - **The same buttons on every result.** Answers, diagrams, change stories, Playground rows and table pages end with Copy, Save as a file, Ask about this, Open the table and Open in Visual history, where each applies. Playground rows save as CSV.
 - **Working on.** Sandbox builds, rehearsals, simulations, database tests and other long jobs keep going when you leave their page. A line at the bottom of the sidebar shows each one, with progress and **Stop**. A note tells you when one ends.
@@ -43,13 +75,13 @@ The guide is [Crux for a team](https://zeusxxiv.github.io/crux-downloads/docs/te
 #### Fixed
 - **Open in SSMS** uses the switches SSMS 21 and later accept.
 
-From 1 January 2027 Crux needs a serial key. One team key covers the team. Each person enters it under **Settings â†’ About**, or IT sets `CRUX_LICENSE`.
+From 1 January 2027 Crux needs a serial key. One team key covers the team. Each person enters it under **Settings → About**, or IT sets `CRUX_LICENSE`.
 
 ## 0.18.0 — 16 December 2026
 
 **Crux can now open the pull request too.** It writes the migration, checks it, and then puts it on a branch with a description of what it found. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.18.0)
 
-- **Ready for a pull request.** When a script in the chat passes Crux's checks, an offer appears under the answer. After a plan it appears once, for all the scripts. You can also ask: "open a pull request for this". Every save dialog has **Open a pull requestâ€¦** too: the chat, Plan mode, the schema designer, the playground and `/describe`. It works with GitHub and Azure DevOps.
+- **Ready for a pull request.** When a script in the chat passes Crux's checks, an offer appears under the answer. After a plan it appears once, for all the scripts. You can also ask: "open a pull request for this". Every save dialog has **Open a pull request…** too: the chat, Plan mode, the schema designer, the playground and `/describe`. It works with GitHub and Azure DevOps.
 - **You always press the button.** First you see the branch, the files, any other commits that would go along, and the title and description, which you can change. Nothing is committed or pushed before that, and the model can't do it. Crux never merges or force-pushes.
 - **It fits how you work.** On main it starts a new branch. On your own branch it commits beside your code. If the branch already has an open pull request, the script is added to it and described there, below what the description says now. Other work in your folder stays as it was.
 - **The description is written from what Crux checked**, without a model: what changes, the problems found, whether it ran in the sandbox, and what uses the tables. Row counts and other facts from a connected database are left out unless you tick them.
@@ -58,7 +90,7 @@ From 1 January 2027 Crux needs a serial key. One team key covers the team. Each 
 
 For now it takes new scripts only, and sets no reviewers, labels or drafts.
 
-From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings â†’ About**.
+From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings → About**.
 
 ## 0.17.0 — 16 December 2026
 
@@ -71,7 +103,7 @@ From 1 January 2027 Crux needs a serial key. You can enter yours now under **Set
 - **Schema designer:** you can now add check rules to a table, and change or remove the ones you added.
 - **Local models:** when the copy Ollama has loaded goes bad and repeats itself, Crux loads it again and asks once more.
 
-From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings â†’ About**.
+From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings → About**.
 
 ## 0.16.0 — 15 December 2026
 
@@ -84,7 +116,7 @@ From 1 January 2027 Crux needs a serial key. You can enter yours now under **Set
 - **More migration folders are found**, such as DbUp's `Script0001_Name.sql`. When a pull request changes no migrations, the check now says which folder it reads.
 - **Fixed:** the count of database tests stayed at the first one during `/tests`, and a question asked while a repository was still loading disappeared from the screen.
 
-From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings â†’ About**.
+From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings → About**.
 
 ## 0.15.0 — 15 December 2026
 
@@ -92,16 +124,16 @@ From 1 January 2027 Crux needs a serial key. You can enter yours now under **Set
 
 - **LocalDB with the Claude app.** When Claude had started LocalDB, Crux's own window saw it as stopped, tried to start it again, and failed after more than a minute with "did not start because its last SQL Server process is still running". Crux now connects to the LocalDB that is already running. If LocalDB really does not answer, the message is shorter and says what to do.
 - **Set up a sandbox** is wider and about half as tall, so it fits without scrolling on most screens.
-- **Application code check (preview, off by default).** A migration can be fine for the database and still break the application, for example C# that still sends `@PushToken` to a procedure that no longer takes it. With the check on, Crux names the C# file and line of each call a change breaks. It reads your repository's C# on your computer, for SQL Server databases, and nothing is built or run. Turn it on under **Settings â†’ Databases**, for each database, or with `crux check --app-code`.
+- **Application code check (preview, off by default).** A migration can be fine for the database and still break the application, for example C# that still sends `@PushToken` to a procedure that no longer takes it. With the check on, Crux names the C# file and line of each call a change breaks. It reads your repository's C# on your computer, for SQL Server databases, and nothing is built or run. Turn it on under **Settings → Databases**, for each database, or with `crux check --app-code`.
 - **Third-party notices** now list the C# parser and the Microsoft sign-in libraries that come with Crux.
 
-From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings â†’ About**.
+From 1 January 2027 Crux needs a serial key. You can enter yours now under **Settings → About**.
 
 ## 0.14.0 — 15 December 2026
 
 **From 1 January 2027 Crux needs a serial key.** Until then it works without one. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.14.0)
 
-- **Entering your key.** Crux says in a corner from when a key is needed, and you can enter yours now under **Settings â†’ About**. From 1 January 2027, Crux opens on a page that asks for it. The key is checked on your computer: Crux sends it nowhere and needs no internet connection for it.
+- **Entering your key.** Crux says in a corner from when a key is needed, and you can enter yours now under **Settings → About**. From 1 January 2027, Crux opens on a page that asks for it. The key is checked on your computer: Crux sends it nowhere and needs no internet connection for it.
 - **No key yet?** Ask whoever set Crux up for your team, or write to the address on that page.
 - **In CI.** Add the key as a secret named `CRUX_LICENSE` and pass it to Crux. Until 1 January 2027, checks without a key show a warning on the run; from that day they stop with exit code 3. Pull requests from forks get no secrets from GitHub, so their checks stop too.
 - **On the command line.** `crux license` shows the key's state, `crux license set <key>` saves one, and `crux license remove` removes it.

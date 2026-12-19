@@ -1,7 +1,7 @@
 {
   "name": "crux",
-  "version": "0.19.1",
-  "description": "The database half of Claude's coding loop: before changing a database Claude asks Crux what depends on it and how production uses it, writes the migration in the repository's style, and Crux checks every script Claude edits and runs it in a sandbox before Claude finishes. Crux reads metadata only and writes nothing to the repository or a real database.",
+  "version": "0.20.0",
+  "description": "The database half of Claude's coding loop: before changing a database Claude asks Crux what depends on it and how production uses it, writes the migration in the repository's style, and Crux checks every script Claude edits and runs it in a sandbox before Claude finishes. Crux reads metadata only, never writes to a real database, and writes files only when asked to save a new database into a folder you name.",
   "author": {
     "name": "Crux"
   },
