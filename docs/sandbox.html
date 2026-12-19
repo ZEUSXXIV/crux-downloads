@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The sandbox · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=18"></head>
+<title>The sandbox · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=19"></head>
 <body data-root=".." data-page="docs-sandbox">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Sandbox</div>
@@ -60,5 +60,5 @@
 <h2>Plans at production size</h2>
 <p>With a database connected, Crux gives each sandbox table the real one's row and page counts (<code>UPDATE STATISTICS … WITH ROWCOUNT, PAGECOUNT</code>, inside the rolled-back run) and asks SQL Server for each statement's estimated plan (<code>SET SHOWPLAN_XML</code>, so nothing runs). <strong>Plan at production size</strong> then says what each statement reads and how ("Clustered Index Scan of PK_Cipher on dbo.Cipher, about 41,200,000 rows"), calls out scans of more than 100,000 rows, and says when a plan uses an index the script itself made, which answers "will my new index be used?".</p>
 </article></div>
-<script src="../assets/site.js?v=18"></script>
+<script src="../assets/site.js?v=19"></script>
 </body></html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security and privacy · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=18"></head>
+<title>Security and privacy · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=19"></head>
 <body data-root=".." data-page="docs-security">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Reference</div>
@@ -39,6 +39,8 @@
   <li>Connection strings, model keys and the GitHub sign-in are encrypted with Windows DPAPI for the current user. For Azure DevOps, Crux keeps no token at all: Git Credential Manager holds the sign-in, and Crux remembers only the organization's and account's names.</li>
   <li>The app's web server listens on <code>127.0.0.1</code> only, and refuses requests that don't come from its own page.</li>
   <li>The MCP and language servers talk only over the pipes of the program that started them. AI tools can use a database's connection (never rows) unless you turn that off per database.</li>
+  <li>No MCP tool writes files but <code>save_database</code>, which writes a new database's first scripts into a folder you name and commits them without pushing. It saves only a design built in the sandbox as it stands, and hosts that ask before tools that write ask you first.</li>
+  <li><code>sample_data</code> changes a database's sample data rules in Crux and fills its sandbox with rows Crux makes up. The AI tool writes rules, never rows. No files, and no real database.</li>
 </ul>
 
 <h2>Model providers</h2>
@@ -53,5 +55,5 @@
 <h2>Contact</h2>
 <p>Security questions and reports: <a href="https://github.com/ZEUSXXIV/crux-downloads/issues">open an issue</a>.</p>
 </article></div>
-<script src="../assets/site.js?v=18"></script>
+<script src="../assets/site.js?v=19"></script>
 </body></html>

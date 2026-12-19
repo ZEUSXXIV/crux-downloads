@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=18"></head>
+<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=19"></head>
 <body data-root=".." data-page="docs-releases">
 <div class="docs"><article class="doc" data-toc="h2">
 <div class="crumbs">Docs / Get started</div>
@@ -8,8 +8,26 @@
 <p class="intro">What changed in each version of Crux, newest first. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs the latest; every installer is also on <a href="https://github.com/ZEUSXXIV/crux-downloads/releases">GitHub</a>.</p>
 <!-- Written by tools/release_notes.py from the release notes on GitHub; edit the notes there, not here. -->
 
+<section class="release" data-tag="v0.20.0" data-published="2026-12-19T16:02:57Z">
+<h2 id="v0-20-0">0.20.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-19">19 Dec 2026</time></span></h2>
+<p class="rel-lede"><strong>Crux in Claude: diagrams, new databases and sample data.</strong> Claude can now draw Crux's diagrams, design a whole new database through Crux, and fill a sandbox with made-up rows that agree across tables. It does this with your Claude plan, with no other AI involved. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
+<h3 id="v0-20-0-diagrams-in-claude">Diagrams in Claude</h3>
+<ul><li>Claude can draw the app's diagrams: relationships, a table's timeline, activity, where a column came from, and change stories.</li><li>In Claude Desktop and VS Code they open in a view drawn by the app's own code. Clicking in the view asks Claude the next question, such as "draw that table" or "what would changing this affect". Elsewhere Claude gets the diagram as Mermaid to show.</li></ul>
+<h3 id="v0-20-0-a-new-database-from-claude">A new database from Claude</h3>
+<ul><li>Ask "using Crux, create me a database for a small dental clinic". Claude designs every table, and Crux builds the design in the sandbox and says what to fix until nothing is left.</li><li>Crux then saves it as migration scripts, but only into a folder you name, and never into Crux's own data folder. <code>save_database</code> is the one Crux tool for Claude that writes files.</li></ul>
+<h3 id="v0-20-0-sample-data-from-claude">Sample data from Claude</h3>
+<ul><li>Ask Claude for sample, test or demo data ("about 2,000 patients, half the invoices paid"). Claude changes the rules Crux makes the rows by, never the rows themselves, so it uses little of your plan.</li><li>Crux checks every change before applying any of them, fills the sandbox, and shows a few rows of each changed table so Claude can judge them. Any rule can be put back.</li></ul>
+<h3 id="v0-20-0-rows-that-agree-across-tables">Rows that agree across tables</h3>
+<ul><li>Four new rules reach the table a column points at:
+<ul><li><strong>after</strong>: a payment comes 0 to 30 days after its invoice;</li><li><strong>only</strong>: invoices only for completed appointments;</li><li><strong>total</strong>: an invoice's total is the sum of its lines;</li><li><strong>split</strong>: payments add up to the invoice, or to part of it for part-paid ones.</li></ul></li><li>After filling, Crux checks each one and says whether it held, in Claude's reply and on the Sample data page. The page can keep or put back each rule. The app's <strong>In words</strong> box understands them too.</li><li>In a trial, a 30,000-row dental clinic filled in about 2 seconds with no contradictions.</li><li>Sample rows made without these rules are the same as before, so a team's shared setup still makes the same rows.</li></ul>
+<h3 id="v0-20-0-fixed">Fixed</h3>
+<ul><li>A date that must be different in every row, such as an appointment's start time in a unique (dentist, start) index, is now spread over the last two years up to today. Before, every row was one second apart on 1 January 2015.</li><li>A DATE column that comes after another DATE column now goes by days.</li></ul>
+<p>From 1 April 2027 Crux needs a serial key. One team key covers the team. Each person enters it under <strong>Settings → About</strong>, or IT sets <code>CRUX_LICENSE</code>.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.20.0">0.20.0 on GitHub, with its downloads</a></p>
+</section>
+
 <section class="release" data-tag="v0.19.1" data-published="2026-12-18T18:09:50Z">
-<h2 id="v0-19-1">0.19.1<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-18">18 Dec 2026</time></span></h2>
+<h2 id="v0-19-1">0.19.1<span class="pill rel-date"><time datetime="2026-12-18">18 Dec 2026</time></span></h2>
 <p class="rel-lede"><strong>Crux stays free until the end of March 2027.</strong> It now needs a serial key from <strong>1 April 2027</strong>, not 1 January. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
 <ul><li><strong>Please update before 1 January.</strong> The date is built into each version, so 0.19.0 and earlier still ask for a key from 1 January 2027. This version and later ask from 1 April.</li><li><strong>CI:</strong> the GitHub Action and the Azure Pipelines template use the latest Crux unless you set <code>version:</code>, so they follow on their own. If you pinned a version, move it to 0.19.1.</li><li><strong>Claude Code plugin:</strong> on Windows it uses the Crux app, so update the app. On Linux and macOS, update the plugin to 0.19.1.</li><li><strong>Warnings without a key</strong> in CI checks and on the command line now start 30 days before, on 2 March 2027. The app still shows the date in a corner, as before.</li><li>A key you already have keeps working as before.</li></ul>
 <p>Nothing else has changed since <a href="#v0-19-0">0.19.0</a>.</p>
@@ -432,5 +450,5 @@
 <p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.1.0">0.1.0 on GitHub, with its downloads</a></p>
 </section>
 </article></div>
-<script src="../assets/site.js?v=18"></script>
+<script src="../assets/site.js?v=19"></script>
 </body></html>

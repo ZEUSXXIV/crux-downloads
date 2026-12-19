@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MCP for AI tools · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=18"></head>
+<title>MCP for AI tools · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=19"></head>
 <body data-root=".." data-page="docs-mcp">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / AI and tools</div>
@@ -33,6 +33,7 @@
 <tr><td><code>get_timeline</code></td><td>The history of a table or column, with commits and pull requests</td></tr>
 <tr><td><code>list_changes</code></td><td>Schema changes in a period, by a person, or to a table</td></tr>
 <tr><td><code>show_changes</code></td><td>Every change to a table or column over dates, releases, a pull request, a branch or a ticket, step by step</td></tr>
+<tr><td><code>draw_relationships</code>, <code>draw_timeline</code>, <code>draw_activity</code>, <code>draw_origin</code></td><td>Diagrams from the history: a table and what links to it, a timeline, a chart of changes, where something came from. Drawn in a view where the host shows them, otherwise given as Mermaid</td></tr>
 <tr><td><code>get_commit</code>, <code>get_pull_request</code></td><td>One commit or pull request in full</td></tr>
 <tr><td><code>compare_schema</code></td><td>The schema at two tags, branches, commits or dates</td></tr>
 <tr><td><code>find_impact</code></td><td>What depends on a table, column, view or procedure</td></tr>
@@ -42,6 +43,9 @@
 <tr><td><code>get_readiness</code></td><td>The SQL Readiness score</td></tr>
 <tr><td><code>run_report</code></td><td>The fixed reports: explain, column, changes, who, dropped, renames, unexplained, stale, activity, undocumented, er</td></tr>
 <tr><td><code>list_databases</code></td><td>The saved databases</td></tr>
+<tr><td><code>design_database</code></td><td>A whole new SQL Server database the AI tool designed: checked, put right as the app's creator does, built in the sandbox, read back and given SQL Readiness suggestions. Offered with no database saved too</td></tr>
+<tr><td><code>sample_data</code></td><td>Made-up rows for a SQL Server database's sandbox: the AI tool changes the rules each column's values come from, never the rows; Crux checks them all, fills the sandbox, checks the rules that reach across tables and shows a few rows. No files, no real database</td></tr>
+<tr><td><code>save_database</code></td><td>Saves a design built cleanly: its scripts and DESIGN.md, into a folder the user names, committed (on a new branch <code>crux/new-database</code> in an existing repository) and never pushed. The only tool that writes</td></tr>
 </table>
 <p>Every result cites its sources by id, such as <code>[P3]</code> or <code>[M12]</code>, and ends with a link for each. <strong>Prompts</strong> (one per report, plus <code>explain</code>, <code>column</code>, <code>impact</code>, <code>check</code> and <code>before-migration</code>) appear as slash commands in Claude Code (<code>/mcp__crux__explain</code>). <strong>Resources</strong>: <code>crux://&lt;database&gt;/tables</code> and <code>crux://&lt;database&gt;/table/&lt;name&gt;</code>, for attaching with <code>@</code>.</p>
 
@@ -58,5 +62,5 @@
 <p>Names, migration text, commit messages and pull request discussion, and with a running database, sizes, read and write counts and quiet hours. Query text and plans never leave Crux; connection strings are never shown. Turn a database's switch off in <strong>Use Crux in AI tools</strong>, or start with <code>--no-connection</code>, to keep it out.</p>
 <pre>crux mcp [--database &lt;name&gt;] [--repo &lt;path&gt; [--migrations &lt;dir&gt;] [--connection &lt;string&gt;]] [--sandbox &lt;string&gt;|off] [--no-connection] [--no-github]</pre>
 </article></div>
-<script src="../assets/site.js?v=18"></script>
+<script src="../assets/site.js?v=19"></script>
 </body></html>

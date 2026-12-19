@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crux for Claude · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=18"></head>
+<title>Crux for Claude · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=19"></head>
 <body data-root=".." data-page="docs-claude">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / AI and tools</div>
 <h1>Crux for Claude</h1>
 <p class="intro">Claude writes application code and migrations well. What it can't see is the database itself: production is out of reach, the history is hundreds of scripts, and the team's habits are written down nowhere. Crux already knows them. With Crux, Claude asks before it writes, writes the migration the way your developers would, and has each script tried in the sandbox before it says it's done.</p>
-<div class="callout safe"><b>Crux writes no code.</b> It never changes the repository or a real database, reads metadata only, never rows, and needs no model key: Claude's own model writes; Crux gives it facts with sources.</div>
+<div class="callout safe"><b>Crux writes no code.</b> It never changes a real database, writes files only when it saves a new database you asked Claude for, into a folder you name, reads metadata only, never rows, and needs no model key: Claude's own model writes; Crux gives it facts with sources.</div>
 
 <h2>What it looks like</h2>
 <pre data-nocopy>&gt; drop Device.PushToken, the app no longer uses it
@@ -56,11 +56,34 @@ claude plugin install crux@crux</pre>
 </ul>
 
 <h2>Views in Claude Desktop and VS Code</h2>
-<p>In hosts that show MCP Apps, two tools come with a view inside the conversation:</p>
+<p>In hosts that show MCP Apps, these tools come with a view inside the conversation:</p>
 <ul>
   <li><strong>Before a change</strong> (<code>plan_change</code>): each object's size, what reads and writes it, quiet hours as bars, its risks, its keys and unread columns.</li>
   <li><strong>Trying the migrations</strong> (<code>try_migration</code>): the verdict, each problem with its file and line and an <strong>Ask Claude to fix</strong> button, what the sandbox changed, code that no longer compiles, rehearsal times, and <strong>Run again</strong>.</li>
+  <li><strong>Diagrams</strong> (<code>draw_relationships</code>, <code>draw_timeline</code>, <code>draw_activity</code>, <code>draw_origin</code>, <code>show_changes</code>): the same pictures as in the Crux app, drawn from the history: a table and what links to it, a timeline, a chart of changes, where something came from, and a change story to step through. Clicking a table, procedure, commit or pull request asks Claude about it.</li>
 </ul>
+<p>Where views aren't shown, as in Claude Code's terminal, a diagram comes as Mermaid text for Claude to show you. Sketches Claude makes up itself aren't Crux's: Claude draws those on its own.</p>
+
+<h2>A new database from a description</h2>
+<p>Ask Claude for a whole database ("using Crux, create me a database for a vet practice: …"). Claude designs the tables in a minute or two, on your Claude plan; Crux checks them, builds them and saves them.</p>
+<ol>
+  <li><strong>Claude sends the design</strong> with <code>design_database</code>: tables, columns, keys, links, indexes, rules and defaults, with a reason for each. A big database goes in parts.</li>
+  <li><strong>Crux checks it</strong>: what must be fixed, and what it put right itself, such as an index for each foreign key.</li>
+  <li><strong>Crux builds it in the sandbox</strong>, reads it back, compares it with the design and runs SQL Readiness on it. In Claude Desktop the new database is drawn in the diagram view.</li>
+  <li><strong>Claude fixes what was reported</strong>, sending only the tables that change, until nothing is left to fix.</li>
+  <li><strong>Claude asks you for a folder</strong> and calls <code>save_database</code>: the scripts (plain SQL, Flyway, DbUp or Liquibase) and DESIGN.md, committed, on a new branch <code>crux/new-database</code> in an existing repository, never pushed. The database then joins Crux's list.</li>
+</ol>
+<p><code>save_database</code> is the one Crux tool for Claude that writes files. It saves only a design built in the sandbox exactly as it stands, and refuses Crux's own data folder.</p>
+
+<h2>Sample data</h2>
+<p>Ask Claude for sample, test or demo data ("fill it with realistic data, about 2,000 patients, and half the invoices paid"). Claude changes the rules Crux makes the rows by, and never writes rows: a few lines of rules instead of thousands of INSERTs, so it uses little of your plan.</p>
+<ol>
+  <li>Claude calls <code>sample_data</code> and sees each table, what each column gets now, its limits, and the kinds of rule.</li>
+  <li>Claude sends changes. Crux checks them all and applies none unless every one fits.</li>
+  <li>Crux fills the sandbox and replies with each change as was → becomes, the rows made, and a few rows of each changed table.</li>
+</ol>
+<p>Changes apply straight away, and any rule can be put back. The rows go into the same sandbox as the app's Sample data page, so you see them there and in SSMS. They never reach a real database.</p>
+<p>Rules can reach the table a column points at, so the tables agree: <code>after</code> (a payment comes after its invoice), <code>only</code> (invoices only for completed visits), <code>total</code> (an invoice totals its lines) and <code>split</code> (payments add up to the invoice, or to part of it). After filling, Crux checks each one and says whether it held.</p>
 
 <h2>The sandbox</h2>
 <ul>
@@ -74,5 +97,5 @@ claude plugin install crux@crux</pre>
 <h2>Production facts without production</h2>
 <p>If the repository has a committed <code>crux-production.json</code> (see <a href="ci.html#production-snapshot">snapshots</a>), Crux uses it for sizes, usage, quiet hours and rehearsals. These are the same facts CI uses, and nobody needs a way into production.</p>
 </article></div>
-<script src="../assets/site.js?v=18"></script>
+<script src="../assets/site.js?v=19"></script>
 </body></html>
