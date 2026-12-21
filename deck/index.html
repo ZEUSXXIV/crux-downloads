@@ -1,131 +1,491 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Crux — the deck</title>
-    <script>
-      // Retitle the audience tab so the two tabs are distinguishable in the
-      // browser tab strip and in Meet's "Share a tab" picker.
-      if (new URLSearchParams(location.search).get("mode") === "audience") {
-        document.title = "Crux — Audience";
-      }
-    </script>
-    <style>
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body { height: 100%; background: #0a0a0a; overflow: hidden; }
-      hyperframes-slideshow { display: block; position: relative; width: 100vw; height: 100vh; }
-      hyperframes-player { position: absolute; inset: 0; }
-    </style>
-    <script src="player.js"></script>
-    <script src="slideshow.js"></script>
-  </head>
-  <body>
-    <hyperframes-slideshow tabindex="0" sound>
-      <hyperframes-player interactive src="composition/index.html"></hyperframes-player>
-      <script type="application/hyperframes-slideshow+json">
-{
-  "slides": [
-    {"sceneId": "s-title", "notes": "Crux. One sentence: it tells you why every table and column in your database exists, from your own history, with sources. It is a desktop app, lives inside SSMS and AI tools, reads PostgreSQL as well as SQL Server, and can run scripts for real in a sandbox. Then: the problem, what Crux does and where, each feature in turn, proof, what it costs to run, and three slides on how it is built."},
-    {"sceneId": "s-problem", "fragments": [8.5, 10.5], "notes": "Start with the first three questions. Ask the room: if you had to find out today why a column exists and which PR added it, how long would it take? (click) Then the operational ones: does production still match the migrations, which scripts reached which database, and will this migration actually run, and what does it break. These come up every week in teams that run SQL Server or PostgreSQL with Flyway, DbUp or their own runner."},
-    {"sceneId": "s-scale", "notes": "Make it concrete with a real, public codebase: bitwarden/server. 560 migration scripts. 71 tables and 772 columns described by them, and not one has a description. That is normal, not a criticism. The reasons exist, but they are spread across scripts, git history, pull request discussions and the heads of people who may have left."},
-    {"sceneId": "s-solution", "notes": "Crux reads the repository's migration history: the scripts, the git commits that wrote them, and the GitHub pull requests behind those commits. Ask a question and it follows the chain from migration to commit to pull request, and answers with each source cited. If no reason was recorded, it says so. It only reads your databases; the one place it ever writes is a sandbox database of its own, which it builds from the migrations. It runs on your machine."},
-    {"sceneId": "s-surfaces", "notes": "Crux meets people where they already work. A Windows desktop app with chat, reports and a side panel, which installs per user and now updates itself from inside. Inside SQL Server Management Studio 22, where DBAs live. As an MCP server, so Claude Code, Claude Desktop, VS Code and Cursor can ask it before they change a schema. And on the command line and in CI, where crux check reviews a pull request's migrations. All of it reads SQL Server and PostgreSQL, and the common migration layouts."},
-    {"sceneId": "s-capabilities", "notes": "Chat, plus 19 ready-made reports where code, not the model, gathers the facts, so they come out the same every time. Impact before a change, drift between a live database and its migrations, the pull request check, usage from index statistics and Query Store with the quietest hours, and describe, which drafts missing column descriptions as a migration for review. Any branch can be read straight from git without checking it out."},
-    {"sceneId": "s-evidence", "notes": "This is real output on bitwarden. Left: impact for Device.PushToken: which procedures and views use it, directly and through others, each line citing the migration and commit that last defined it. Right: drift against a test copy where hand changes were made, each shown like a pull request diff. The model did not invent any of this; code built it from the history."},
-    {"sceneId": "s-ssms", "notes": "Inside SSMS 22. A quick look card on any table or column, from Object Explorer or Ctrl+K Ctrl+Q in a query: type, when it was made and changed with its pull request, size, and what uses it, in under a second with no model. History on hover over names in a query. Crux on the status bar, following the selection. And the one people like most: when a query fails because a column is not there, the status bar says Crux: why?, and the card explains it from the history, renamed to what and in which script, with Copy fixed query and Ask Crux to fix it. Check this script runs Crux's checks, and now the sandbox, before anything runs."},
-    {"sceneId": "s-sandbox", "notes": "New in 0.5. Crux used to check a script by reading it. Now it can run it. It builds a database of its own from the migrations, on LocalDB or a development server, runs each script it checks there, and rolls it back. Bitwarden's 560 migrations build in about 12 seconds. Renaming one column, Organization.UseSso: reading the script finds 6 objects that use it; running it finds 31, mostly procedures reading it through a view, which would have failed at run time. And it is fenced: only its own marked database, scripts run as a database user with no login that SQL Server keeps off the server and out of other databases, anything reaching outside is refused up front, and every run is rolled back."},
-    {"sceneId": "s-checked", "notes": "New in 0.5.1. When the chat's model writes SQL, a query, a fix or a migration, Crux checks it before you see it. It looks for names your migrations don't have, runs it in the sandbox to catch errors SQL Server would give, and looks for code the change would break. Any problem goes back to the model with the real columns, for up to two rounds. What you see is the version that works, marked Corrected before it was shown. In the example the model guessed a column called Token; Device's column is PushToken."},
-    {"sceneId": "s-planmode", "notes": "New in 0.5.1. An Ask and Plan switch by the chat box. In Plan mode you describe a change and get a plan first: the steps, what each touches, the risk, and how to back out. A rename is done in steps, adding the new column, moving the code that reads the old one, then dropping it. Generate migrations writes one migration per step; they are checked and run together, in order, in the sandbox. Save all writes them into the repository with its own naming. The file names here are shortened for the slide."},
-    {"sceneId": "s-sizes", "notes": "New in 0.5.1. The sandbox is built from migrations, so its tables are empty, and SQL Server plans an empty table very differently from a 40-million-row one. With a database connected, Crux takes the real tables' row counts, only the counts, never the data, and gives them to the sandbox's tables inside the run that is rolled back. Then it asks SQL Server for its estimated plan, freshly compiled. It shows the plan only when it matters: a scan of 100,000 rows or more, 10,000 or more rows read, or a new index being used. The numbers are an example."},
-    {"sceneId": "s-proof", "notes": "Crux was not built against one friendly sample. bitwarden and four other public repositories that each keep migrations differently, and on the PostgreSQL side Documenso, Mattermost and Conductor, built from their migrations on PostgreSQL 17.7, where every table, column, type, index and key Crux works out matches the real database. On the drifted test database, drift finds exactly the twelve planted hand changes. The sandbox builds all 560 Bitwarden migrations from scratch with no failures. 587 automated tests, 20 of them against a real SQL Server, plus eval suites that measure pass rates rather than single runs."},
-    {"sceneId": "s-run", "notes": "Running it is cheap. Prices are Anthropic's list prices per million tokens. Assumption: a chat answer makes several lookups, about 5 to 20 thousand input tokens and about a thousand output tokens; 20 questions per developer per working day. On Opus 5.5 that is about 17 to 42 dollars per developer per month; Sonnet 5.5 halves it; Haiku 5.5 is around a dollar. Checked fixes add a round or two only when a script is wrong. Prompt caching makes repeated context much cheaper. The reports, the CI check and the sandbox need no model at all, and in development a local model or NVIDIA's free tier costs nothing."},
-    {"sceneId": "s-arch", "notes": "Three slides on how it is built. First the layers, left to right. Crux reads migration scripts and git locally, pull requests from GitHub's API, and, if you connect one, a live database, read-only. The engine parses the scripts with Microsoft's T-SQL parser or PostgreSQL's own, replays them into a history of every object over time, and builds evidence and checks on top: the reports, impact, drift, usage, the pull request check, and runs in the sandbox, Crux's own database and the only place it ever writes. The agent runs the model in a tool loop over that evidence, with checked fixes and Plan mode. The model is Claude, NVIDIA's hosted open models, or a local model through Ollama. Answers appear in the desktop app, SSMS, AI tools through MCP, and the command line and CI."},
-    {"sceneId": "s-flow", "notes": "Second, what happens to one question. You ask, anywhere. The agent decides which lookups it needs: the timeline, impact, usage, a search. Code, not the model, gathers the facts, and gives each one an id: M for a migration, C for a commit, P for a pull request. The model writes the answer and may cite only those ids, or say that no reason was recorded. If the answer has SQL in it, Crux checks it, and a problem goes back to the model with the real columns, up to two rounds. Then you get the answer with every claim linked. Reports and the CI check stop at step three: no model is involved, so they give the same result every time."},
-    {"sceneId": "s-parts", "notes": "Third, for a technical audience: the main parts and where they live in the code. Parsing with ScriptDom and PostgreSQL's parser, SchemaHistory replay, GitRepo and GitHubClient, LiveDatabase, Drift and ProductionSignals for live databases, the Sandbox files for building, guarding, running and planning, the agent with its checks and Plan mode, the Recipes and ChangeCheck, the desktop app with its updater, the SSMS extension and the MCP server, and AppStore with Secrets. About 27,500 lines of C#, 8,800 lines of tests and a 6,600-line web page."}
-  ]
-}
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crux: the deck</title>
+<meta name="description" content="What Crux does and how it works: the history behind every table and column, a sandbox for every change, Claude and GitHub Actions.">
+<link rel="icon" href="img/crux-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<style>
+*{margin:0}
+html,body{height:100%;background:#0f0e0d}
+.frame{--s:1;position:relative;width:calc(1920px*var(--s));height:calc(1080px*var(--s));overflow:hidden;display:none}
+.frame>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;isolation:isolate;transform:scale(var(--s));transform-origin:0 0}
+.frame p,.frame h1,.frame h2,.frame h3,.frame td{overflow-wrap:break-word;text-wrap:pretty}
+body.one{overflow:hidden;display:grid;place-items:center}
+body.one .frame.on{display:block}
+body.all .frame{display:block;margin:0 auto 10px}
+nav{position:fixed;right:20px;bottom:16px;display:flex;gap:4px;align-items:center;padding:5px;border-radius:10px;background:rgba(26,25,24,.88);color:#F4F2EC;font:14px/1 Inter,Arial,sans-serif;opacity:0;transition:opacity .25s}
+nav.awake,nav:hover,nav:has(:focus-visible){opacity:1}
+nav button{font:inherit;color:inherit;background:none;border:0;border-radius:7px;min-width:36px;height:32px;padding:0 10px;cursor:pointer}
+nav button:hover{background:#3a3835} nav button:focus-visible{outline:2px solid #E7A25B} nav button:disabled{opacity:.35;cursor:default}
+nav span{min-width:58px;text-align:center}
+body.all nav{display:none}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;background:none}body.one,body.all{display:block;overflow:visible}nav{display:none!important}.frame{--s:1!important;display:block!important;margin:0!important;break-after:page}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<style>
+section { padding:128px; background:#FAF9F5; color:#1F1E1D; font-family:'Inter', Arial, sans-serif; box-sizing:border-box }
+section.dark { background:#1A1918; color:#F4F2EC }
+h1, h2, h3 { font-family:'Space Grotesk', Arial, sans-serif; margin:0; font-weight:600 }
+h1 { font-size:200px; line-height:1; letter-spacing:-6px }
+h2 { font-size:56px; line-height:1.1; letter-spacing:-1px }
+h3 { font-size:28px; line-height:1.2 }
+p { margin:0; font-size:28px; line-height:1.4 }
+.head { position:absolute; left:128px; top:112px; width:1664px }
+.sub { font-size:28px; color:#57554F; margin-top:12px }
+.dark .sub { color:#B7B4AA }
+.mono { font-family:'JetBrains Mono', 'Courier New', monospace }
+.foot { position:absolute; left:128px; bottom:56px; width:1664px; font-size:24px; line-height:1.3; color:#6A675F }
+.dark .foot { color:#B7B4AA }
+/* Diagram boxes. Blue is what a team already has, amber is Crux, green is the sandbox, white is people and tools. */
+.box { position:absolute; box-sizing:border-box; padding:16px 20px; border:2px solid #CFCBBF; border-radius:14px; background:#FFFEFB; display:flex; flex-direction:column; justify-content:center; gap:6px }
+.box p { font-size:24px; line-height:1.3; color:#57554F }
+.mid { text-align:center; align-items:center }
+.box.blue { background:#E6EEF8; border-color:#1F4F8A }
+.box.amber { background:#FBE9D6; border-color:#B4621C }
+.box.green { background:#DFF1E6; border-color:#17643A }
+.box.red { background:#FBE4E1; border-color:#A1261D }
+.box.solid { background:#1F1E1D; border-color:#1F1E1D; color:#FAF9F5 }
+.box.solid p { color:#D8D5CB }
+.zone { position:absolute; box-sizing:border-box; border:2px dashed #CFCBBF; border-radius:20px; padding:16px 24px }
+.zone p { font-size:24px; font-weight:600; color:#6A675F }
+.lab { position:absolute; font-size:24px; line-height:1.25; color:#57554F }
+/* Cover */
+.cover-logo { position:absolute; left:1232px; top:260px; width:560px; height:560px }
+.cover-line { font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; line-height:1.15; width:1000px; margin-top:40px }
+.cover-sub { font-size:28px; color:#B7B4AA; width:940px; margin-top:32px }
+.amber-t { color:#E7A25B }
+
+/* Later slides */
+.big { font-family:'Space Grotesk', Arial, sans-serif; font-size:200px; line-height:1; font-weight:600; letter-spacing:0 }
+.num { font-family:'Space Grotesk', Arial, sans-serif; font-size:120px; line-height:1; font-weight:600; letter-spacing:-3px }
+.q { font-family:'Space Grotesk', Arial, sans-serif; font-size:36px; line-height:1.3; font-weight:400 }
+.box.solid .q { font-size:36px; color:#FAF9F5 }
+.row { position:absolute; left:128px; width:1664px; box-sizing:border-box; display:flex; gap:56px; align-items:center; border-top:2px solid #CFCBBF; padding-top:28px }
+.row .what { width:760px }
+.row .what h3 { font-size:36px }
+.row .what p { margin-top:10px; color:#57554F }
+.row .ex { flex:1; box-sizing:border-box; background:#1F1E1D; border-radius:14px; padding:24px 28px }
+.row .ex p { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:24px; line-height:1.45; color:#F4F2EC }
+.gut { position:absolute; left:128px; width:200px; font-size:24px; line-height:1.25; font-weight:600; color:#6A675F }
+.lane { position:absolute; left:128px; width:1664px; height:150px; box-sizing:border-box; border-radius:14px; background:#F1EEE5 }
+.lane p { position:absolute; left:24px; top:56px; width:170px; font-size:28px; font-weight:600; color:#1F1E1D }
+.lane.lg { background:#EAF6EE }
+.lane.la { background:#FDF3E7 }
+.box.step { padding:10px 12px }
+.box.step p { color:#1F1E1D; line-height:1.22 }
+.box.tight { padding:14px 16px }
+.ink, .box p.ink { color:#1F1E1D }
+.shot { position:absolute; border-radius:14px; border:2px solid #4A4843; object-fit:contain; box-sizing:border-box }
+.side { position:absolute; left:128px; top:240px; display:flex; flex-direction:column; gap:36px }
+.side h3 { font-size:36px; color:#E7A25B }
+.side p { margin-top:8px; color:#D8D5CB }
+table.t { position:absolute; left:128px; width:1664px; border-collapse:collapse; border:0 }
+.t th { font-size:24px; font-weight:600; color:#6A675F; text-align:left; border:0; border-bottom:2px solid #1F1E1D; padding:0 24px 14px 0 }
+.t td { font-size:28px; line-height:1.35; text-align:left; border:0; border-bottom:2px solid #E0DCD0; padding:21px 24px 21px 0; color:#57554F }
+.t.dense td { padding-top:18px; padding-bottom:18px }
+.t .k { font-weight:600; color:#1F1E1D }
+.t .v { font-weight:600; color:#97511A }
+.stat { position:absolute; width:780px }
+.stat .num { color:#E7A25B }
+.stat .what { margin-top:14px; font-size:36px; line-height:1.3; color:#D8D5CB }
+.nextstep { position:absolute; top:240px; width:512px; height:340px; box-sizing:border-box; background:#262624; border-radius:14px; padding:36px }
+.nextstep .n { font-family:'Space Grotesk', Arial, sans-serif; font-size:56px; line-height:1; font-weight:600; color:#E7A25B }
+.nextstep h3 { margin-top:24px; font-size:36px }
+.nextstep .what { margin-top:14px; color:#D8D5CB }
+</style>
+</head>
+<body class="one">
+<main>
+<div class="frame" data-n="1"><section id="cover" class="dark">
+<h1>Crux</h1>
+<p class="cover-line">Know why your database is the way it is. <span class="amber-t">Before you change it.</span></p>
+<p class="cover-sub">Crux explains every table and column from your own history, and runs each change in a real SQL Server before production sees it.</p>
+<img class="cover-logo" src="img/crux-logo.svg" alt="Crux logo">
+<p class="foot">For SQL Server and PostgreSQL teams · December 2026</p>
+</section>
+</div>
+<div class="frame" data-n="2"><section id="scattered">
+<div class="head"><h2>Nobody can say why the database is the way it is</h2></div>
+<div class="box blue" style="left:128px; top:250px; width:540px; height:140px"><h3>Migration scripts</h3><p>Hundreds of files, only clear in order</p></div>
+<div class="box blue" style="left:128px; top:420px; width:540px; height:140px"><h3>Git history</h3><p>Who changed what, and when</p></div>
+<div class="box blue" style="left:128px; top:590px; width:540px; height:140px"><h3>Pull requests</h3><p>The discussion, and the actual reason</p></div>
+<div class="box blue" style="left:128px; top:760px; width:540px; height:140px"><h3>People</h3><p>Some have already moved on</p></div>
+<div class="box solid" style="left:848px; top:250px; width:944px; height:650px; padding:48px 56px; gap:36px"><p class="q">Why does this column exist?</p><p class="q">What breaks if I rename it?</p><p class="q">Does production still match our scripts?</p><p class="q">How long will this lock the table?</p><p style="font-size:28px">Each answer means digging through all four by hand, so many changes ship on a guess.</p></div>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k1" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M668.0 320.0 L758.0 320.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k2" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M668.0 490.0 L758.0 490.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k3" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M668.0 660.0 L758.0 660.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k4" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M668.0 830.0 L758.0 830.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k5" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M758.0 320.0 L758.0 830.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k6" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M758.0 575.0 L848.0 575.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k6)"/></svg>
+</section>
+</div>
+<div class="frame" data-n="3"><section id="blast" class="dark">
+<div class="head"><h2>The code that breaks is never in the diff</h2><p class="sub">Renaming one column, Organization.UseSso, in the open-source Bitwarden server</p></div>
+<p class="big" style="position:absolute; left:128px; top:300px; width:280px; color:#A9C9F2">6</p>
+<p style="position:absolute; left:430px; top:324px; width:1362px; font-size:36px; line-height:1.2">broken objects found by reading the scripts</p>
+<svg aria-label="6 squares, one for each broken object" style="position:absolute; left:430px; top:408px" width="1362" height="34" viewBox="0 0 1362 34"><rect x="0" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/><rect x="44" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/><rect x="88" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/><rect x="132" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/><rect x="176" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/><rect x="220" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/></svg>
+<p class="big" style="position:absolute; left:128px; top:560px; width:280px; color:#E7A25B">31</p>
+<p style="position:absolute; left:430px; top:584px; width:1362px; font-size:36px; line-height:1.2">broken objects found by running the change in Crux’s sandbox</p>
+<svg aria-label="31 squares, one for each broken object" style="position:absolute; left:430px; top:668px" width="1362" height="34" viewBox="0 0 1362 34"><rect x="0" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/><rect x="44" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/><rect x="88" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/><rect x="132" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/><rect x="176" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/><rect x="220" y="0" width="34" height="34" rx="6" fill="#A9C9F2"/><rect x="264" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="308" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="352" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="396" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="440" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="484" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="528" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="572" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="616" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="660" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="704" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="748" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="792" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="836" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="880" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="924" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="968" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="1012" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="1056" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="1100" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="1144" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="1188" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="1232" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="1276" y="0" width="34" height="34" rx="6" fill="#E7A25B"/><rect x="1320" y="0" width="34" height="34" rx="6" fill="#E7A25B"/></svg>
+<p style="position:absolute; left:128px; top:836px; width:1664px; color:#D8D5CB">Most of the other 25 reach the column through a view. They would have failed later, in production, one call at a time.</p>
+</section>
+</div>
+<div class="frame" data-n="4"><section id="idea">
+<div class="head"><h2>Crux reads your history, then tries every change</h2></div>
+<div class="row" style="top:240px"><div class="what"><h3>Explain</h3><p>Every answer cites the migration, commit or pull request behind it. If no reason was recorded, it says so.</p></div><div class="ex"><p>Device.PushToken<br>Added 2017, initial setup [M1]<br>Used by 4 procedures and 1 view</p></div></div>
+<div class="row" style="top:470px"><div class="what"><h3>Prove</h3><p>Each change runs in a database Crux builds from your scripts. Then it is rolled back.</p></div><div class="ex"><p>Ran the drop in the sandbox<br>Device_Create no longer compiles<br>Rolled back</p></div></div>
+<div class="row" style="top:700px"><div class="what"><h3>Check everywhere</h3><p>The same check runs in the app, inside Claude, and on every pull request.</p></div><div class="ex"><p>Crux · migrations: failed<br>1 error, on the script’s own line<br>Merge blocked</p></div></div>
+</section>
+</div>
+<div class="frame" data-n="5"><section id="map">
+<div class="head"><h2>How everything connects</h2></div>
+<div class="box blue" style="left:128px; top:270px; width:420px; height:150px"><h3>Scripts and git</h3><p>Every migration, in order</p></div>
+<div class="box blue" style="left:128px; top:490px; width:420px; height:150px"><h3>Pull requests</h3><p>GitHub and Azure DevOps</p></div>
+<div class="box blue" style="left:128px; top:710px; width:420px; height:150px"><h3>Production</h3><p>Sizes and usage, never rows</p></div>
+<div class="box mid" style="left:760px; top:236px; width:400px; height:110px"><h3>A model you choose</h3><p>Optional</p></div>
+<div class="box amber mid" style="left:700px; top:440px; width:520px; height:250px"><h3 style="font-size:56px">Crux</h3><p>Knows the history, runs the checks, cites its sources</p></div>
+<div class="box green mid" style="left:700px; top:770px; width:520px; height:130px"><h3>Sandbox</h3><p>A real SQL Server, every run undone</p></div>
+<div class="box " style="left:1372px; top:270px; width:420px; height:150px"><h3>You</h3><p>Desktop app, editor, command line</p></div>
+<div class="box " style="left:1372px; top:490px; width:420px; height:150px"><h3>Claude</h3><p>Asks before it writes, checks after</p></div>
+<div class="box " style="left:1372px; top:710px; width:420px; height:150px"><h3>GitHub Actions</h3><p>Checks every pull request</p></div>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k7" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M548.0 345.0 L624.0 345.0 L624.0 500.0 L700.0 500.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k7)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k8" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M548.0 565.0 L700.0 565.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k8)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k9" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M548.0 785.0 L624.0 785.0 L624.0 630.0 L700.0 630.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k9)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k10" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1220.0 500.0 L1296.0 500.0 L1296.0 345.0 L1372.0 345.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k10)" marker-start="url(#k10)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k11" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1220.0 565.0 L1372.0 565.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k11)" marker-start="url(#k11)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k12" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1220.0 630.0 L1296.0 630.0 L1296.0 785.0 L1372.0 785.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k12)" marker-start="url(#k12)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k13" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M960.0 346.0 L960.0 440.0" fill="none" stroke="#6A675F" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#k13)" marker-start="url(#k13)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k14" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#17643A"/></marker></defs><path d="M960.0 690.0 L960.0 770.0" fill="none" stroke="#17643A" stroke-width="3" marker-end="url(#k14)" marker-start="url(#k14)"/></svg>
+<p class="foot">Blue is what you already have. Amber is Crux. Green is the only database Crux writes to.</p>
+</section>
+</div>
+<div class="frame" data-n="6"><section id="arch">
+<div class="head"><h2>High-level architecture</h2></div>
+<div class="zone" style="left:344px; top:412px; width:1464px; height:336px; border-color:#B4621C; background:#FDF6EC"></div>
+<div class="box tight mid" style="left:360px; top:236px; width:264px; height:124px"><h3>Desktop app</h3><p>Chat, reports, designer</p></div>
+<div class="box tight mid" style="left:652px; top:236px; width:264px; height:124px"><h3>Claude</h3><p>Plugin and MCP server</p></div>
+<div class="box tight mid" style="left:944px; top:236px; width:264px; height:124px"><h3>Editors</h3><p>VS Code, Cursor, Neovim</p></div>
+<div class="box tight mid" style="left:1236px; top:236px; width:264px; height:124px"><h3>Command line</h3><p>Windows, Linux, macOS</p></div>
+<div class="box tight mid" style="left:1528px; top:236px; width:264px; height:124px"><h3>CI</h3><p>GitHub, Azure Pipelines</p></div>
+<div class="box amber tight mid" style="left:360px; top:428px; width:343px; height:142px"><h3>Answers</h3><p>Looks facts up, cites each one</p></div>
+<div class="box amber tight mid" style="left:723px; top:428px; width:343px; height:142px"><h3>Checks</h3><p>Impact, pull requests, drift, usage</p></div>
+<div class="box amber tight mid" style="left:1086px; top:428px; width:343px; height:142px"><h3>Sandbox runner</h3><p>Builds, runs, compares, undoes</p></div>
+<div class="box amber tight mid" style="left:1449px; top:428px; width:343px; height:142px"><h3>Creators</h3><p>New databases, sample data, designer</p></div>
+<div class="box amber mid" style="left:360px; top:590px; width:1432px; height:142px"><h3>Schema history</h3><p>Every table, column, view and procedure at every point in time, read with Microsoft’s and PostgreSQL’s own SQL parsers</p></div>
+<div class="box blue tight mid" style="left:360px; top:800px; width:264px; height:124px"><h3>Scripts and git</h3><p>Read locally</p></div>
+<div class="box blue tight mid" style="left:652px; top:800px; width:264px; height:124px"><h3>Pull requests</h3><p>GitHub, Azure DevOps</p></div>
+<div class="box blue tight mid" style="left:944px; top:800px; width:264px; height:124px"><h3>Production</h3><p>Metadata only</p></div>
+<div class="box green tight mid" style="left:1236px; top:800px; width:264px; height:124px"><h3>Sandbox</h3><p>Crux’s own database</p></div>
+<div class="box  tight mid" style="left:1528px; top:800px; width:264px; height:124px"><h3>AI model</h3><p>Claude, NVIDIA, local</p></div>
+<p class="gut" style="top:268px">Where people use it</p>
+<p class="gut" style="top:520px">Crux: one program, on your machine or runner</p>
+<p class="gut" style="top:832px">What it reads and runs on</p>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k15" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M492.0 360.0 L492.0 412.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k15)" marker-start="url(#k15)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k16" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M492.0 800.0 L492.0 748.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k16)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k17" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M784.0 360.0 L784.0 412.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k17)" marker-start="url(#k17)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k18" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M784.0 800.0 L784.0 748.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k18)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k19" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1076.0 360.0 L1076.0 412.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k19)" marker-start="url(#k19)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k20" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1076.0 800.0 L1076.0 748.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k20)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k21" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1368.0 360.0 L1368.0 412.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k21)" marker-start="url(#k21)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k22" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#17643A"/></marker></defs><path d="M1368.0 800.0 L1368.0 748.0" fill="none" stroke="#17643A" stroke-width="3" marker-end="url(#k22)" marker-start="url(#k22)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k23" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1660.0 360.0 L1660.0 412.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k23)" marker-start="url(#k23)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k24" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1660.0 800.0 L1660.0 748.0" fill="none" stroke="#6A675F" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#k24)" marker-start="url(#k24)"/></svg>
+</section>
+</div>
+<div class="frame" data-n="7"><section id="answer">
+<div class="head"><h2>How a question becomes an answer you can check</h2></div>
+<div class="box " style="left:128px; top:260px; width:288px; height:230px"><h3>1. You ask</h3><p>“Can we drop Device.PushToken?”</p></div>
+<div class="box " style="left:472px; top:260px; width:288px; height:230px"><h3>2. The model picks lookups</h3><p>History, impact, usage or search</p></div>
+<div class="box amber" style="left:816px; top:260px; width:288px; height:230px"><h3>3. Crux gathers facts</h3><p>Each gets an id: M12, C4, P3</p></div>
+<div class="box " style="left:1160px; top:260px; width:288px; height:230px"><h3>4. The model writes</h3><p>It may cite only those ids</p></div>
+<div class="box green" style="left:1504px; top:260px; width:288px; height:230px"><h3>5. Crux tests any SQL</h3><p>Names first, then a sandbox run</p></div>
+<div class="box solid" style="left:128px; top:660px; width:1664px; height:240px; padding:36px 48px; gap:14px"><p>6. The answer</p><p class="q">Not as it stands. PushToken came with the initial setup [M1], and 4 procedures and 1 view still use it. In the sandbox, Device_Create stopped compiling.</p></div>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k25" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M416.0 375.0 L472.0 375.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k25)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k26" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M760.0 375.0 L816.0 375.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k26)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k27" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1104.0 375.0 L1160.0 375.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k27)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k28" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1448.0 375.0 L1504.0 375.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k28)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k29" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1590.0 490.0 L1590.0 560.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k30" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1590.0 560.0 L1304.0 560.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k31" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1304.0 560.0 L1304.0 490.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k31)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k32" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1710.0 490.0 L1710.0 660.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k32)"/></svg>
+<p class="lab" style="left:700px; top:544px; width:580px; text-align:right">A problem goes back, up to two rounds</p>
+<p class="foot">Most reports and the CI check use no model at all, so they give the same result every time.</p>
+</section>
+</div>
+<div class="frame" data-n="8"><section id="sandbox">
+<div class="head"><h2>The sandbox: a real SQL Server that only Crux uses</h2></div>
+<div class="zone" style="left:460px; top:240px; width:1000px; height:330px; border-color:#17643A"><p>One database, marked as Crux’s own</p></div>
+<div class="box blue" style="left:128px; top:310px; width:260px; height:230px"><h3>Your scripts</h3><p>And the new one you want to try</p></div>
+<div class="box green tight" style="left:478px; top:310px; width:214px; height:230px"><h3>1. Build</h3><p>The database, from your scripts</p></div>
+<div class="box green tight" style="left:728px; top:310px; width:214px; height:230px"><h3>2. Run</h3><p>The new script, as a user with no login</p></div>
+<div class="box green tight" style="left:978px; top:310px; width:214px; height:230px"><h3>3. Compile</h3><p>Every view and procedure again</p></div>
+<div class="box green tight" style="left:1228px; top:310px; width:214px; height:230px"><h3>4. Undo</h3><p>Everything the script did</p></div>
+<div class="box " style="left:1532px; top:310px; width:260px; height:230px"><h3>The result</h3><p>SQL Server’s own errors, and what broke</p></div>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k33" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M388.0 425.0 L460.0 425.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k33)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k34" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1460.0 425.0 L1532.0 425.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k34)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k35" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#17643A"/></marker></defs><path d="M692.0 425.0 L728.0 425.0" fill="none" stroke="#17643A" stroke-width="3" marker-end="url(#k35)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k36" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#17643A"/></marker></defs><path d="M942.0 425.0 L978.0 425.0" fill="none" stroke="#17643A" stroke-width="3" marker-end="url(#k36)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k37" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#17643A"/></marker></defs><path d="M1192.0 425.0 L1228.0 425.0" fill="none" stroke="#17643A" stroke-width="3" marker-end="url(#k37)"/></svg>
+<p class="lab" style="left:128px; top:626px; width:1664px; font-size:28px; font-weight:600; color:#1F1E1D">Where it can run</p>
+<div class="box " style="left:128px; top:680px; width:395px; height:130px"><h3>LocalDB</h3><p>Microsoft’s free local SQL Server</p></div>
+<div class="box " style="left:551px; top:680px; width:395px; height:130px"><h3>Docker</h3><p>Crux starts SQL Server 2025 itself*</p></div>
+<div class="box " style="left:974px; top:680px; width:395px; height:130px"><h3>Your own server</h3><p>A development server you choose</p></div>
+<div class="box " style="left:1397px; top:680px; width:395px; height:130px"><h3>CI runner</h3><p>A throwaway one for each pull request</p></div>
+<p class="lab" style="left:128px; top:850px; width:1664px; font-size:28px">Crux checks its mark before every write, and refuses scripts that reach outside.</p>
+<p class="foot">* A choice of SQL Server 2022 or 2019 comes in the next release. There is no PostgreSQL sandbox yet.</p>
+</section>
+</div>
+<div class="frame" data-n="9"><section id="claude">
+<div class="head"><h2>Claude writes the migration, and Crux checks every step</h2></div>
+<div class="lane" style="top:232px"><p>You</p></div>
+<div class="lane" style="top:392px"><p>Claude</p></div>
+<div class="lane la" style="top:552px"><p>Crux</p></div>
+<div class="lane lg" style="top:712px"><p>Sandbox</p></div>
+<div class="box step mid " style="left:354px; top:248px; width:206px; height:118px"><p>“Drop Device.<wbr>PushToken”</p></div>
+<div class="box step mid " style="left:354px; top:408px; width:206px; height:118px"><p>Asks Crux before writing</p></div>
+<div class="box step mid amber" style="left:354px; top:568px; width:206px; height:118px"><p>5 objects use it, and why</p></div>
+<div class="box step mid amber" style="left:598px; top:568px; width:206px; height:118px"><p>Gives file name and style</p></div>
+<div class="box step mid " style="left:598px; top:408px; width:206px; height:118px"><p>Writes the script</p></div>
+<div class="box step mid " style="left:842px; top:408px; width:206px; height:118px"><p>Asks Crux to try it</p></div>
+<div class="box step mid amber" style="left:842px; top:568px; width:206px; height:118px"><p>Reads it with the history</p></div>
+<div class="box step mid green" style="left:842px; top:728px; width:206px; height:118px"><p>Runs it, then undoes it</p></div>
+<div class="box step mid red" style="left:1086px; top:728px; width:206px; height:118px"><p>Finds a broken procedure</p></div>
+<div class="box step mid " style="left:1086px; top:408px; width:206px; height:118px"><p>Fixes the procedure too</p></div>
+<div class="box step mid " style="left:1330px; top:408px; width:206px; height:118px"><p>Tries it again</p></div>
+<div class="box step mid green" style="left:1330px; top:728px; width:206px; height:118px"><p>Runs with no problems</p></div>
+<div class="box step mid green" style="left:1574px; top:728px; width:206px; height:118px"><p>Reports a clean run</p></div>
+<div class="box step mid " style="left:1574px; top:248px; width:206px; height:118px"><p>Review a script that works</p></div>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k38" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M457.0 366.0 L457.0 408.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k38)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k39" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M457.0 526.0 L457.0 568.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k39)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k40" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M560.0 627.0 L598.0 627.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k40)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k41" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M701.0 568.0 L701.0 526.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k41)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k42" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M804.0 467.0 L842.0 467.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k42)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k43" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M945.0 526.0 L945.0 568.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k43)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k44" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M945.0 686.0 L945.0 728.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k44)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k45" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1048.0 787.0 L1086.0 787.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k45)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k46" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1189.0 728.0 L1189.0 526.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k46)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k47" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1292.0 467.0 L1330.0 467.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k47)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k48" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1433.0 526.0 L1433.0 728.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k48)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k49" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1536.0 787.0 L1574.0 787.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k49)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k50" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1677.0 728.0 L1677.0 366.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k50)"/></svg>
+<p class="foot">Works in Claude Code and Claude Desktop, with 27 tools. It uses your own Claude plan, with no other model or key.</p>
+</section>
+</div>
+<div class="frame" data-n="10"><section id="ci">
+<div class="head"><h2>GitHub Actions runs the same check on every pull request</h2></div>
+<div class="box blue" style="left:128px; top:212px; width:524px; height:108px"><h3>Production</h3><p>Read with a metadata-only login</p></div>
+<div class="box blue" style="left:730px; top:212px; width:756px; height:108px"><h3>Snapshot, committed to the repository</h3><p>Sizes, use and quiet hours, never a row</p></div>
+<div class="zone" style="left:716px; top:372px; width:784px; height:236px; "><p>Your own runner</p></div>
+<div class="box " style="left:128px; top:428px; width:220px; height:160px"><h3>Push</h3><p>From you, or from Claude</p></div>
+<div class="box blue" style="left:412px; top:428px; width:240px; height:160px"><h3>Pull request</h3><p>With a new migration</p></div>
+<div class="box green tight" style="left:730px; top:428px; width:232px; height:160px"><h3>SQL Server</h3><p>Started for this run only</p></div>
+<div class="box green tight" style="left:992px; top:428px; width:232px; height:160px"><h3>Sandbox run</h3><p>Before and after the change</p></div>
+<div class="box amber tight" style="left:1254px; top:428px; width:232px; height:160px"><h3>Verdict</h3><p>What breaks, on which line</p></div>
+<div class="box tight" style="left:1564px; top:428px; width:228px; height:160px"><h3>Report</h3><p>Comment, notes, checks</p></div>
+<div class="box " style="left:128px; top:760px; width:470px; height:124px"><h3>Every night</h3><p>A scheduled drift check</p></div>
+<div class="box amber" style="left:726px; top:760px; width:470px; height:124px"><h3>Compare</h3><p>Production with the scripts</p></div>
+<div class="box " style="left:1322px; top:760px; width:470px; height:124px"><h3>GitHub issue</h3><p>Opened when they differ</p></div>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k51" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M652.0 266.0 L730.0 266.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k51)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k52" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1108.0 320.0 L1108.0 372.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k52)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k53" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M348.0 508.0 L412.0 508.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k53)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k54" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M652.0 508.0 L716.0 508.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k54)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k55" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M962.0 508.0 L992.0 508.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k55)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k56" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1224.0 508.0 L1254.0 508.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k56)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k57" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1500.0 508.0 L1564.0 508.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k57)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k58" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1678.0 588.0 L1678.0 646.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k59" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1678.0 646.0 L532.0 646.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k60" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M532.0 646.0 L532.0 588.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k60)"/></svg>
+<p class="lab" style="left:560px; top:662px; width:1230px; ">One comment, updated on each push. A failing check can block the merge.</p>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k61" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M598.0 822.0 L726.0 822.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k61)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k62" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1196.0 822.0 L1322.0 822.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k62)"/></svg>
+<p class="foot">No Crux server and no model. Usually one to two runner minutes. Azure Pipelines runs the pull request check too, in preview.</p>
+</section>
+</div>
+<div class="frame" data-n="11"><section id="comment" class="dark">
+<div class="head"><h2>What the reviewer sees</h2></div>
+<div class="side" style="width:520px"><div><h3>The diff looks harmless</h3><p>It drops one index and one column.</p></div><div><h3>Production disagrees</h3><p>The index was read 600 times. An application query still reads the column, and ran 271 times in 30 days.</p></div><div><h3>All in one comment</h3><p>Findings, rehearsal, database tests and readiness, updated on each push.</p></div></div>
+<img class="shot" src="img/ci-pr-comment.jpg" alt="Crux’s comment on a pull request: 0 errors and 2 warnings, about an index and a column production still uses" style="left:716px; top:226px; width:1076px; height:712px">
+<p class="foot">A real comment, from a public test repository. A trial database stands in for production.</p>
+</section>
+</div>
+<div class="frame" data-n="12"><section id="journey">
+<div class="head"><h2>One change, from idea to production</h2><p class="sub">Top: your question. Middle: what Crux does. Bottom: where it happens.</p></div>
+<div class="box solid tight" style="left:128px; top:270px; width:249px; height:170px"><h3>Ask</h3><p>Why is this here?</p></div>
+<div class="box amber tight" style="left:128px; top:476px; width:249px; height:200px"><p class="ink">Finds the pull request behind it</p></div>
+<div class="box  tight mid" style="left:128px; top:712px; width:249px; height:120px"><p class="ink"><b>App or Claude</b></p></div>
+<div class="box solid tight" style="left:411px; top:270px; width:249px; height:170px"><h3>Plan</h3><p>What depends on it?</p></div>
+<div class="box amber tight" style="left:411px; top:476px; width:249px; height:200px"><p class="ink">Lists the code, the size and the quiet hours</p></div>
+<div class="box  tight mid" style="left:411px; top:712px; width:249px; height:120px"><p class="ink"><b>App or Claude</b></p></div>
+<div class="box solid tight" style="left:694px; top:270px; width:249px; height:170px"><h3>Write</h3><p>What should it look like?</p></div>
+<div class="box amber tight" style="left:694px; top:476px; width:249px; height:200px"><p class="ink">Gives the file name and the team’s style</p></div>
+<div class="box  tight mid" style="left:694px; top:712px; width:249px; height:120px"><p class="ink"><b>Claude or designer</b></p></div>
+<div class="box solid tight" style="left:977px; top:270px; width:249px; height:170px"><h3>Try</h3><p>Does it run?</p></div>
+<div class="box amber tight" style="left:977px; top:476px; width:249px; height:200px"><p class="ink">Runs it, shows what breaks, undoes it</p></div>
+<div class="box green tight mid" style="left:977px; top:712px; width:249px; height:120px"><p class="ink"><b>Sandbox</b></p></div>
+<div class="box solid tight" style="left:1260px; top:270px; width:249px; height:170px"><h3>Review</h3><p>Safe to merge?</p></div>
+<div class="box amber tight" style="left:1260px; top:476px; width:249px; height:200px"><p class="ink">Comments, and can block the merge</p></div>
+<div class="box  tight mid" style="left:1260px; top:712px; width:249px; height:120px"><p class="ink"><b>GitHub or Azure</b></p></div>
+<div class="box solid tight" style="left:1543px; top:270px; width:249px; height:170px"><h3>Watch</h3><p>Did it land well?</p></div>
+<div class="box amber tight" style="left:1543px; top:476px; width:249px; height:200px"><p class="ink">Finds drift and slower queries</p></div>
+<div class="box blue tight mid" style="left:1543px; top:712px; width:249px; height:120px"><p class="ink"><b>Production</b></p></div>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k63" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M377.0 355.0 L411.0 355.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k63)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k64" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M252.0 440.0 L252.0 476.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k65" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M252.0 676.0 L252.0 712.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k66" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M660.0 355.0 L694.0 355.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k66)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k67" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M535.0 440.0 L535.0 476.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k68" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M535.0 676.0 L535.0 712.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k69" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M943.0 355.0 L977.0 355.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k69)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k70" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M818.0 440.0 L818.0 476.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k71" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M818.0 676.0 L818.0 712.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k72" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1226.0 355.0 L1260.0 355.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k72)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k73" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1101.0 440.0 L1101.0 476.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k74" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1101.0 676.0 L1101.0 712.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k75" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1509.0 355.0 L1543.0 355.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k75)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k76" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1384.0 440.0 L1384.0 476.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k77" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1384.0 676.0 L1384.0 712.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k78" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1667.0 440.0 L1667.0 476.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k79" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1667.0 676.0 L1667.0 712.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<p class="foot">The same history and the same rules at every step, so your desk and CI agree.</p>
+</section>
+</div>
+<div class="frame" data-n="13"><section id="scale" class="dark">
+<div class="head"><h2>See how it behaves at production size</h2></div>
+<div class="side" style="width:600px; gap:32px"><div><h3>Rehearse</h3><p>Times a migration on made-up rows shaped like production, and shows what it blocks.</p></div><div><h3>Simulate</h3><p>“What if one customer had 90% of the orders?” Crux makes the rows and finds what gets slower.</p></div><div><h3>Compare results</h3><p>Runs your views and procedures before and after, to catch answers that quietly change.</p></div></div>
+<img class="shot" src="img/rehearse.jpg" alt="Rehearsal of an index on dbo.Device: 642 ms on 600,000 rows, blocking 94% of writes and no reads" style="left:792px; top:236px; width:1000px; height:680px">
+<p class="foot">All three are previews. Times are from the computer that ran them. What a script blocks carries over best.</p>
+</section>
+</div>
+<div class="frame" data-n="14"><section id="create">
+<div class="head"><h2>From a description to a working database</h2></div>
+<div class="box " style="left:128px; top:260px; width:288px; height:230px"><h3>1. Describe it</h3><p>In words, DBML or Mermaid</p></div>
+<div class="box " style="left:472px; top:260px; width:288px; height:230px"><h3>2. Design</h3><p>Claude, or a model in the app, designs the tables</p></div>
+<div class="box green" style="left:816px; top:260px; width:288px; height:230px"><h3>3. Build</h3><p>Crux builds it in the sandbox and lists problems</p></div>
+<div class="box amber" style="left:1160px; top:260px; width:288px; height:230px"><h3>4. Fill</h3><p>Made-up rows, by rules you can say in words</p></div>
+<div class="box blue" style="left:1504px; top:260px; width:288px; height:230px"><h3>5. Save</h3><p>First migrations, with the reason for each column</p></div>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k80" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M416.0 375.0 L472.0 375.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k80)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k81" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M760.0 375.0 L816.0 375.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k81)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k82" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1104.0 375.0 L1160.0 375.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k82)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k83" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1448.0 375.0 L1504.0 375.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k83)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k84" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M960.0 490.0 L960.0 560.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k85" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M960.0 560.0 L616.0 560.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k86" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M616.0 560.0 L616.0 490.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k86)"/></svg>
+<p class="lab" style="left:990px; top:544px; width:800px; ">Problems go back until it builds clean</p>
+<p class="lab" style="left:128px; top:650px; width:1664px; font-size:28px; font-weight:600; color:#1F1E1D">Rows that agree with each other</p>
+<div class="box green" style="left:128px; top:710px; width:395px; height:150px"><p class="ink" style="font-size:28px">Payments come after their invoice</p></div>
+<div class="box green" style="left:551px; top:710px; width:395px; height:150px"><p class="ink" style="font-size:28px">Totals add up to their lines</p></div>
+<div class="box green" style="left:974px; top:710px; width:395px; height:150px"><p class="ink" style="font-size:28px">The same rows for everyone on a team</p></div>
+<div class="box green" style="left:1397px; top:710px; width:395px; height:150px"><p class="ink" style="font-size:28px">Made up from the design, copied from nowhere</p></div>
+<p class="foot">Designing databases and sample data are previews, for SQL Server.</p>
+</section>
+</div>
+<div class="frame" data-n="15"><section id="production">
+<div class="head"><h2>Know what production is like, without reading a row</h2></div>
+<table class="t" style="top:240px"><tr><th style="width:640px">The question</th><th>What Crux shows</th></tr><tr><td class="k">Did someone change it by hand?</td><td>Drift, drawn like a pull request diff, citing the script that last defined each line</td></tr><tr><td class="k">Is this still used?</td><td>Index reads, busy tables, columns nothing reads, procedures nothing runs</td></tr><tr><td class="k">When is it safest to run this?</td><td>A heatmap of the week, and its quietest two hours</td></tr><tr><td class="k">Which scripts arrived, and when?</td><td>Deployments, from the migration tool’s own history table</td></tr><tr><td class="k">Did a release slow something down?</td><td>Queries that got slower after a deployment, and why</td></tr></table>
+<p class="foot">From the catalog, index statistics and Query Store. A read-only login is enough, or a snapshot file and no connection at all.</p>
+</section>
+</div>
+<div class="frame" data-n="16"><section id="team">
+<div class="head"><h2>One link sets up the whole team</h2></div>
+<div class="box " style="left:128px; top:480px; width:360px; height:170px"><h3>One person</h3><p>Sets Crux up and shares it</p></div>
+<div class="box blue" style="left:620px; top:460px; width:420px; height:210px"><h3>Setup file in your repository</h3><p>Databases, script folders, and rules for sample rows</p></div>
+<div class="box" style="left:1200px; top:250px; width:592px; height:190px"><h3>Developer 1’s computer</h3><div style="box-sizing:border-box; background:#DFF1E6; border:2px solid #17643A; border-radius:10px; padding:12px 18px; margin-top:8px"><p class="ink"><b>Own sandbox</b>, same rows, code A92A-5C67</p></div></div>
+<div class="box" style="left:1200px; top:470px; width:592px; height:190px"><h3>Developer 2’s computer</h3><div style="box-sizing:border-box; background:#DFF1E6; border:2px solid #17643A; border-radius:10px; padding:12px 18px; margin-top:8px"><p class="ink"><b>Own sandbox</b>, same rows, code A92A-5C67</p></div></div>
+<div class="box" style="left:1200px; top:690px; width:592px; height:190px"><h3>Developer 3’s computer</h3><div style="box-sizing:border-box; background:#DFF1E6; border:2px solid #17643A; border-radius:10px; padding:12px 18px; margin-top:8px"><p class="ink"><b>Own sandbox</b>, same rows, code A92A-5C67</p></div></div>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k87" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M488.0 565.0 L620.0 565.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k87)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k88" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1040.0 565.0 L1120.0 565.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k89" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1120.0 345.0 L1120.0 785.0" fill="none" stroke="#6A675F" stroke-width="3"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k90" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1120.0 345.0 L1200.0 345.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k90)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k91" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1120.0 565.0 L1200.0 565.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k91)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k92" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1120.0 785.0 L1200.0 785.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k92)"/></svg>
+<p class="lab" style="left:128px; top:730px; width:900px; font-size:28px; line-height:1.4">No server to host. A bug found on one computer shows up on the next one, because the rows are the same.</p>
+<p class="foot">The file holds no passwords and no keys. Everyone signs in to real databases with their own login.</p>
+</section>
+</div>
+<div class="frame" data-n="17"><section id="security">
+<div class="head"><h2>What leaves your computer, and what never does</h2></div>
+<div class="zone" style="left:128px; top:236px; width:1010px; height:664px; background:#F1EEE5; border-color:#8E8A7E"><p>Inside your company</p></div>
+<div class="box blue" style="left:168px; top:310px; width:400px; height:150px"><h3>Repository</h3><p>Scripts and history</p></div>
+<div class="box blue" style="left:168px; top:500px; width:400px; height:150px"><h3>Production</h3><p>Names, sizes, use. Never rows</p></div>
+<div class="box green" style="left:168px; top:690px; width:400px; height:150px"><h3>Sandbox</h3><p>Made-up rows only</p></div>
+<div class="box amber mid" style="left:730px; top:475px; width:360px; height:200px"><h3 style="font-size:36px">Crux</h3><p>On your computer, or your own CI runner</p></div>
+<div class="box " style="left:1300px; top:250px; width:492px; height:190px"><h3>The model you pick</h3><p>Questions, names and script excerpts. With a local model, nothing leaves</p></div>
+<div class="box " style="left:1300px; top:485px; width:492px; height:180px"><h3>GitHub or Azure DevOps</h3><p>Reads the repository. Opens a pull request when you press the button</p></div>
+<div class="box solid" style="left:1300px; top:710px; width:492px; height:170px"><h3>The maker of Crux</h3><p>Receives nothing. No telemetry, no account</p></div>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k93" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M568.0 385.0 L649.0 385.0 L649.0 520.0 L730.0 520.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k93)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k94" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M568.0 575.0 L730.0 575.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k94)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k95" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#17643A"/></marker></defs><path d="M730.0 630.0 L649.0 630.0 L649.0 765.0 L568.0 765.0" fill="none" stroke="#17643A" stroke-width="3" marker-end="url(#k95)" marker-start="url(#k95)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k96" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1090.0 520.0 L1195.0 520.0 L1195.0 345.0 L1300.0 345.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k96)" marker-start="url(#k96)"/></svg>
+<svg aria-hidden="true" style="position:absolute;left:0;top:0" width="1920" height="1080"><defs><marker id="k97" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="4" refY="2" ><path d="M0 0L4 2L0 4Z" fill="#6A675F"/></marker></defs><path d="M1090.0 575.0 L1300.0 575.0" fill="none" stroke="#6A675F" stroke-width="3" marker-end="url(#k97)" marker-start="url(#k97)"/></svg>
+<p class="foot">Passwords and keys are encrypted for your Windows account. Crux also asks GitHub for its newest release, which you can turn off.</p>
+</section>
+</div>
+<div class="frame" data-n="18"><section id="workswith">
+<div class="head"><h2>Fits the tools a team already has</h2></div>
+<table class="t dense" style="top:236px"><tr><th style="width:360px">Kind</th><th>Works with</th></tr><tr><td class="k">Databases</td><td>SQL Server, Azure SQL, PostgreSQL</td></tr><tr><td class="k">Migrations</td><td>Flyway, DbUp, Liquibase, Prisma, EF Core, golang-migrate, or your own runner</td></tr><tr><td class="k">Code hosting</td><td>GitHub, Azure DevOps (preview)</td></tr><tr><td class="k">CI</td><td>GitHub Actions, Azure Pipelines (preview), or the command line anywhere</td></tr><tr><td class="k">AI tools</td><td>Claude Code, Claude Desktop, and other tools that speak MCP</td></tr><tr><td class="k">Editors</td><td>VS Code, Cursor, Neovim</td></tr><tr><td class="k">Models</td><td>Claude, NVIDIA’s free models, or a local model through Ollama</td></tr></table>
+<p class="foot">PostgreSQL has history, answers, impact, drift and checks by reading. The sandbox and what builds on it need SQL Server.</p>
+</section>
+</div>
+<div class="frame" data-n="19"><section id="proof" class="dark">
+<div class="head"><h2>Measured on real, public repositories</h2></div>
+<div class="stat" style="left:128px; top:270px"><p class="num">12 s</p><p class="what">to build all 553 of Bitwarden’s migrations into a sandbox on LocalDB</p></div>
+<div class="stat" style="left:1012px; top:270px"><p class="num">&lt; 1 s</p><p class="what">to read the design of Bitwarden’s 1,014 objects from a running database</p></div>
+<div class="stat" style="left:128px; top:610px"><p class="num">0</p><p class="what">differences from a real PostgreSQL 17.7, on Documenso, Mattermost and Conductor</p></div>
+<div class="stat" style="left:1012px; top:610px"><p class="num">1,700+</p><p class="what">automated tests of Crux itself, many on a real SQL Server</p></div>
+</section>
+</div>
+<div class="frame" data-n="20"><section id="cost">
+<div class="head"><h2>What it costs to run</h2></div>
+<table class="t dense" style="top:236px"><tr><th style="width:720px">What you use</th><th style="width:440px">What it needs</th><th>Cost</th></tr><tr><td class="k">Most reports, impact, drift and the sandbox</td><td>No model</td><td class="v">$0</td></tr><tr><td class="k">The check on each pull request</td><td>Your own CI runner</td><td class="v">1–2 runner minutes</td></tr><tr><td class="k">Crux inside Claude</td><td>Your existing Claude plan</td><td class="v">Nothing extra</td></tr><tr><td class="k">Chat in the app, local model</td><td>Ollama on your computer</td><td class="v">$0</td></tr><tr><td class="k">Chat in the app, Sonnet 5.5</td><td>Your own API key</td><td class="v">$8–21 a month per developer</td></tr><tr><td class="k">Chat in the app, Opus 5.5</td><td>Your own API key</td><td class="v">$17–42 a month per developer</td></tr></table>
+<p class="foot">Estimates: 20 questions a working day, 5,000–20,000 tokens in and about 1,000 out each, at list prices, 21 days a month.</p>
+</section>
+</div>
+<div class="frame" data-n="21"><section id="start" class="dark">
+<div class="head"><h2>Try it on one repository</h2></div>
+<div class="nextstep" style="left:128px"><p class="n">1</p><h3>Point it at your scripts</h3><p class="what">Install Crux and paste the repository’s link. Ask why a table exists.</p></div>
+<div class="nextstep" style="left:704px"><p class="n">2</p><h3>Try a change you know</h3><p class="what">Make a sandbox, and run a migration that once caused trouble.</p></div>
+<div class="nextstep" style="left:1280px"><p class="n">3</p><h3>Turn on the check</h3><p class="what">Add the GitHub Action to that repository, as advice only at first.</p></div>
+<p style="position:absolute; left:128px; top:660px; width:1664px; font-size:36px; line-height:1.3">Crux changes no real database, so there is nothing to undo if it doesn’t fit.</p>
+<p style="position:absolute; left:128px; top:800px; width:1664px; color:#B7B4AA">Not there yet: a PostgreSQL sandbox, GitLab and Bitbucket hosting, and a signed installer, so Windows shows a warning during setup.</p>
+<p class="foot">zeusxxiv.github.io/crux-downloads</p>
+</section>
+</div>
+</main>
+<nav aria-label="Slides"><button id="prev" aria-label="Previous slide">Back</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next slide">Next</button><button id="full">Full screen</button></nav>
+<script>
+(function(){
+  var f=[].slice.call(document.querySelectorAll('.frame')),i=0,$=function(x){return document.getElementById(x)};
+  function size(){
+    var w=document.documentElement.clientWidth,h=innerHeight,all=w<700&&h>w,s=all?w/1920:Math.min(w/1920,h/1080);
+    document.body.className=all?'all':'one';
+    f.forEach(function(e){e.style.setProperty('--s',s)});
+  }
+  function go(n,keep){
+    i=Math.max(0,Math.min(f.length-1,n));
+    f.forEach(function(e,k){e.classList.toggle('on',k===i)});
+    $('count').textContent=(i+1)+' / '+f.length; $('prev').disabled=i===0; $('next').disabled=i===f.length-1;
+    if(!keep)history.replaceState(null,'','#'+(i+1));
+  }
+  function hash(){var n=parseInt(location.hash.slice(1),10);go(n?n-1:0,true)}
+  function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+  $('prev').onclick=function(){go(i-1)}; $('next').onclick=function(){go(i+1)}; $('full').onclick=full;
+  addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    var k=e.key,b=e.target.tagName==='BUTTON';
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||(k===' '&&!b&&!e.shiftKey))go(i+1);
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||(k===' '&&!b))go(i-1);
+    else if(k==='Home')go(0); else if(k==='End')go(f.length-1); else if(k==='f'||k==='F')full(); else return;
+    e.preventDefault();
+  });
+  var t;function wake(){var n=document.querySelector('nav');n.classList.add('awake');clearTimeout(t);t=setTimeout(function(){n.classList.remove('awake')},2500)}
+  ['mousemove','touchstart'].forEach(function(e){addEventListener(e,wake,{passive:true})}); wake();
+  var x=null;
+  addEventListener('touchstart',function(e){x=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  addEventListener('touchend',function(e){if(x===null||document.body.className==='all')return;var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)go(i+(d<0?1:-1))},{passive:true});
+  addEventListener('resize',size); addEventListener('hashchange',hash); size(); hash();
+})();
 </script>
-    </hyperframes-slideshow>
-    <!-- Present CTA lives in the component's nav cluster (data-hf-present, plus
-         the P key) — no page-level button, or we'd render two Present CTAs. -->
-    <script>
-      // Sound effects play HERE, in the parent document. The composition runs in the
-      // player's iframe, which is autoplay-blocked without its own user gesture; the
-      // slideshow posts { type: "hf-sfx", name } to the parent on nav, and we play the
-      // matching clip from the deck's sfx/ folder (served under /composition/sfx/).
-      // Runs in both presenter and audience windows. Missing clips fail silently.
-      (function () {
-        var clips = {
-          advance: new Audio("composition/sfx/advance.mp3"),
-          fragment: new Audio("composition/sfx/fragment.mp3"),
-          "branch-enter": new Audio("composition/sfx/branch-enter.mp3"),
-          back: new Audio("composition/sfx/back.mp3"),
-        };
-        clips.advance.volume = 0.45;
-        clips.fragment.volume = 0.4;
-        clips["branch-enter"].volume = 0.4;
-        clips.back.volume = 0.4;
-        for (var k in clips) clips[k].preload = "auto";
-
-        // Mute state is owned by <hyperframes-slideshow sound>; mirror it.
-        var muted = false;
-        function setClipsMuted(nextMuted) {
-          Object.keys(clips).forEach(function (name) {
-            clips[name].muted = nextMuted;
-          });
-        }
-        var ss = document.querySelector("hyperframes-slideshow");
-        if (ss) {
-          ss.addEventListener("hf-sound", function (e) {
-            muted = e.detail && e.detail.muted === true;
-            setClipsMuted(muted);
-          });
-        }
-
-        // Autoplay needs a user gesture — prime each clip (play muted, reset) on the
-        // first interaction so later plays are instant and allowed.
-        var unlocked = false;
-        function unlock() {
-          if (unlocked) return;
-          unlocked = true;
-          Object.keys(clips).forEach(function (name) {
-            var el = clips[name];
-            var v = el.volume;
-            el.volume = 0;
-            el.play()
-              .then(function () {
-                el.pause();
-                el.currentTime = 0;
-                el.volume = v;
-              })
-              .catch(function () {
-                el.volume = v;
-              });
-          });
-        }
-        window.addEventListener("keydown", unlock, true);
-        window.addEventListener("pointerdown", unlock, true);
-        window.addEventListener("click", unlock, true);
-
-        window.addEventListener("message", function (e) {
-          // Only accept cues from this origin (the composition iframe is same-origin).
-          if (e.origin !== location.origin) return;
-          var d = e.data;
-          if (!d || d.type !== "hf-sfx" || muted) return;
-          // Own-property guard: a malicious name like "__proto__" must not resolve to
-          // a prototype object (which would be truthy and then get mutated below).
-          if (!Object.prototype.hasOwnProperty.call(clips, d.name)) return;
-          var el = clips[d.name];
-          if (!el || !unlocked) return;
-          try {
-            el.currentTime = 0;
-            el.play().catch(function () {});
-          } catch (err) {
-            /* ignore */
-          }
-        });
-      })();
-    </script>
-  </body>
+</body>
 </html>
