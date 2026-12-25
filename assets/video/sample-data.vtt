@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.751
+Seventy-two tables. And not one row to test with.
+
+00:00:03.771 --> 00:00:07.839
+Press fill. Crux reads your migrations, and makes rows that fit.
+
+00:00:07.859 --> 00:00:10.657
+Sixteen thousand of them, in nine seconds.
+
+00:00:10.677 --> 00:00:15.351
+People have names, dates come in order, and every key points at a row that exists.
+
+00:00:15.371 --> 00:00:18.198
+None of it came from a real database.
+
+00:00:18.653 --> 00:00:22.035
+Crux. Rows that fit, and belong to nobody.

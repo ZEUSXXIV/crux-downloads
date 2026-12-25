@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.745
+You have a diagram. What you need is a database.
+
+00:00:03.824 --> 00:00:08.441
+Paste it in, and Crux designs the tables, the keys and the links between them.
+
+00:00:08.461 --> 00:00:13.549
+Then it builds them for real, in a sandbox, and compares the result with the design.
+
+00:00:13.569 --> 00:00:15.736
+Exactly as designed.
+
+00:00:15.756 --> 00:00:20.588
+Save it as migrations, and the database has a history from its first day.
+
+00:00:21.366 --> 00:00:24.406
+Crux. From a diagram to a database.

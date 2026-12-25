@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schema designer · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=19"></head>
+<title>Schema designer · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=21"></head>
 <body data-root=".." data-page="docs-designer">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Change safely</div>
 <h1>Schema designer <span class="pill preview">preview</span></h1>
 <p class="intro">Change tables in a grid, or describe the change in words, and Crux writes the migration in your repository's own style. It works on SQL Server migrations; check the migration before you merge it.</p>
+<figure class="vid" data-video="../assets/video/designer" data-len="0:25" data-autoplay data-title="The schema designer"><figcaption><b>The schema designer in 25 seconds.</b> Add a column to <code>dbo.Device</code>, see the diagram change, and get a checked migration.</figcaption></figure>
 
 <figure class="shot"><img src="../assets/shots/designer.jpg" alt="Schema designer on Bitwarden's Device table" loading="lazy"><figcaption>Device in the designer, with a new Nickname column and PushToken renamed. The diagram marks what changed; below, each change with what Crux knows about it.</figcaption></figure>
 
@@ -39,5 +40,5 @@
 <p><strong>Save as migration</strong> writes the file into the repository, or opens <a href="pull-requests.html#open">a pull request</a> with it. Nothing is applied to a database. <strong>Plan this change</strong> hands it to <a href="plan-mode.html">Plan mode</a> to split into expand and contract steps. Designs are kept on this machine, per database, until saved or discarded.</p>
 <figure class="shot"><img src="../assets/shots/designer-checks.jpg" alt="Checks on the designer's migration" loading="lazy"><figcaption>Checks: the rename is an error while 3 procedures still use PushToken.</figcaption></figure>
 </article></div>
-<script src="../assets/site.js?v=19"></script>
+<script src="../assets/site.js?v=21"></script>
 </body></html>

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.300
+Adding a column is easy. The migration around it isn't.
+
+00:00:04.536 --> 00:00:07.768
+Change the table, and the diagram follows.
+
+00:00:09.793 --> 00:00:14.212
+Crux writes the migration your way: named, guarded, safe to run twice.
+
+00:00:14.232 --> 00:00:17.223
+It even refreshes the view you'd have forgotten.
+
+00:00:17.243 --> 00:00:19.302
+Then it checks its own work.
+
+00:00:21.443 --> 00:00:24.910
+Crux. Draw the change. It writes the migration.

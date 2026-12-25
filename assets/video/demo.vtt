@@ -1,0 +1,392 @@
+WEBVTT
+
+00:00:00.700 --> 00:00:02.570
+Here is a ticket: remove one column.
+
+00:00:02.580 --> 00:00:06.693
+PushToken, from the Device table.
+The app stopped using it.
+
+00:00:06.703 --> 00:00:08.973
+It's one line of SQL. But is it safe?
+
+00:00:09.785 --> 00:00:12.455
+In most teams, nobody can say for sure.
+
+00:00:12.465 --> 00:00:17.075
+The person who added it has left. The
+reason is somewhere in an old pull request.
+
+00:00:17.085 --> 00:00:20.335
+And the code that still reads it
+will let you know. In production.
+
+00:00:21.330 --> 00:00:24.540
+This is Crux. We'll take this
+one column from that question,
+
+00:00:24.550 --> 00:00:27.460
+all the way to a change
+that is ready for review.
+
+00:00:29.183 --> 00:00:31.553
+Crux starts from something
+you already have:
+
+00:00:31.563 --> 00:00:33.593
+the repository with
+your migration scripts.
+
+00:00:34.141 --> 00:00:36.771
+We'll use Bitwarden's
+server. It's open source,
+
+00:00:36.781 --> 00:00:37.951
+it's big, and it's real.
+
+00:00:38.645 --> 00:00:41.135
+Give Crux a link, or a
+folder on this machine.
+
+00:00:41.145 --> 00:00:43.615
+No database login. No AI key.
+
+00:00:45.730 --> 00:00:49.520
+Seven seconds later,
+it has read 553 scripts,
+
+00:00:49.530 --> 00:00:52.120
+and it knows 72 tables: every change,
+
+00:00:52.130 --> 00:00:55.179
+with the commit and the
+pull request behind it.
+
+00:00:55.189 --> 00:00:56.939
+The repository itself isn't touched.
+
+00:00:58.667 --> 00:01:01.597
+Let's find our column.
+Ctrl+K searches everything.
+
+00:01:03.917 --> 00:01:06.287
+And every table has a page of its own.
+
+00:01:06.297 --> 00:01:09.287
+Device has 14 columns. Beside each one
+
+00:01:09.297 --> 00:01:11.816
+is the script that added it, and the date.
+
+00:01:11.826 --> 00:01:14.136
+PushToken has been here
+since the very first script,
+
+00:01:14.146 --> 00:01:15.756
+in August 2017.
+
+00:01:17.267 --> 00:01:19.337
+You can also watch the
+whole database grow.
+
+00:01:19.347 --> 00:01:22.497
+15 tables in 2017.
+
+00:01:22.507 --> 00:01:23.117
+72 today.
+
+00:01:25.300 --> 00:01:29.238
+Dates are useful. But usually,
+you want the reason. So just ask.
+
+00:01:29.248 --> 00:01:33.498
+Here, somebody added a line to a procedure,
+and later somebody took it out. Why?
+
+00:01:37.271 --> 00:01:39.961
+Crux looks it up in the
+history, step by step,
+
+00:01:39.971 --> 00:01:41.181
+and answers with its sources.
+
+00:01:44.321 --> 00:01:46.391
+Click a source, and there
+is the script itself.
+
+00:01:47.521 --> 00:01:51.331
+This answer came from a small,
+free model, running on a laptop.
+
+00:01:51.341 --> 00:01:55.891
+You can plug in a bigger one. And the
+ready-made reports need no AI at all.
+
+00:01:57.400 --> 00:02:01.390
+Here is one of those reports.
+/impact, and the name of our column.
+
+00:02:02.450 --> 00:02:05.740
+Three procedures use it
+by name. One view doesn't.
+
+00:02:05.750 --> 00:02:08.700
+It says SELECT *, so a
+text search would miss it.
+
+00:02:08.710 --> 00:02:10.700
+And five more procedures read that view.
+
+00:02:11.349 --> 00:02:12.839
+Nine things, for one column.
+
+00:02:14.767 --> 00:02:18.517
+So let's see what really happens.
+Crux can build a sandbox:
+
+00:02:18.527 --> 00:02:22.177
+an empty copy of your database,
+made from your own migrations.
+
+00:02:22.187 --> 00:02:24.157
+Your real databases are never touched.
+
+00:02:24.781 --> 00:02:26.851
+This is the change most of us would write.
+
+00:02:26.861 --> 00:02:31.131
+Drop the column. Done. It's on a branch,
+so let's ask Crux to check it.
+
+00:02:32.082 --> 00:02:34.972
+It runs the script for
+real, then rolls it back.
+
+00:02:34.982 --> 00:02:36.512
+Eight objects no longer compile.
+
+00:02:38.732 --> 00:02:41.002
+And there's something worse.
+The view still works,
+
+00:02:41.012 --> 00:02:45.462
+with no error at all. But its PushToken
+column now shows the creation date.
+
+00:02:46.066 --> 00:02:49.896
+No error. Wrong data. That's the
+kind of bug people find weeks later.
+
+00:02:51.300 --> 00:02:54.190
+So let's do it properly.
+In the schema designer,
+
+00:02:54.200 --> 00:02:58.630
+drop the column, and Crux writes the
+migration the way this team writes them.
+
+00:02:58.640 --> 00:03:01.430
+The right folder, the right
+name, safe to run twice,
+
+00:03:01.440 --> 00:03:02.650
+and the view refreshed.
+
+00:03:03.270 --> 00:03:06.600
+It also says what's left: three
+procedures still need new code.
+
+00:03:08.367 --> 00:03:11.817
+That's a good job for an AI assistant,
+if it knows your database.
+
+00:03:12.327 --> 00:03:15.370
+So here is Claude Code,
+with Crux beside it.
+
+00:03:15.380 --> 00:03:18.630
+Before it writes a line, it asks
+Crux what the change touches,
+
+00:03:18.640 --> 00:03:21.950
+and gets the current code of
+everything that uses it directly.
+
+00:03:22.493 --> 00:03:24.343
+Then the file name, and the house style.
+
+00:03:24.884 --> 00:03:27.414
+It writes the script, and Crux runs it.
+
+00:03:27.424 --> 00:03:32.151
+And that finds one more to fix: a procedure
+that reads PushToken through the view.
+
+00:03:32.161 --> 00:03:34.391
+Claude fixes that too, and tries again.
+
+00:03:34.401 --> 00:03:36.156
+Now everything compiles.
+
+00:03:36.166 --> 00:03:39.456
+75 seconds, from the request
+to a tested migration.
+
+00:03:42.058 --> 00:03:44.488
+And when we check the
+branch: no problems found.
+
+00:03:48.200 --> 00:03:50.190
+One more question before this ships.
+
+00:03:50.200 --> 00:03:53.589
+On a big table, how long will
+it take, and what will it block?
+
+00:03:53.599 --> 00:03:55.989
+Crux fills a copy with
+a million made-up rows,
+
+00:03:55.999 --> 00:03:58.569
+and runs the script for real, while other
+
+00:03:58.579 --> 00:04:00.709
+connections keep trying to read and write.
+
+00:04:01.238 --> 00:04:03.648
+It's over in 34 milliseconds.
+
+00:04:03.658 --> 00:04:06.448
+But for that moment it
+needs the table to itself,
+
+00:04:06.458 --> 00:04:07.628
+so pick a quiet time.
+
+00:04:09.517 --> 00:04:13.907
+If you connect production, read-only,
+Crux also learns how it's really used.
+
+00:04:13.917 --> 00:04:16.187
+Sizes and counts. Never your rows.
+
+00:04:16.772 --> 00:04:20.462
+On our demo server, this
+index takes 106 megabytes.
+
+00:04:20.472 --> 00:04:23.902
+It was written a thousand
+times. And read, zero times.
+
+00:04:24.589 --> 00:04:27.039
+And when somebody changes
+production by hand,
+
+00:04:27.049 --> 00:04:29.139
+Crux shows you exactly what they changed.
+
+00:04:31.350 --> 00:04:34.580
+Here is a question that
+test data rarely answers.
+
+00:04:34.590 --> 00:04:37.663
+What if one customer became
+90 percent of a table?
+
+00:04:37.673 --> 00:04:40.683
+Crux builds exactly that,
+with made-up rows.
+
+00:04:40.693 --> 00:04:43.763
+It runs your procedures on
+ordinary data, and then on this.
+
+00:04:44.389 --> 00:04:46.179
+35 of 54 get slower.
+
+00:04:47.359 --> 00:04:49.829
+It says why, and tries
+a fix on the same rows.
+
+00:04:53.017 --> 00:04:56.147
+None of this should depend on
+somebody remembering to do it.
+
+00:04:56.157 --> 00:04:58.427
+So the same checks run
+on every pull request,
+
+00:04:58.437 --> 00:05:00.467
+on GitHub and Azure DevOps.
+
+00:05:01.139 --> 00:05:04.309
+One comment says what would break,
+and what production still uses.
+
+00:05:04.867 --> 00:05:08.137
+It runs inside your own pipeline,
+and nothing is sent to us.
+
+00:05:09.567 --> 00:05:11.741
+There's more, so here is a quick tour.
+
+00:05:11.751 --> 00:05:15.521
+A playground. Try any query you like,
+and Crux undoes it when you're done.
+
+00:05:16.141 --> 00:05:19.351
+Sample data that fits
+your tables: 16,000 rows,
+
+00:05:19.361 --> 00:05:20.511
+in nine seconds.
+
+00:05:21.243 --> 00:05:23.653
+And if you're starting
+fresh: paste a diagram,
+
+00:05:23.663 --> 00:05:27.373
+or describe it in plain words,
+and Crux builds the whole database.
+
+00:05:29.533 --> 00:05:32.123
+And your data? Crux runs
+on your own computer.
+
+00:05:32.133 --> 00:05:35.705
+It reads names, types and
+sizes. Never the rows.
+
+00:05:35.715 --> 00:05:38.065
+It never changes your real databases.
+
+00:05:38.075 --> 00:05:40.305
+Anything it runs, it runs in a sandbox.
+
+00:05:40.957 --> 00:05:44.067
+No account. No tracking.
+And with a local model,
+
+00:05:44.077 --> 00:05:45.787
+even your questions stay on your machine.
+
+00:05:47.533 --> 00:05:50.443
+So, back to the ticket. Remove one column.
+
+00:05:50.453 --> 00:05:53.843
+Nine things used it. One would
+have shown the wrong data.
+
+00:05:53.853 --> 00:05:56.243
+And the change that handles
+them all is written,
+
+00:05:56.253 --> 00:05:57.883
+tried, and ready for review.
+
+00:05:59.265 --> 00:06:01.915
+Crux. Know why your
+database is the way it is,
+
+00:06:01.925 --> 00:06:03.595
+and what happens when you change it.

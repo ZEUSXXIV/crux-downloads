@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.023
+What if one customer became ninety percent of your data?
+
+00:00:04.338 --> 00:00:09.704
+Crux builds a database of its own, with two hundred thousand rows shaped like that.
+
+00:00:09.819 --> 00:00:13.399
+It runs your procedures on ordinary data, then on this.
+
+00:00:13.419 --> 00:00:16.246
+Thirty-five of the fifty-four get slower.
+
+00:00:16.546 --> 00:00:21.421
+It says why, tries a fix on the same rows, and shows what that changes.
+
+00:00:21.896 --> 00:00:25.363
+Crux. Meet your biggest customer before they arrive.

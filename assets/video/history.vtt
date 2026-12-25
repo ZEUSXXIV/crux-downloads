@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.198
+Your database didn't start out like this.
+
+00:00:04.191 --> 00:00:08.361
+Crux reads every migration in your repository, and plays them back.
+
+00:00:08.381 --> 00:00:12.503
+Fifteen tables in twenty seventeen. Seventy-two today.
+
+00:00:12.523 --> 00:00:17.056
+Pick any table, and it has a story of its own: what changed, and when.
+
+00:00:18.277 --> 00:00:20.997
+Crux. Every table has a story.

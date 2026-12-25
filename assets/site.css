@@ -545,31 +545,42 @@ pre { max-width: 100%; }
 .grid > .shot { margin: 0; }
 .doc .grid { margin: 1.2em 0 1.4em; align-items: start; }
 
-/* Highlight videos: a muted, looping preview; one click plays the narrated version with sound */
+/* Highlight videos: muted and looping; one click starts them again with sound. The button keeps to the right, because
+   the films' own captions are at the bottom left. */
 .vid { margin: 1.4em 0 1.6em; }
 .doc .vid { max-width: 820px; }
 .vid-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--line-2); background: #1a1918; box-shadow: var(--shadow); }
 .vid-frame video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; background: #1a1918; }
 .vid-play {
-  position: absolute; left: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px 9px 12px;
-  border-radius: 999px; border: 0; background: var(--amber); color: var(--amber-ink); font: 650 .9rem var(--font); cursor: pointer;
+  position: absolute; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px 7px 10px;
+  border-radius: 999px; border: 0; background: var(--amber); color: var(--amber-ink); font: 650 .84rem var(--font); cursor: pointer;
   box-shadow: 0 6px 20px rgba(0, 0, 0, .45); transition: transform .15s, background .15s;
 }
 .vid-play:hover { background: var(--amber-2); transform: translateY(-1px); }
 .vid-play:focus-visible { outline: 3px solid var(--amber-2); outline-offset: 3px; }
 .vid-play svg { width: 18px; height: 18px; flex: none; }
 .vid-play .len { font-weight: 500; opacity: .75; }
-.vid.still .vid-play { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); padding: 12px 20px 12px 16px; font-size: 1rem; }
-.vid.still .vid-play:hover { transform: translate(-50%, calc(-50% - 1px)); }
+.vid:not(.playing) .vid-frame { cursor: pointer; }
 .vid.playing .vid-play { display: none; }
 .vid figcaption b { color: var(--text-2); font-weight: 600; }
 .vid-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
 .vid-grid .vid { margin: 0; }
 .vid-grid figcaption { text-align: left; }
+/* the covers are half as wide here: an arrow and the length are enough */
+.vid-grid .vid-play { right: 10px; bottom: 10px; padding: 6px 11px 6px 7px; }
+.vid-grid .vid-play span:not(.len) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .home-video { max-width: 980px; margin: 0 auto; }
+.demo-video { max-width: 1040px; margin: 0 auto 72px; }
+.demo-video .vid-frame { scroll-margin: 84px 0 20px; }
+.vid-marks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.vid-marks button { display: inline-flex; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--text-2); font: 500 .82rem var(--font); cursor: pointer; }
+.vid-marks button:hover, .vid-marks button[aria-current] { border-color: var(--amber); color: var(--text); }
+.vid-marks button:focus-visible { outline: 3px solid var(--amber-2); outline-offset: 2px; }
+.vid-marks i { font-style: normal; opacity: .65; font-variant-numeric: tabular-nums; }
 @media (max-width: 720px) {
   .vid-grid { grid-template-columns: 1fr; }
-  .vid-play { left: 10px; bottom: 10px; padding: 7px 13px 7px 10px; font-size: .82rem; }
+  .vid-play { right: 8px; bottom: 8px; padding: 8px; }
+  .vid-play span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 /* What's new (docs/releases.html) */

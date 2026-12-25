@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Query playground · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=19"></head>
+<title>Query playground · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=21"></head>
 <body data-root=".." data-page="docs-playground">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Sandbox</div>
 <h1>Query playground <span class="pill preview">preview</span></h1>
 <p class="intro"><strong>Playground</strong> on a database's page, or <code>/play</code>, is a place to write a query and run it in the sandbox. Whatever it does is undone, so an <code>UPDATE</code> with the wrong <code>WHERE</code>, or a <code>DROP TABLE</code>, costs nothing to try.</p>
 <p>Fill the sandbox with <a href="sample-data.html">sample data</a> first, so there are rows to find. SQL in the chat has a <strong>Try it</strong> button that opens it here.</p>
+<figure class="vid" data-video="../assets/video/playground" data-len="0:25" data-autoplay data-title="The playground"><figcaption><b>The playground in 25 seconds.</b> An <code>UPDATE</code> with no <code>WHERE</code> and a <code>DROP TABLE</code>, both undone.</figcaption></figure>
 
 <figure class="shot"><img src="../assets/shots/playground.jpg" alt="Query playground running a query on sample data" loading="lazy"><figcaption>A query on the sample rows. The run is undone; the line above the rows says how long it took and how many pages SQL Server read.</figcaption></figure>
 
@@ -31,5 +32,5 @@
 
 <div class="callout safe"><b>Private and contained.</b> The first 1,000 rows are shown and all counted; a query stops after a minute. Queries are kept on your computer as text; what they return is not kept, and no model sees it. It never touches a connected database.</div>
 </article></div>
-<script src="../assets/site.js?v=19"></script>
+<script src="../assets/site.js?v=21"></script>
 </body></html>

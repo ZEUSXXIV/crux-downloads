@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.513
+A hundred and six megabytes of index. And nobody reads it.
+
+00:00:05.500 --> 00:00:11.079
+Crux shows how production uses a table. Every index, and every query behind it.
+
+00:00:11.900 --> 00:00:14.007
+It finds what was changed by hand, too.
+
+00:00:14.027 --> 00:00:18.630
+An index that no migration adds. A lock hint that nobody reviewed.
+
+00:00:18.650 --> 00:00:21.285
+And it never reads a row of your data.
+
+00:00:21.550 --> 00:00:24.206
+Crux. Know what production really does.

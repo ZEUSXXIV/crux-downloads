@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.198
+You rename one column. What breaks?
+
+00:00:03.550 --> 00:00:07.730
+Reading the script, Crux finds six things that still use the old name.
+
+00:00:07.750 --> 00:00:13.300
+Then it runs it for real, in a sandbox built from your migrations, and rolls it back.
+
+00:00:13.320 --> 00:00:15.202
+Now it's thirty-one.
+
+00:00:15.222 --> 00:00:18.475
+Each one by name, before anyone else finds out.
+
+00:00:19.150 --> 00:00:21.678
+Crux. Run it before you ship it.

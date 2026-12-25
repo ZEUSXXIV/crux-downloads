@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.180
+Nobody uses this column. Right?
+
+00:00:03.200 --> 00:00:05.472
+Ask Crux what depends on it.
+
+00:00:07.400 --> 00:00:10.133
+Three procedures and a view use it directly.
+
+00:00:10.153 --> 00:00:14.005
+And five more read that view, without ever naming the column.
+
+00:00:14.025 --> 00:00:17.406
+Or see the table, and everything around it, drawn.
+
+00:00:18.550 --> 00:00:21.078
+Crux. Ask before you drop it.

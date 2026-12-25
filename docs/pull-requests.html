@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check a pull request · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=19"></head>
+<title>Check a pull request · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=21"></head>
 <body data-root=".." data-page="docs-pull-requests">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Change safely</div>
 <h1>Check a pull request</h1>
 <p class="intro"><code>/pr</code> in the chat page, or <code>crux check</code> on the command line, reads the migrations twice from git: where the branch started from the branch it will merge into, and on the branch. Nothing is checked out. Only the scripts the branch adds, edits, renames or removes are checked.</p>
+<figure class="vid" data-video="../assets/video/pull-request" data-len="0:25" data-autoplay data-title="A branch check"><figcaption><b>A branch check in 25 seconds.</b> One dropped column: 8 procedures no longer compile, and a view quietly shows the wrong one.</figcaption></figure>
 <pre>/pr my-branch            the branch against origin's default branch
 /pr 8805                 a GitHub pull request, fetched into refs/crux/pull/8805
 /pr 42                   an Azure Repos pull request, as it merges (refs/pull/42/merge)
@@ -63,5 +64,5 @@
 <p><code>samples/make-demo-branch.ps1</code> adds a branch <code>crux-demo</code> to the Bitwarden sample with a deliberately risky script and an edit to a script that already ran. <code>/pr crux-demo</code> finds 3 errors and 7 warnings, all planted. Four real merged Bitwarden changes that drop or rename columns come back clean, because Bitwarden updates its procedures in the same script.</p>
 <p>To run the check on every pull request, see <a href="ci.html">CI and the GitHub Action</a>, or the <a href="azure-devops.html#azure-pipelines">Azure Pipelines template</a> for Azure Repos.</p>
 </article></div>
-<script src="../assets/site.js?v=19"></script>
+<script src="../assets/site.js?v=21"></script>
 </body></html>

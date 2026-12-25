@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.895
+An update, with no where clause. Go on. Press run.
+
+00:00:05.459 --> 00:00:08.499
+Fifty rows changed. And then undone.
+
+00:00:10.318 --> 00:00:13.166
+Look again, and every name is still there.
+
+00:00:13.786 --> 00:00:16.293
+Drop a whole table, if you like.
+
+00:00:16.600 --> 00:00:19.960
+And when a change is right, save it as a migration.
+
+00:00:20.732 --> 00:00:23.473
+Crux. A safe place to break things.

@@ -422,8 +422,9 @@ ${lede}${htmlOf(bs, a)}
     img.parentElement.addEventListener("click", () => { lb.querySelector("img").src = img.src; lb.querySelector("img").alt = img.alt; lb.classList.add("open"); });
   });
 
-  // Highlight videos. <figure class="vid" data-video="…/assets/video/impact" data-len="0:21" [data-autoplay]>
-  // plays impact.mp4 (music only) muted and looping while on screen; the button switches to impact-voice.mp4 with sound.
+  // Highlight videos. <figure class="vid" data-video="…/assets/video/impact" data-len="0:22" [data-autoplay]>
+  // plays impact.mp4 muted and looping while on screen; a click starts it again from the beginning, with sound,
+  // controls and the narration as captions (impact.vtt). A <button data-at="28"> in the figure starts it at that second.
   const vids = [...document.querySelectorAll("figure.vid[data-video]")];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
@@ -437,11 +438,27 @@ ${lede}${htmlOf(bs, a)}
     const btn = document.createElement("button"); btn.type = "button"; btn.className = "vid-play";
     btn.innerHTML = PLAY + "<span>Play with sound</span>" + (fig.dataset.len ? '<span class="len">' + fig.dataset.len + "</span>" : "");
     frame.append(v, btn); fig.prepend(frame);
-    if (!auto) fig.classList.add("still");
-    btn.addEventListener("click", () => {
+    const start = (at) => {
       vids.forEach((o) => { if (o !== fig && o.classList.contains("playing")) o.querySelector("video").pause(); });
-      v.loop = false; v.muted = false; v.controls = true; v.src = base + "-voice.mp4"; v.currentTime = 0;
-      fig.classList.add("playing"); fig.classList.remove("still"); v.play().catch(() => {});
+      const words = document.createElement("track"); words.kind = "captions"; words.srclang = "en"; words.label = "English"; words.src = base + ".vtt";
+      v.append(words);
+      if (!v.src) v.src = base + ".mp4";
+      v.loop = false; v.muted = false; v.controls = true; v.currentTime = at;
+      fig.classList.add("playing"); v.play().catch(() => {});
+    };
+    // The whole picture starts it, not only the button (whose own clicks arrive here too).
+    frame.addEventListener("click", (e) => {
+      if (fig.classList.contains("playing")) return;
+      e.preventDefault(); start(0);
+    });
+    const marks = [...fig.querySelectorAll("[data-at]")];
+    marks.forEach((b) => b.addEventListener("click", () => {
+      if (fig.classList.contains("playing")) { v.currentTime = +b.dataset.at; v.play().catch(() => {}); } else start(+b.dataset.at);
+      frame.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+    }));
+    if (marks.length) v.addEventListener("timeupdate", () => {
+      const now = marks.filter((b) => +b.dataset.at <= v.currentTime + 0.05).pop();
+      marks.forEach((b) => { if (b === now) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
     });
     if (auto) {
       new IntersectionObserver((es) => es.forEach((e) => {

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.019
+This pull request drops one column. It looks harmless.
+
+00:00:04.039 --> 00:00:07.634
+Crux checks the branch, then runs it in a sandbox.
+
+00:00:08.989 --> 00:00:11.517
+Eight procedures stop compiling.
+
+00:00:12.878 --> 00:00:16.942
+And one view doesn't fail at all. It just shows the wrong data.
+
+00:00:17.442 --> 00:00:20.780
+Crux finds that too, with the line that fixes it.
+
+00:00:21.106 --> 00:00:23.762
+Crux. See what the diff doesn't show.

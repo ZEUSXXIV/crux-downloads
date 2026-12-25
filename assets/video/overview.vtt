@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.492
+Nine years of changes in one database. Who remembers why?
+
+00:00:04.544 --> 00:00:08.139
+Crux does. Ask, and it answers from your own commits.
+
+00:00:08.383 --> 00:00:13.258
+Rename a column, and it runs the script in a sandbox, to show you what breaks.
+
+00:00:14.494 --> 00:00:19.390
+It shows what happens when one customer becomes ninety percent of your data.
+
+00:00:19.494 --> 00:00:23.363
+Design tables. Fill them with made-up rows. Try any query.
+
+00:00:23.383 --> 00:00:26.295
+And check every branch before it merges.
+
+00:00:26.661 --> 00:00:29.488
+Crux. Know why, before you change it.

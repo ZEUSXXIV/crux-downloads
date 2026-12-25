@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rehearse and simulate · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=19"></head>
+<title>Rehearse and simulate · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=21"></head>
 <body data-root=".." data-page="docs-rehearse">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Sandbox</div>
 <h1>Rehearse and simulate <span class="pill preview">preview</span></h1>
 <p class="intro">Find out how long a migration will take and what it will block, and what your queries do when the data looks different, before production finds out for you.</p>
+<figure class="vid" data-video="../assets/video/simulate" data-len="0:26" data-autoplay data-title="Simulate"><figcaption><b>Simulate in 26 seconds.</b> One Organization with 90% of OrganizationUser: 35 of 54 queries get slower, one of them gets a fix, and the fix is tried.</figcaption></figure>
 
 <h2 id="rehearse">Rehearse a migration</h2>
 <p><strong>Rehearse</strong> on a database's page, or <code>/rehearse</code>, runs a migration for real on tables as big as production's, and says how long it took, what it kept others from reading or writing, and how that grows. Pick a migration (the ones the connected database hasn't run come first), or a script of your own; scripts Crux writes in the chat and the designer have a <strong>Rehearse</strong> button too.</p>
@@ -39,5 +40,5 @@
 <figure class="shot crop"><img src="../assets/shots/simulate-result.jpg" alt="Simulation result" loading="lazy"><figcaption>The result: 34 of 54 queries get slower, mostly because SQL Server reuses a plan made for other rows. ReadByMinimumRole reads 23,471 pages instead of 5.</figcaption></figure>
 <p>It runs in <code>&lt;sandbox&gt;_simulation</code>; the sandbox stays as it is. The sentence goes to your model with table and column names, never rows. The last ten results are kept as numbers only. Needs a SQL Server sandbox.</p>
 </article></div>
-<script src="../assets/site.js?v=19"></script>
+<script src="../assets/site.js?v=21"></script>
 </body></html>

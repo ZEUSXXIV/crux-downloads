@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impact and diagrams · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=19"></head>
+<title>Impact and diagrams · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=21"></head>
 <body data-root=".." data-page="docs-impact">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Ask and explore</div>
 <h1>Impact and diagrams</h1>
 <p class="intro">Before you rename or drop something, see everything that uses it. Before you design, see everything it's linked to.</p>
+<figure class="vid" data-video="../assets/video/impact" data-len="0:22" data-autoplay data-title="Impact"><figcaption><b>Impact in 22 seconds.</b> One column of <code>dbo.Device</code>, the 9 views and procedures that use it, and everything around the table.</figcaption></figure>
 
 <h2 id="impact">/impact: what a change would affect</h2>
 <p><code>/impact Device.PushToken</code> reads the code of every view, procedure, function and trigger, as its latest migration defines it, with Microsoft's T-SQL parser rather than a text search, so a name in a comment or a string does not count. For each piece of code that uses the target it says how: names the column, writes to the table, calls the procedure, or selects <code>*</code> from it. Then it goes one step further, to the code that reads those views or calls those procedures. Each line cites the migration that last defined that code.</p>
@@ -72,6 +73,7 @@
 
 <h2 id="history">Visual history <span class="pill preview">preview</span></h2>
 <p><strong>Visual history</strong> on a database's page watches the tables grow, migration by migration, with the commit and pull request behind each change.</p>
+<figure class="vid" data-video="../assets/video/history" data-len="0:22" data-autoplay data-title="Visual history"><figcaption><b>Visual history in 22 seconds.</b> 553 migrations, from 15 tables in 2017 to 72, and one table's own story.</figcaption></figure>
 <ul>
   <li><strong>The map:</strong> every table as it was at that point. Drag to move, scroll to zoom, and click a table for its story.</li>
   <li><strong>The timeline</strong> along the bottom: play it, or click along it to go to any migration.</li>
@@ -80,5 +82,5 @@
 </ul>
 <figure class="shot"><img src="../assets/shots/history.jpg" alt="Visual history following Bitwarden's Device table" loading="lazy"><figcaption>Following Device through 554 migrations: its neighbours on the map, and every change to it from 2017 to 2026.</figcaption></figure>
 </article></div>
-<script src="../assets/site.js?v=19"></script>
+<script src="../assets/site.js?v=21"></script>
 </body></html>
