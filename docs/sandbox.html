@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The sandbox · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=21"></head>
+<title>The sandbox · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=22"></head>
 <body data-root=".." data-page="docs-sandbox">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Sandbox</div>
@@ -28,16 +28,19 @@
 </div>
 <div class="tab-panel" data-group="where" data-panel="w-localdb"><p>Comes with Visual Studio and SQL Server Express. The sandbox's files go in Crux's data folder, not your profile folder. LocalDB holds 10 GB per database and has no full-text search.</p></div>
 <div class="tab-panel" data-group="where" data-panel="w-docker">
-  <p><strong>Run one in Docker</strong> in the same dialog. Crux starts Docker Desktop if needed and makes a container of its own, <code>crux-sql</code>, from Microsoft's SQL Server 2025 image (Developer edition, free for development; about 1.5 GB the first time). The container:</p>
+  <p>Choose SQL Server 2025, 2022 or 2019 in the same dialog and run it in Docker. Production's version is chosen for you when Crux knows it. Crux starts Docker Desktop if needed and makes a container of its own from Microsoft's image: <code>crux-sql</code> for 2025, <code>crux-sql-2022</code> or <code>crux-sql-2019</code> (Developer edition, free for development; about 1.5 GB the first time each). Each container:</p>
   <ul>
     <li>listens on <code>127.0.0.1</code> only (port 14330, or the next free one);</li>
     <li>has a random <code>sa</code> password, kept encrypted, passed in its environment rather than its command line;</li>
-    <li>keeps its databases on a Docker volume, serves the sandboxes of all your databases, and is stopped (not deleted) when the last one is removed.</li>
+    <li>keeps its databases on a Docker volume, serves the sandboxes of all your databases on that version, and is stopped (not deleted) when the last one is removed or moved.</li>
   </ul>
-  <p>Crux only starts, makes and stops <code>crux-sql</code>; a container of that name it did not make is left alone. To delete it: <code>docker rm -f crux-sql</code>, then remove the <code>crux-sql-data-…</code> volume.</p>
+  <p>Crux only starts, makes and stops these containers; one of the same name it did not make is left alone. To delete it: <code>docker rm -f crux-sql</code>, then remove the <code>crux-sql-data-…</code> volume.</p>
 </div>
 <div class="tab-panel" data-group="where" data-panel="w-server"><p>Any SQL Server your team uses for development. The sign-in needs permission to create databases (<code>GRANT CREATE ANY DATABASE</code> is the only permission needed). It is saved encrypted. Azure SQL Database is refused as a host, since each new database there is billed.</p></div>
 <div class="tab-panel" data-group="where" data-panel="w-ci"><p>Set <code>CRUX_SANDBOX</code> to a SQL Server connection string, such as SQL Server in Docker on a CI runner. The GitHub Action starts one for you. For Claude Code on Windows with LocalDB there is nothing to set up. <code>CRUX_SANDBOX=off</code> turns it off.</p></div>
+
+<h2>Which SQL Server version</h2>
+<p>Use production's. A function such as <code>GREATEST</code> (2022) fails on an older sandbox, and passes on a newer one than production. The dialog says which version LocalDB is, <strong>Check its version</strong> asks any other server, and production's version is shown when a running database is connected. Once built, the side panel shows the sandbox's version and says when it differs from production's. <strong>Change…</strong> moves the sandbox to another server or version.</p>
 
 <h2>What runs in it</h2>
 <p>From then on, these run in the sandbox as well as being read: SSMS's <strong>Check this script</strong>, the MCP <code>try_migration</code> tool, files attached in the chat, migrations and queries the chat's model writes, and the new scripts of a pull request in <code>/pr</code>. <code>/sandbox</code> reports which migrations fail on an empty database (a deployment from scratch would stop there) and which code does not compile after all of them.</p>
@@ -61,5 +64,5 @@
 <h2>Plans at production size</h2>
 <p>With a database connected, Crux gives each sandbox table the real one's row and page counts (<code>UPDATE STATISTICS … WITH ROWCOUNT, PAGECOUNT</code>, inside the rolled-back run) and asks SQL Server for each statement's estimated plan (<code>SET SHOWPLAN_XML</code>, so nothing runs). <strong>Plan at production size</strong> then says what each statement reads and how ("Clustered Index Scan of PK_Cipher on dbo.Cipher, about 41,200,000 rows"), calls out scans of more than 100,000 rows, and says when a plan uses an index the script itself made, which answers "will my new index be used?".</p>
 </article></div>
-<script src="../assets/site.js?v=21"></script>
+<script src="../assets/site.js?v=22"></script>
 </body></html>

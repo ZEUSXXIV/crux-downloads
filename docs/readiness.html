@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SQL Readiness · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=21"></head>
+<title>SQL Readiness · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=22"></head>
 <body data-root=".." data-page="docs-readiness">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Document and score</div>
@@ -10,6 +10,7 @@
 <figure class="shot"><img src="../assets/shots/readiness.jpg" alt="SQL Readiness report" loading="lazy"><figcaption>/readiness on the Bitwarden stand-in: 78 out of 100, Needs work. Descriptions score 7; the rest are 71 or more.</figcaption></figure>
 
 <h2>The nine checks</h2>
+<p>How much each check counts, and the 80 and 50 cut-offs, are our own judgement. They have not been measured against how often AI writes correct SQL, so use the score to find what to fix, not as a promise of accuracy.</p>
 <div class="grid g3" style="margin-bottom:1.4em">
   <div class="card"><h3>Relationships</h3><p>Declared as foreign keys</p></div>
   <div class="card"><h3>Clear names</h3><p>Column names that say what they hold</p></div>
@@ -22,6 +23,7 @@
   <div class="card"><h3>Clean values</h3><p>Values a model can rely on</p></div>
 </div>
 <p>Columns that may hold personal data, and big tables with no index, are flagged apart, so the score can't look good while they are left.</p>
+<p><strong>Values a model has to guess</strong> are listed too, but are not in the score yet: codes nothing explains, such as a Status of 1, 2 or 3, and dates or amounts stored as text. They are found from names, types, descriptions and constraints, so check each before you change anything.</p>
 <p>The scan reads only the catalog and statistics. <code>/readiness sampling</code> also reads a small sample of each table, kept as counts and rates; no row is ever stored or sent anywhere.</p>
 
 <h2>Fixing what it finds</h2>
@@ -30,12 +32,12 @@
   <li><strong>Unclear names:</strong> check them with <a href="impact.html">/impact</a> before renaming.</li>
   <li><strong>Foreign keys and renames:</strong> the scan writes these as scripts. Each has <strong>Check</strong>, which runs it in the sandbox, and <strong>Save as a migration</strong>.</li>
 </ul>
-<p>Crux never changes the database itself. Scans are kept, so the side panel shows the latest score and how it moved.</p>
+<p>Crux never changes the database itself. Scans are kept, so the side panel shows the latest score and how it moved. A scan with sampling scores more checks, so each is compared only with the last scan of its own kind.</p>
 
 <h2>Command line and CI</h2>
 <pre>crux readiness --out report.html        # the full report, as a self-contained page
 crux readiness --min-score 70           # exits with 2 below 70, as a gate in CI</pre>
 <p>The GitHub Action measures what each pull request does to the score and can fail on a drop or new findings (<code>readiness-max-drop</code>, <code>readiness-min-score</code>, <code>readiness-fail-on-new</code>). AI tools get the score through the <code>get_readiness</code> MCP tool.</p>
 </article></div>
-<script src="../assets/site.js?v=21"></script>
+<script src="../assets/site.js?v=22"></script>
 </body></html>

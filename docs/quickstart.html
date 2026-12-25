@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quick start · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=21"></head>
+<title>Quick start · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=22"></head>
 <body data-root=".." data-page="docs-quickstart">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Get started</div>
@@ -28,6 +28,8 @@ Who added the index on Cipher.UserId, and why?</pre>
 
 <figure class="shot"><img src="../assets/shots/home.jpg" alt="A database's home page in Crux" loading="lazy"><figcaption>A database's page: counts from its migrations, the connected database, the sandbox and the previews.</figcaption></figure>
 
+<p>Much of it needs no question. The pages at the top of a database, <strong>Overview</strong>, <strong>Changes</strong>, <strong>Tables</strong>, <strong>Production</strong> and <strong>Checks</strong>, already hold what Crux found. See <a href="reports.html#pages">Pages that are there without asking</a>.</p>
+
 <h2>3. Run a report</h2>
 <p>Type <code>/</code> in the question box for a <a href="reports.html">report</a>. Reports need no model: the facts come straight from the history, the same every time.</p>
 <pre>/explain Organization
@@ -36,7 +38,7 @@ Who added the index on Cipher.UserId, and why?</pre>
 /pr my-branch</pre>
 
 <h2>4. Set up the sandbox</h2>
-<p>In the side panel, choose <strong>Sandbox → Set up a sandbox…</strong>. LocalDB is filled in when it is installed; or choose <strong>Run one in Docker</strong>. Crux builds a database from your migrations (Bitwarden's 560 build on LocalDB in about 12 seconds) and from then on runs every script you check in it, then rolls it back. See <a href="sandbox.html">The sandbox</a>.</p>
+<p>In the side panel, choose <strong>Sandbox → Set up a sandbox…</strong>. LocalDB is filled in when it is installed; or choose a SQL Server version to run in Docker. Crux builds a database from your migrations (Bitwarden's 560 build on LocalDB in about 12 seconds) and from then on runs every script you check in it, then rolls it back. See <a href="sandbox.html">The sandbox</a>.</p>
 
 <h2>5. Connect a running database (optional)</h2>
 <p>From the database's menu choose <strong>Connect to a running database…</strong>. A login with <code>VIEW DEFINITION</code> is enough (add <code>VIEW DATABASE STATE</code> for usage). Then try <code>/drift</code>, <code>/deployed</code> and <code>/usage</code>. See <a href="connect.html">Connect and drift</a>.</p>
@@ -58,5 +60,5 @@ crux serve                                    # the chat page at http://127.0.0.
   <li>Use it inside SSMS: <a href="ssms.html">SSMS 22</a>.</li>
 </ul>
 </article></div>
-<script src="../assets/site.js?v=21"></script>
+<script src="../assets/site.js?v=22"></script>
 </body></html>

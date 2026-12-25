@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Command line · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=21"></head>
+<title>Command line · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=22"></head>
 <body data-root=".." data-page="docs-cli">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Reference</div>
@@ -19,6 +19,7 @@
 <tr><td><code>report /&lt;name&gt;</code></td><td>One report, no model, for a script or CI</td></tr>
 <tr><td><code>serve</code></td><td>The chat page at <code>http://127.0.0.1:5177</code></td></tr>
 <tr><td><code>check</code></td><td>Check a branch's or pull request's migrations; see <a href="ci.html">CI</a></td></tr>
+<tr><td><code>release [point]</code></td><td>Check every script waiting for production, together; see <a href="release-check.html">Check a release</a></td></tr>
 <tr><td><code>drift</code></td><td>Compare a running database with the migrations; exits with 2 on drift</td></tr>
 <tr><td><code>snapshot</code></td><td>Write <code>crux-production.json</code></td></tr>
 <tr><td><code>usage-snapshot</code></td><td>Save today's usage counts, for Task Scheduler or cron</td></tr>
@@ -64,5 +65,5 @@ crux eval evals/recipes.json --facts-only          # no model, about 30 seconds<
 <p>Each case lists what a correct answer must say, must not say and must cite. <code>--repeat</code> reports PASS, FLAKY or FAIL per case, so models and prompts are compared on pass rates, not one run.</p>
 <div class="callout"><b>Git Bash:</b> write <code>MSYS_NO_PATHCONV=1</code> before a command with a report, or Git Bash turns <code>/drift</code> into a Windows path.</div>
 </article></div>
-<script src="../assets/site.js?v=21"></script>
+<script src="../assets/site.js?v=22"></script>
 </body></html>

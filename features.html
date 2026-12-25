@@ -6,7 +6,7 @@
 <title>Features · Crux</title>
 <meta name="description" content="Every Crux feature: cited answers, reports, impact, pull request checks, drift, usage, the sandbox, sample data, rehearsals, simulations, the schema designer, SSMS, editors, CI and Claude.">
 <link rel="icon" href="assets/crux-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=21">
+<link rel="stylesheet" href="assets/site.css?v=22">
 </head>
 <body data-root="." data-page="features">
 <main>
@@ -40,6 +40,7 @@
     <div class="grid g3">
       <a class="card" href="docs/chat.html"><h3>Chat with citations</h3><p>Why a column exists, when a table changed, who added an index. Each fact cites its migration [M], commit or pull request [P]. Copy, ask again, edit, attach a script.</p><span class="more">Chat and answers →</span></a>
       <a class="card" href="docs/reports.html"><h3>Reports, no model needed</h3><p><code>/explain</code>, <code>/column</code>, <code>/changes</code>, <code>/who</code>, <code>/dropped</code>, <code>/renames</code>, <code>/stale</code>, <code>/activity</code> and more: facts straight from the history.</p><span class="more">All reports →</span></a>
+      <a class="card" href="docs/reports.html#pages"><h3>Answers without asking <span class="pill new">new</span></h3><p>Overview, Changes, Production and Checks hold what the reports find: what needs attention, every schema change with filters, and each check's last result.</p><span class="more">The pages →</span></a>
       <a class="card" href="docs/impact.html"><h3>Impact and diagrams</h3><p><code>/impact</code> lists what uses a table or column; <code>/er</code> draws a table with its foreign keys, indexes, triggers and the code that reads or writes it.</p><span class="more">Impact and diagrams →</span></a>
       <a class="card" href="docs/compare.html"><h3>Compare two points</h3><p>Two tags, dates or commits, read straight from git. What was added, dropped, renamed or redefined in between, drawn before and after.</p><span class="more">Compare →</span></a>
       <a class="card" href="docs/impact.html#table-page"><h3>A page for each table <span class="pill new">new</span></h3><p>Columns with the script that added each, keys, indexes, links, its change story, what uses it, and branches not merged yet that change it.</p><span class="more">Table pages →</span></a>
@@ -62,6 +63,7 @@
     <div class="grid g3">
       <a class="card" href="docs/pull-requests.html"><h3>Check a pull request</h3><p><code>/pr 8805</code> or <code>crux check</code>: drops and renames still in use, edited migrations, version clashes, NOT NULL without a default, narrowed columns, <code>SELECT *</code> views.</p><span class="more">Pull requests →</span></a>
       <a class="card" href="docs/pull-requests.html#open"><h3>Open a pull request</h3><p>When a script passes its checks, Crux offers to put it on a branch and open the pull request, described from what it checked. You see it all first and press the button.</p><span class="more">Open one →</span></a>
+      <a class="card" href="docs/release-check.html"><h3>Check a release <span class="pill preview">preview</span></h3><p>Every script waiting for production, tried together in order before you deploy: what stops, what it holds up, when to run it, and whether there is a way back.</p><span class="more">Release check →</span></a>
       <a class="card" href="docs/pull-requests.html#how-long-a-change-would-hold-its-table"><h3>Lock and rewrite warnings</h3><p>How long a statement would hold a big table, how often it's queried, the quietest time to run it, and a safer way to write it.</p><span class="more">Lock warnings →</span></a>
       <a class="card" href="docs/ci.html"><h3>GitHub Action and Azure Pipelines</h3><p>Runs the check and the new scripts in a throwaway SQL Server on every pull request. One comment, annotations, separate checks; on GitHub, a nightly drift issue.</p><span class="more">CI →</span></a>
       <a class="card" href="docs/designer.html"><h3>Schema designer <span class="pill preview">preview</span></h3><p>Edit tables in a grid or in words. Crux writes the migration in your repository's style, safely: renames, batched NOT NULL, online indexes.</p><span class="more">Designer →</span></a>
@@ -216,6 +218,6 @@
   </div>
 </section>
 </main>
-<script src="assets/site.js?v=21"></script>
+<script src="assets/site.js?v=22"></script>
 </body>
 </html>

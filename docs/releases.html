@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=21"></head>
+<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=22"></head>
 <body data-root=".." data-page="docs-releases">
 <div class="docs"><article class="doc" data-toc="h2">
 <div class="crumbs">Docs / Get started</div>
@@ -8,8 +8,27 @@
 <p class="intro">What changed in each version of Crux, newest first. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs the latest; every installer is also on <a href="https://github.com/ZEUSXXIV/crux-downloads/releases">GitHub</a>.</p>
 <!-- Written by tools/release_notes.py from the release notes on GitHub; edit the notes there, not here. -->
 
+<section class="release" data-tag="v0.21.0" data-published="2026-12-25T15:30:51Z">
+<h2 id="v0-21-0">0.21.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-25">25 Dec 2026</time></span></h2>
+<p class="rel-lede"><strong>See the answers without asking, and check a whole release before you deploy it.</strong> Every database now has pages that already hold what Crux's reports find. A new check tries everything waiting for production together. This version also fixes about 140 problems found in a full review of Crux's code, two of them serious, so please update. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
+<h3 id="v0-21-0-pages-that-are-there-without-a-command">Pages that are there without a command</h3>
+<ul><li><strong>Overview</strong> opens first. It lists only what needs attention, and says when nothing does and what Crux hasn't looked at yet.</li><li><strong>Changes</strong> has every schema change, newest first, with who made it, its pull request and its release. Filter by date, person, table or kind, or keep only the changes with no reason given.</li><li><strong>Production</strong> has drift, what was deployed, size and use, readiness, missing descriptions, and the tables longest unchanged.</li><li><strong>Checks</strong> has the next release, branches not merged yet, database tests, the sandbox, and two versions compared.</li><li>Production and Checks show the last result, when it was made, and whether something has changed since. Their cards about a connected database are made once by themselves, then only when you press <strong>Refresh</strong>. <strong>Check again by itself</strong> repeats an out-of-date release or branch check, and is off until you choose it.</li><li>The <code>/</code> commands work as before.</li></ul>
+<h3 id="v0-21-0-release-check-preview">Release check (preview)</h3>
+<ul><li><code>/release</code> takes every script production has not run yet and tries them together, in order, on a copy of production's structure filled with made-up rows. It finds what no single pull request shows, such as one script dropping a column that a view in another one reads.</li><li>The answer is one page: <strong>Stop</strong>, <strong>Look at these first</strong>, or <strong>Crux found no problems</strong>. It says how long the scripts take, what they hold up, the quietest time to run them, and whether there is a way back.</li><li>It is also <code>crux release</code> on the command line, with example jobs for GitHub Actions and Azure Pipelines, and <code>check_release</code> for Claude. The example jobs have not been run in a real pipeline yet.</li></ul>
+<h3 id="v0-21-0-the-sandbox-s-sql-server-version">The sandbox's SQL Server version</h3>
+<ul><li>Choose SQL Server 2025, 2022 or 2019 for a sandbox in Docker. Crux suggests production's version when it knows it, and says when the two differ. This has been tested with a simulated Docker only.</li></ul>
+<h3 id="v0-21-0-sql-readiness">SQL Readiness</h3>
+<ul><li>Two new checks list values that an AI tool has to guess: codes nothing explains, and dates or amounts stored as text. They don't change the score. They read names, types and constraints, never rows.</li><li>Some wrong findings are gone, so a score can go up a little.</li></ul>
+<h3 id="v0-21-0-security-fixes">Security fixes</h3>
+<ul><li>On a computer shared by several people, or a Remote Desktop server, another user could use a Crux that was running, including its saved connections. On Windows and Linux, Crux now refuses anyone but the person who started it. macOS is unchanged.</li><li>Uninstalling with "remove my data" could delete other files when <code>CRUX_HOME</code> pointed at a folder that held them. Now only Crux's own files go.</li><li>Opening a file from Crux could run it, and a fake <code>git.exe</code> inside a repository could run instead of the real one.</li></ul>
+<h3 id="v0-21-0-fixed">Fixed</h3>
+<ul><li><code>/impact</code> failed when two schemas had a view or procedure with the same name, and <code>/drift</code> reported a foreign key twice after a column was renamed.</li><li>The sandbox kept a script's changes when the script ended Crux's transaction and started its own.</li><li>Connecting to SQL Server 2016 failed. The fix has not been tried on a real 2016 server.</li><li>Dates of scripts were wrong on Windows set to Thai, Persian or Saudi calendars.</li><li>The table designer writes scripts SQL Server accepts for identity columns, a rename together with its keys, and <code>IN (...)</code> filters.</li><li>Tables with names in other alphabets are no longer taken for one another in a new database.</li><li>Send works again in a new chat after an answer was stopped, and a late answer no longer lands in another database's design.</li></ul>
+<p>From 1 April 2027 Crux needs a serial key. One team key covers the team. Each person enters it under <strong>Settings → About</strong>, or IT sets <code>CRUX_LICENSE</code>.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.21.0">0.21.0 on GitHub, with its downloads</a></p>
+</section>
+
 <section class="release" data-tag="v0.20.0" data-published="2026-12-19T16:02:57Z">
-<h2 id="v0-20-0">0.20.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-19">19 Dec 2026</time></span></h2>
+<h2 id="v0-20-0">0.20.0<span class="pill rel-date"><time datetime="2026-12-19">19 Dec 2026</time></span></h2>
 <p class="rel-lede"><strong>Crux in Claude: diagrams, new databases and sample data.</strong> Claude can now draw Crux's diagrams, design a whole new database through Crux, and fill a sandbox with made-up rows that agree across tables. It does this with your Claude plan, with no other AI involved. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
 <h3 id="v0-20-0-diagrams-in-claude">Diagrams in Claude</h3>
 <ul><li>Claude can draw the app's diagrams: relationships, a table's timeline, activity, where a column came from, and change stories.</li><li>In Claude Desktop and VS Code they open in a view drawn by the app's own code. Clicking in the view asks Claude the next question, such as "draw that table" or "what would changing this affect". Elsewhere Claude gets the diagram as Mermaid to show.</li></ul>
@@ -450,5 +469,5 @@
 <p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.1.0">0.1.0 on GitHub, with its downloads</a></p>
 </section>
 </article></div>
-<script src="../assets/site.js?v=21"></script>
+<script src="../assets/site.js?v=22"></script>
 </body></html>

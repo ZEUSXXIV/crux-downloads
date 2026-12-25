@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a release · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=22"></head>
+<body data-root=".." data-page="docs-release-check">
+<div class="docs"><article class="doc">
+<div class="crumbs">Docs / Change safely</div>
+<h1>Check a release</h1>
+<p class="intro"><code>/release</code> takes every migration script production has not run yet and tries them together, in order, before you deploy. It is a preview.</p>
+<pre>/release                      from production's own record of scripts
+/release v2.4                 production is at this tag
+/release V42__add_orders.sql  this was the last script it ran
+/release quick                without timing and comparing results</pre>
+
+<h2>Why, when each pull request was checked</h2>
+<p>A pull request is checked on its own. One adds a view that reads <code>Orders.LegacyCode</code>. Another, checked before the first was merged, drops that column. Both are fine alone, and the release breaks:</p>
+<div class="callout"><b>Stop: scripts 1 and 2 don't fit together:</b> <code>dbo.OrderLabels</code> no longer compiles once both have run.</div>
+
+<h2>What it says</h2>
+<p>One page, with one of three answers at the top: <strong>Stop</strong>, <strong>Look at these first</strong>, or <strong>Crux found no problems</strong>. Under it:</p>
+<ul>
+  <li><strong>What goes out, in order</strong>, each script with the pull request that brought it and what was found about it.</li>
+  <li><strong>How long it takes</strong> and which table waits the longest, measured on one copy filled with made-up rows.</li>
+  <li><strong>When to run it</strong>: the quietest time for the tables it holds up, from production's query history.</li>
+  <li><strong>If it stops halfway</strong>: what production would be left with.</li>
+  <li><strong>Going back</strong>: undo scripts are run and the structure compared with what it was. Without them, what only a backup brings back.</li>
+</ul>
+<p><strong>Save as a page</strong> gives one HTML file to send to whoever approves the release.</p>
+
+<h2>How it works</h2>
+<p>Crux compares the repository with the scripts production has run: from its history table, when a database or a <a href="ci.html">production snapshot</a> is connected, or from a tag, a commit or a script you name. It makes a separate database beside your <a href="sandbox.html">sandbox</a>, runs what production has run, then the waiting scripts, and removes it again. No AI model is used.</p>
+<p>Nothing runs on production, and none of its rows are read. Your team still deploys.</p>
+
+<h2>Before a deployment, in a pipeline</h2>
+<pre>crux release --connection "..." --sandbox "..." --out release.html --summary summary.md</pre>
+<p>It exits with 2 when something should stop the release, 1 when it could not check, and 0 otherwise. The sandbox must be a throwaway SQL Server, never production's.</p>
+<h3>GitHub Actions</h3>
+<p>A job that runs before the one that deploys:</p>
+<pre>jobs:
+  release-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      SA_PASSWORD: Throwaway-${{ github.run_id }}-Aa1
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: Y
+          MSSQL_SA_PASSWORD: Throwaway-${{ github.run_id }}-Aa1
+        ports: ['1433:1433']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Get Crux
+        run: |
+          base=https://github.com/ZEUSXXIV/crux-downloads/releases/latest/download
+          curl -fsSLO "$base/crux-linux-x64.tar.gz" &amp;&amp; curl -fsSLO "$base/crux-linux-x64.tar.gz.sha256"
+          sha256sum -c crux-linux-x64.tar.gz.sha256
+          mkdir -p "$RUNNER_TEMP/crux" &amp;&amp; tar -xzf crux-linux-x64.tar.gz -C "$RUNNER_TEMP/crux"
+          chmod +x "$RUNNER_TEMP/crux/Crux"
+          rm crux-linux-x64.tar.gz crux-linux-x64.tar.gz.sha256
+      - name: Wait for SQL Server
+        run: timeout 120 bash -c 'until (echo &gt; /dev/tcp/localhost/1433) 2&gt;/dev/null; do sleep 2; done'; sleep 15
+      - name: Check the release
+        run: '"$RUNNER_TEMP/crux/Crux" release --out release.html --summary "$GITHUB_STEP_SUMMARY"'
+        env:
+          CRUX_CONNECTION: ${{ secrets.CRUX_PRODUCTION }}   # or keep crux-production.json in the repository and use --production
+          CRUX_SANDBOX: Server=localhost,1433;User Id=sa;Password=${{ env.SA_PASSWORD }};TrustServerCertificate=true
+          GITHUB_TOKEN: ${{ github.token }}
+          CRUX_LICENSE: ${{ secrets.CRUX_LICENSE }}         # needed from 1 April 2027
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-check
+          path: release.html
+
+  deploy:
+    needs: release-check
+    # your deployment, unchanged</pre>
+<h3>Azure Pipelines</h3>
+<pre>- checkout: self
+  fetchDepth: 0
+- script: |
+    set -e
+    base=https://github.com/ZEUSXXIV/crux-downloads/releases/latest/download
+    cd "$(Agent.TempDirectory)"
+    curl -fsSLO "$base/crux-linux-x64.tar.gz" &amp;&amp; curl -fsSLO "$base/crux-linux-x64.tar.gz.sha256"
+    sha256sum -c crux-linux-x64.tar.gz.sha256
+    mkdir -p crux &amp;&amp; tar -xzf crux-linux-x64.tar.gz -C crux &amp;&amp; chmod +x crux/Crux
+    password="Throwaway-$(Build.BuildId)-Aa1"
+    docker run -d -e ACCEPT_EULA=Y -e "MSSQL_SA_PASSWORD=$password" -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+    timeout 120 bash -c 'until (echo &gt; /dev/tcp/localhost/1433) 2&gt;/dev/null; do sleep 2; done'; sleep 15
+    echo "##vso[task.setvariable variable=CRUX_SANDBOX]Server=localhost,1433;User Id=sa;Password=$password;TrustServerCertificate=true"
+  displayName: Get Crux and a throwaway SQL Server
+- script: |
+    "$(Agent.TempDirectory)/crux/Crux" release --out "$(Build.ArtifactStagingDirectory)/release.html" --summary "$(Agent.TempDirectory)/release.md"
+  displayName: Check the release
+  env:
+    CRUX_CONNECTION: $(CRUX_PRODUCTION)
+    SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+    CRUX_LICENSE: $(CRUX_LICENSE)
+- publish: $(Build.ArtifactStagingDirectory)/release.html
+  artifact: release-check
+  condition: always()</pre>
+
+<h2>What it does not do</h2>
+<ul>
+  <li>It can't see your data, so a duplicate or a NULL that only production has can still stop a script.</li>
+  <li>Times are estimates, measured on the computer the check runs on.</li>
+  <li>On PostgreSQL, scripts are read and not run.</li>
+  <li>EF Core's <code>Down</code> methods are not run.</li>
+</ul>
+</article></div>
+<script src="../assets/site.js?v=22"></script>
+</body></html>

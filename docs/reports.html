@@ -1,12 +1,24 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reports · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=21"></head>
+<title>Reports · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=22"></head>
 <body data-root=".." data-page="docs-reports">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Ask and explore</div>
 <h1>Reports</h1>
 <p class="intro">Type <code>/</code> in the chat box for a report instead of a question. The lookups are chosen by code, not a model, and every table and diagram is built straight from the migrations, commits and pull requests, so the facts come out the same every time.</p>
 <div class="callout info"><b>No model needed.</b> With a model, a two- or three-sentence summary is added on top, marked as the model's own and checked for citations. Without one, the report arrives without it.</div>
+
+<h2 id="pages">Pages that are there without asking</h2>
+<p>You don't have to type a report to see what it finds. Every database has five pages at the top:</p>
+<table>
+<tr><th>Page</th><th>What it shows</th></tr>
+<tr><td><strong>Overview</strong></td><td>What needs attention, and the latest changes. It says when nothing needs attention, and what Crux has not looked at yet</td></tr>
+<tr><td><strong>Changes</strong></td><td>Every schema change, newest first, with who made it, its pull request and release. Filter by date, person, table or kind, or keep only those with no reason given</td></tr>
+<tr><td><strong>Tables</strong></td><td>Every table, view and procedure, each with <a href="impact.html">a page of its own</a></td></tr>
+<tr><td><strong>Production</strong></td><td>Drift, what was deployed, size and use, readiness, descriptions, and the tables longest unchanged</td></tr>
+<tr><td><strong>Checks</strong></td><td>The next release, branches not merged yet, database tests, the sandbox, and two versions compared</td></tr>
+</table>
+<p>Cards on Production and Checks show the last result and when it was made, and say when something has changed since. Cards about a connected database are made once by themselves, then only when you press <strong>Refresh</strong>. Checks run when you press them. <strong>Check again by itself</strong> repeats an out-of-date release or branch check when you open the database; it is off until you choose it.</p>
 
 <h2>Every report</h2>
 <div class="tabs left" data-tabs="rep">
@@ -36,6 +48,7 @@
 <tr><th>Report</th><th>What you get</th></tr>
 <tr><td><code>/impact &lt;name&gt;</code></td><td>What depends on a table, column, view or procedure before you change it (see <a href="impact.html">Impact</a>)</td></tr>
 <tr><td><code>/compare &lt;from&gt;..&lt;to&gt;</code></td><td>The schema at two tags, branches, commits or dates, drawn before and after (see <a href="compare.html">Compare</a>)</td></tr>
+<tr><td><code>/release [tag|commit|script]</code></td><td>Every script waiting for production, tried together before you deploy (preview; see <a href="release-check.html">Check a release</a>)</td></tr>
 <tr><td><code>/pr [branch|number|base..head]</code></td><td>A branch or pull request's migrations checked before merge (see <a href="pull-requests.html">Pull requests</a>)</td></tr>
 <tr><td><code>/script</code></td><td>The same checks on a script handed over from SSMS or attached in the chat</td></tr>
 <tr><td><code>/design &lt;table&gt;</code></td><td>Opens the <a href="designer.html">schema designer</a></td></tr>
@@ -75,5 +88,5 @@ crux report /drift --connection "Server=…;Database=…"    # one report, no mo
 <h2>Examples</h2>
 <figure class="shot crop"><img src="../assets/shots/5-deployed.png" alt="/deployed"><figcaption>/deployed on a connected database</figcaption></figure>
 </article></div>
-<script src="../assets/site.js?v=21"></script>
+<script src="../assets/site.js?v=22"></script>
 </body></html>
