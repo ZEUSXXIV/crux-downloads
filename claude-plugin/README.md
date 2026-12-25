@@ -7,7 +7,8 @@ spends many steps finding these out again, or guesses.
 Crux already knows them. With Crux, Claude asks before it writes, writes the migration the way the repository's
 developers would, and has each script tried in Crux's sandbox before it says it is done.
 
-Crux writes no code. It never changes the repository or a real database, and it reads metadata only, never rows.
+Crux writes no code. It never changes a real database, and it reads metadata only, never rows. The one thing it writes
+is a new database's first scripts, into a folder you name.
 
 ## What it looks like
 
@@ -151,7 +152,8 @@ nobody needs a way into production.
 
 ## What Crux never does
 
-- Write or change files in the repository. Claude writes the code; Crux reads it.
+- Change your code or migrations. Claude writes them; Crux reads them. Only when asked to save a new database does it
+  write files, into the folder you name.
 - Change a real database. The only database it writes to is the sandbox it built, and every script there is rolled
   back.
 - Read rows. Crux reads names, definitions, sizes and usage counts. Query text and plans never leave Crux.

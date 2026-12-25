@@ -11,7 +11,7 @@
       "name": "crux",
       "source": "./claude-plugin",
       "description": "Before changing a database Claude asks Crux what depends on it and how production uses it, writes the migration in the repository's style, and Crux checks and sandboxes every script before Claude finishes. Metadata only, never rows; never writes to a real database.",
-      "version": "0.20.0",
+      "version": "0.21.0",
       "category": "database"
     }
   ]

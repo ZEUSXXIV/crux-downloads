@@ -1,5 +1,45 @@
 # What's new in Crux
 
+## 0.21.0 — 25 December 2026
+
+**See the answers without asking, and check a whole release before you deploy it.** Every database now has pages that already hold what Crux's reports find. A new check tries everything waiting for production together. This version also fixes about 140 problems found in a full review of Crux's code, two of them serious, so please update. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this version. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.21.0)
+
+#### Pages that are there without a command
+- **Overview** opens first. It lists only what needs attention, and says when nothing does and what Crux hasn't looked at yet.
+- **Changes** has every schema change, newest first, with who made it, its pull request and its release. Filter by date, person, table or kind, or keep only the changes with no reason given.
+- **Production** has drift, what was deployed, size and use, readiness, missing descriptions, and the tables longest unchanged.
+- **Checks** has the next release, branches not merged yet, database tests, the sandbox, and two versions compared.
+- Production and Checks show the last result, when it was made, and whether something has changed since. Their cards about a connected database are made once by themselves, then only when you press **Refresh**. **Check again by itself** repeats an out-of-date release or branch check, and is off until you choose it.
+- The `/` commands work as before.
+
+#### Release check (preview)
+- `/release` takes every script production has not run yet and tries them together, in order, on a copy of production's structure filled with made-up rows. It finds what no single pull request shows, such as one script dropping a column that a view in another one reads.
+- The answer is one page: **Stop**, **Look at these first**, or **Crux found no problems**. It says how long the scripts take, what they hold up, the quietest time to run them, and whether there is a way back.
+- It is also `crux release` on the command line, with example jobs for GitHub Actions and Azure Pipelines, and `check_release` for Claude. The example jobs have not been run in a real pipeline yet.
+
+#### The sandbox's SQL Server version
+- Choose SQL Server 2025, 2022 or 2019 for a sandbox in Docker. Crux suggests production's version when it knows it, and says when the two differ. This has been tested with a simulated Docker only.
+
+#### SQL Readiness
+- Two new checks list values that an AI tool has to guess: codes nothing explains, and dates or amounts stored as text. They don't change the score. They read names, types and constraints, never rows.
+- Some wrong findings are gone, so a score can go up a little.
+
+#### Security fixes
+- On a computer shared by several people, or a Remote Desktop server, another user could use a Crux that was running, including its saved connections. On Windows and Linux, Crux now refuses anyone but the person who started it. macOS is unchanged.
+- Uninstalling with "remove my data" could delete other files when `CRUX_HOME` pointed at a folder that held them. Now only Crux's own files go.
+- Opening a file from Crux could run it, and a fake `git.exe` inside a repository could run instead of the real one.
+
+#### Fixed
+- `/impact` failed when two schemas had a view or procedure with the same name, and `/drift` reported a foreign key twice after a column was renamed.
+- The sandbox kept a script's changes when the script ended Crux's transaction and started its own.
+- Connecting to SQL Server 2016 failed. The fix has not been tried on a real 2016 server.
+- Dates of scripts were wrong on Windows set to Thai, Persian or Saudi calendars.
+- The table designer writes scripts SQL Server accepts for identity columns, a rename together with its keys, and `IN (...)` filters.
+- Tables with names in other alphabets are no longer taken for one another in a new database.
+- Send works again in a new chat after an answer was stopped, and a late answer no longer lands in another database's design.
+
+From 1 April 2027 Crux needs a serial key. One team key covers the team. Each person enters it under **Settings → About**, or IT sets `CRUX_LICENSE`.
+
 ## 0.20.0 — 19 December 2026
 
 **Crux in Claude: diagrams, new databases and sample data.** Claude can now draw Crux's diagrams, design a whole new database through Crux, and fill a sandbox with made-up rows that agree across tables. It does this with your Claude plan, with no other AI involved. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this one. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.20.0)
