@@ -1,5 +1,31 @@
 # What's new in Crux
 
+## 0.22.0 — 26 December 2026
+
+**Tests that come with your change, and a side panel that follows your work.** Crux can now write a database test, prove that it can fail, and put it in the same pull request as the migration.
+
+#### Tests written in the chat
+- Ask for a test in your own words, such as "write a test that every order has a customer". Crux runs it in the sandbox before showing it: once as things are, and once with the rule broken on purpose. It says whether it has seen the test both pass and fail.
+- **Save as a test…** puts it in your `tests` folder. It never replaces a file, and nothing is committed.
+- **Write a test for this**, under a migration Crux wrote, asks for a test of that change.
+- A test that fails without the change and passes with it goes in the same pull request, and the description says so. Any other test stays out, and Crux says why.
+
+#### The side panel
+- **Details** now starts with what you are working on. Beside a chat, that is the changes it wrote, how far each has come (checked, run in the sandbox, tested, in a pull request) and the next step as a button, then the tables it is about. Beside a table's page, it is the chats and tests that name the table.
+- The repository, production, sandbox, your copy, tests and SQL Readiness are one line each. Click a line for its details and buttons.
+- How full the chat is now shows by the message box, from 70%. Before that it is in the chat's **…** menu.
+- When Crux itself has stopped, the panel says so once, with **Try again**.
+
+#### A query beside the chat
+- **Try it** on a script, and **Query** on a table, open a **Query** tab in the side panel, so the chat stays in view. Every run is still in the sandbox and undone.
+- **Open in the playground** goes to the full page with the same query and results. In a narrow window, the full page opens straight away, as before.
+
+#### Fixed
+- A script could disappear from an answer when the model wrote a comment about it instead of repeating it. The script now stays.
+- A test that a model wrote as plain text, outside a code block, was not seen or checked.
+
+From 1 April 2027 Crux needs a serial key. One team key covers the team. Each person enters it under **Settings → About**, or IT sets `CRUX_LICENSE`.
+
 ## 0.21.0 — 25 December 2026
 
 **See the answers without asking, and check a whole release before you deploy it.** Every database now has pages that already hold what Crux's reports find. A new check tries everything waiting for production together. This version also fixes about 140 problems found in a full review of Crux's code, two of them serious, so please update. If you have 0.5.0 or later, the **Update** button in Crux's title bar installs this version. [Download](https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.21.0)
