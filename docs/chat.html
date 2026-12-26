@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chat and answers · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=22"></head>
+<title>Chat and answers · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=23"></head>
 <body data-root=".." data-page="docs-chat">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Ask and explore</div>
@@ -70,9 +70,10 @@
 <figure class="shot"><img src="../assets/shots/attach-2-answer.jpg" alt="An answer about an attached script"></figure>
 
 <h3>The side panel</h3>
-<p><strong>Details</strong> has four foldable sections: <strong>In this chat</strong> (the objects the chat named, with size, growth, the scripts that made and last changed them, and buttons for <code>/explain</code>, <code>/impact</code>, <code>/usage</code>), <strong>Charts</strong>, <strong>Database</strong> (repository, branch, connection, what Crux has kept) and <strong>Reports</strong>. Beside it are <strong>Files</strong> and a tab for each script, commit or pull request opened from a citation. The panel is built from what Crux already holds, so opening it never queries the database.</p>
-<figure class="shot"><img src="../assets/shots/context-panel-small.jpg" alt="The Details side panel"></figure>
-<p><strong>Sync</strong>, beside the repository name, fetches from origin and reads the migrations again if the branch moved. A folder of your own is never pulled; a repository Crux cloned is.</p>
+<p><strong>Details</strong> starts with what you are working on: the <strong>changes</strong> the chat wrote, with how far each has come (checked, run in the sandbox, its test, its pull request) and a button for the next step, then the <strong>tables</strong> the chat named and its charts. Beside a table's page it lists the chats and tests that name the table.</p>
+<p>Below, one line each for the repository, production, the <a href="sandbox.html">sandbox</a>, <a href="teams.html#my-copy">your copy</a>, the tests and <a href="readiness.html">SQL Readiness</a>. Click a line for its details and buttons. Beside Details are <strong>Files</strong>, <strong>Tests</strong>, and a tab for each query, script, commit or pull request you open. The panel is built from what Crux already holds, so opening it never queries the database.</p>
+<figure class="shot"><img src="../assets/shots/context-panel-small.jpg" alt="The Details side panel beside a chat" loading="lazy"><figcaption>The tables this chat is about, with their set-up below.</figcaption></figure>
+<p><strong>Sync</strong>, under <strong>Repository</strong>, fetches from origin and reads the migrations again if the branch moved. A folder of your own is never pulled; a repository Crux cloned is.</p>
 
 <h2 id="other-branches">Reading another branch</h2>
 <p>The branch button at the top of the page chooses where a database's migrations are read from:</p>
@@ -121,5 +122,5 @@
 <tr><td><code>CRUX_HOME</code></td><td>Where Crux keeps its data (default <code>%USERPROFILE%\.crux</code>)</td></tr>
 </table>
 </article></div>
-<script src="../assets/site.js?v=22"></script>
+<script src="../assets/site.js?v=23"></script>
 </body></html>

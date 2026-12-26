@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=22"></head>
+<title>What's new · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=23"></head>
 <body data-root=".." data-page="docs-releases">
 <div class="docs"><article class="doc" data-toc="h2">
 <div class="crumbs">Docs / Get started</div>
@@ -8,8 +8,23 @@
 <p class="intro">What changed in each version of Crux, newest first. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs the latest; every installer is also on <a href="https://github.com/ZEUSXXIV/crux-downloads/releases">GitHub</a>.</p>
 <!-- Written by tools/release_notes.py from the release notes on GitHub; edit the notes there, not here. -->
 
+<section class="release" data-tag="v0.22.0" data-published="2026-12-26T15:04:47Z">
+<h2 id="v0-22-0">0.22.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-26">26 Dec 2026</time></span></h2>
+<p class="rel-lede"><strong>Tests that come with your change, and a side panel that follows your work.</strong> Crux can now write a database test, prove that it can fail, and put it in the same pull request as the migration. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
+<h3 id="v0-22-0-tests-written-in-the-chat">Tests written in the chat</h3>
+<ul><li>Ask for a test in your own words, such as "write a test that every order has a customer". Crux runs it in the sandbox before showing it: once as things are, and once with the rule broken on purpose. It says whether it has seen the test both pass and fail.</li><li><strong>Save as a test…</strong> puts it in your <code>tests</code> folder. It never replaces a file, and nothing is committed.</li><li><strong>Write a test for this</strong>, under a migration Crux wrote, asks for a test of that change.</li><li>A test that fails without the change and passes with it goes in the same pull request, and the description says so. Any other test stays out, and Crux says why.</li></ul>
+<h3 id="v0-22-0-the-side-panel">The side panel</h3>
+<ul><li><strong>Details</strong> now starts with what you are working on. Beside a chat, that is the changes it wrote, how far each has come (checked, run in the sandbox, tested, in a pull request) and the next step as a button, then the tables it is about. Beside a table's page, it is the chats and tests that name the table.</li><li>The repository, production, sandbox, your copy, tests and SQL Readiness are one line each. Click a line for its details and buttons.</li><li>How full the chat is now shows by the message box, from 70%. Before that it is in the chat's <strong>…</strong> menu.</li><li>When Crux itself has stopped, the panel says so once, with <strong>Try again</strong>.</li></ul>
+<h3 id="v0-22-0-a-query-beside-the-chat">A query beside the chat</h3>
+<ul><li><strong>Try it</strong> on a script, and <strong>Query</strong> on a table, open a <strong>Query</strong> tab in the side panel, so the chat stays in view. Every run is still in the sandbox and undone.</li><li><strong>Open in the playground</strong> goes to the full page with the same query and results. In a narrow window, the full page opens straight away, as before.</li></ul>
+<h3 id="v0-22-0-fixed">Fixed</h3>
+<ul><li>A script could disappear from an answer when the model wrote a comment about it instead of repeating it. The script now stays.</li><li>A test that a model wrote as plain text, outside a code block, was not seen or checked.</li></ul>
+<p>From 1 April 2027 Crux needs a serial key. One team key covers the team. Each person enters it under <strong>Settings → About</strong>, or IT sets <code>CRUX_LICENSE</code>.</p>
+<p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.22.0">0.22.0 on GitHub, with its downloads</a></p>
+</section>
+
 <section class="release" data-tag="v0.21.0" data-published="2026-12-25T15:30:51Z">
-<h2 id="v0-21-0">0.21.0<span class="pill new">Latest</span><span class="pill rel-date"><time datetime="2026-12-25">25 Dec 2026</time></span></h2>
+<h2 id="v0-21-0">0.21.0<span class="pill rel-date"><time datetime="2026-12-25">25 Dec 2026</time></span></h2>
 <p class="rel-lede"><strong>See the answers without asking, and check a whole release before you deploy it.</strong> Every database now has pages that already hold what Crux's reports find. A new check tries everything waiting for production together. This version also fixes about 140 problems found in a full review of Crux's code, two of them serious, so please update. If you have 0.5.0 or later, the <strong>Update</strong> button in Crux's title bar installs this version.</p>
 <h3 id="v0-21-0-pages-that-are-there-without-a-command">Pages that are there without a command</h3>
 <ul><li><strong>Overview</strong> opens first. It lists only what needs attention, and says when nothing does and what Crux hasn't looked at yet.</li><li><strong>Changes</strong> has every schema change, newest first, with who made it, its pull request and its release. Filter by date, person, table or kind, or keep only the changes with no reason given.</li><li><strong>Production</strong> has drift, what was deployed, size and use, readiness, missing descriptions, and the tables longest unchanged.</li><li><strong>Checks</strong> has the next release, branches not merged yet, database tests, the sandbox, and two versions compared.</li><li>Production and Checks show the last result, when it was made, and whether something has changed since. Their cards about a connected database are made once by themselves, then only when you press <strong>Refresh</strong>. <strong>Check again by itself</strong> repeats an out-of-date release or branch check, and is off until you choose it.</li><li>The <code>/</code> commands work as before.</li></ul>
@@ -469,5 +484,5 @@
 <p class="rel-gh"><a href="https://github.com/ZEUSXXIV/crux-downloads/releases/tag/v0.1.0">0.1.0 on GitHub, with its downloads</a></p>
 </section>
 </article></div>
-<script src="../assets/site.js?v=22"></script>
+<script src="../assets/site.js?v=23"></script>
 </body></html>

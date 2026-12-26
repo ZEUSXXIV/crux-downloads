@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check a pull request · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=22"></head>
+<title>Check a pull request · Crux docs</title><link rel="icon" href="../assets/crux-logo.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=23"></head>
 <body data-root=".." data-page="docs-pull-requests">
 <div class="docs"><article class="doc">
 <div class="crumbs">Docs / Change safely</div>
@@ -55,6 +55,7 @@
 <tr><td>In the middle of a merge or rebase</td><td>Refuses, and says why</td></tr>
 </table>
 <p>Only the listed scripts are committed. Other work in your folder, staged or not, stays as it was. If a step fails, the page says why, and trying again carries on from there: nothing is committed or opened twice. If somebody else's script took the number meanwhile, yours gets the next free one.</p>
+<p id="tests"><strong>With its test.</strong> A test Crux has seen fail without the change and pass with it goes in the same pull request, and the description says so. Any other test stays out, and Crux says why. <strong>Leave out</strong> takes a test out before you press the button. See <a href="sandbox.html#write-a-test">Have Crux write one</a>.</p>
 <p>Crux writes the description without a model: what changes, what it checked, whether the scripts ran in the sandbox, and what uses the tables. "Why" starts with what you asked in the chat, so put your reason there. Your repository's pull request template comes first. What a connected database showed, such as how many rows a table has, is left out unless you tick it.</p>
 <p>If you signed in to GitHub from Crux, that sign-in can only read. Git then pushes the branch with its own sign-in, as when you push yourself, and Crux shows GitHub's page for the last step, with the description to paste. With the GitHub CLI signed in, or a token that can write, Crux opens it for you.</p>
 <p>Crux is named as co-author of the commits it makes; you stay the author. To leave it out, say so when you ask: "open a pull request without Crux as co-author".</p>
@@ -64,5 +65,5 @@
 <p><code>samples/make-demo-branch.ps1</code> adds a branch <code>crux-demo</code> to the Bitwarden sample with a deliberately risky script and an edit to a script that already ran. <code>/pr crux-demo</code> finds 3 errors and 7 warnings, all planted. Four real merged Bitwarden changes that drop or rename columns come back clean, because Bitwarden updates its procedures in the same script.</p>
 <p>To run the check on every pull request, see <a href="ci.html">CI and the GitHub Action</a>, or the <a href="azure-devops.html#azure-pipelines">Azure Pipelines template</a> for Azure Repos.</p>
 </article></div>
-<script src="../assets/site.js?v=22"></script>
+<script src="../assets/site.js?v=23"></script>
 </body></html>

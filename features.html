@@ -6,7 +6,7 @@
 <title>Features · Crux</title>
 <meta name="description" content="Every Crux feature: cited answers, reports, impact, pull request checks, drift, usage, the sandbox, sample data, rehearsals, simulations, the schema designer, SSMS, editors, CI and Claude.">
 <link rel="icon" href="assets/crux-logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=22">
+<link rel="stylesheet" href="assets/site.css?v=23">
 </head>
 <body data-root="." data-page="features">
 <main>
@@ -62,7 +62,7 @@
     </div>
     <div class="grid g3">
       <a class="card" href="docs/pull-requests.html"><h3>Check a pull request</h3><p><code>/pr 8805</code> or <code>crux check</code>: drops and renames still in use, edited migrations, version clashes, NOT NULL without a default, narrowed columns, <code>SELECT *</code> views.</p><span class="more">Pull requests →</span></a>
-      <a class="card" href="docs/pull-requests.html#open"><h3>Open a pull request</h3><p>When a script passes its checks, Crux offers to put it on a branch and open the pull request, described from what it checked. You see it all first and press the button.</p><span class="more">Open one →</span></a>
+      <a class="card" href="docs/pull-requests.html#open"><h3>Open a pull request</h3><p>When a script passes its checks, Crux offers to put it on a branch and open the pull request, described from what it checked, with the test that proves it. You see it all first and press the button.</p><span class="more">Open one →</span></a>
       <a class="card" href="docs/release-check.html"><h3>Check a release <span class="pill preview">preview</span></h3><p>Every script waiting for production, tried together in order before you deploy: what stops, what it holds up, when to run it, and whether there is a way back.</p><span class="more">Release check →</span></a>
       <a class="card" href="docs/pull-requests.html#how-long-a-change-would-hold-its-table"><h3>Lock and rewrite warnings</h3><p>How long a statement would hold a big table, how often it's queried, the quietest time to run it, and a safer way to write it.</p><span class="more">Lock warnings →</span></a>
       <a class="card" href="docs/ci.html"><h3>GitHub Action and Azure Pipelines</h3><p>Runs the check and the new scripts in a throwaway SQL Server on every pull request. One comment, annotations, separate checks; on GitHub, a nightly drift issue.</p><span class="more">CI →</span></a>
@@ -114,10 +114,10 @@
       <a class="card" href="docs/sample-data.html"><h3>Sample data <span class="pill preview">preview</span></h3><p>Made-up rows that fit keys and checks, in the shares you say, or described in a sentence. Payments after their invoice and totals that add up, checked after filling. Nothing is copied from any database.</p><span class="more">Sample data →</span></a>
       <a class="card" href="docs/rehearse.html"><h3>Rehearse <span class="pill preview">preview</span></h3><p>Run a migration on production-sized tables: how long, what it blocked, how that grows. Change it and compare.</p><span class="more">Rehearse →</span></a>
       <a class="card" href="docs/rehearse.html#simulate"><h3>Simulate <span class="pill preview">preview</span></h3><p>"What if one customer had 90% of the orders?" Crux makes the rows, runs your procedures, and says which get slower and why.</p><span class="more">Simulate →</span></a>
-      <a class="card" href="docs/playground.html"><h3>Query playground <span class="pill preview">preview</span></h3><p>Write and run queries with completion from the migrations. Everything is undone, so a wrong <code>UPDATE</code> costs nothing.</p><span class="more">Playground →</span></a>
+      <a class="card" href="docs/playground.html"><h3>Query playground <span class="pill preview">preview</span></h3><p>Write and run queries with completion from the migrations. It opens beside the chat, and everything is undone, so a wrong <code>UPDATE</code> costs nothing.</p><span class="more">Playground →</span></a>
       <a class="card" href="docs/teams.html"><h3>For your whole team <span class="pill new">new</span></h3><p>One link gives everyone the same databases and a sandbox with the same made-up rows, on their own computer. No server, no shared passwords.</p><span class="more">Crux for a team →</span></a>
       <a class="card" href="docs/teams.html#my-copy"><h3>My copy <span class="pill new">new</span></h3><p>A database beside the sandbox to change as you like, from SSMS or your own program. Reset it when you want fresh rows.</p><span class="more">My copy →</span></a>
-      <a class="card" href="docs/sandbox.html#database-tests"><h3>Database tests</h3><p>tSQLt tests and queries that must return no rows, run in the sandbox and in CI.</p><span class="more">Tests →</span></a>
+      <a class="card" href="docs/sandbox.html#database-tests"><h3>Database tests <span class="pill new">new</span></h3><p>tSQLt tests and queries that must return no rows, run in the sandbox and in CI. Crux can write one, and proves it can fail before you keep it.</p><span class="more">Tests →</span></a>
     </div>
   </div>
 
@@ -218,6 +218,6 @@
   </div>
 </section>
 </main>
-<script src="assets/site.js?v=22"></script>
+<script src="assets/site.js?v=23"></script>
 </body>
 </html>
